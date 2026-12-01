@@ -1,0 +1,23 @@
+MINOS DASHBOARD — OFFLINE DEMO GIẢ LẬP
+
+1. Giải nén toàn bộ ZIP vào một thư mục. Không mở index.html ngay bên trong cửa sổ ZIP.
+2. Nhấp đúp index.html, hoặc Open with > Chrome / Edge / Firefox.
+3. Không cần Internet, tài khoản, ChatGPT, Codex, Node, Python hay cài thư viện.
+4. Chọn milestone, lọc trạng thái/PIC/loại, tìm job, chuyển trang, mở chi tiết; xem Quản lý, Lịch, Cần xử lý và Nguồn. Xuất CSV lưu dữ liệu đang lọc.
+5. Nguồn > Nạp snapshot nhận file JSON demo theo data.json mẫu (demo phải là true). Chỉ thay dữ liệu trong tab hiện tại, không ghi đè file. Reset demo hoặc tải lại trang để phục hồi. Không có chỉnh sửa job trực tiếp trên UI.
+
+TÁI SỬ DỤNG SOURCE
+index.html, styles.css, app.js: giao diện và logic thuần HTML/CSS/JavaScript.
+data.json: dữ liệu giả lập để đọc, chỉnh sửa hoặc nạp bằng nút Nạp snapshot.
+demo-data.js: cùng dữ liệu được gán cho window.DEMO_DATA để file:// không cần fetch.
+data.schema.json: JSON Schema của mẫu, giúp hiểu cấu trúc. Runtime còn kiểm tra ID/ngày/estimate.
+Nếu muốn thay dữ liệu mặc định: sửa data.json rồi cập nhật demo-data.js theo cú pháp window.DEMO_DATA = {nội dung JSON};. Không cần bước build. Có thể chỉ dùng Nạp snapshot để thử dữ liệu mới.
+Manage tự tổng hợp lại status/PIC/Done từ jobs khi nạp. Series burndown là dữ liệu lịch sử minh họa riêng; cần cập nhật riêng khi tạo ví dụ mới.
+
+GIỚI HẠN
+Dữ liệu 60 job và các vai trò là giả lập hoàn toàn, mốc 21/01/2027 cũng là giả lập.
+Giữ giao diện và các chức năng đọc của bản dashboard local; đã chuyển sang chạy offline, sửa dropdown loại, bỏ polling/cloud và thay nguồn bằng tài liệu minh họa.
+Không có server, API sync, tài khoản, bot, lịch cloud, workbook công ty hay credentials.
+Các liên kết nguồn/issue/evidence chỉ mở demo-reference.html đi kèm, không truy cập nguồn thật.
+Không tái tạo kết nối live và không giữ dữ liệu thực của dự án. Không tính SPI/CPI hay coi Doing=50%.
+Trình duyệt do công ty quản lý có thể chặn JavaScript/file tải về theo chính sách nội bộ; gói không vượt các hạn chế đó.

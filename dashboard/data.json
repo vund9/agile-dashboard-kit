@@ -1,0 +1,5704 @@
+{
+  "version": 1,
+  "demo": true,
+  "cutoff": "2027-01-21",
+  "built_at": "2027-01-21T00:00:00Z",
+  "default_milestone": 2,
+  "jobs": [
+    {
+      "id": "DEMO001",
+      "title": "Chức năng mẫu 01 — Bộ lọc",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Done",
+      "start": "2027-01-02",
+      "due": "2027-01-07",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": "2027-01-06",
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": true
+        }
+      ],
+      "evidence": "demo-reference.html#evidence",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 1,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 1,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "Done",
+          "milestone": 1,
+          "start": "2027-01-02",
+          "due": "2027-01-07"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-001",
+          "status": "Closed",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO002",
+      "title": "Chức năng mẫu 02 — Báo cáo",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Doing",
+      "start": "2027-01-03",
+      "due": "2027-01-09",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 2,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 2,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 1,
+          "start": "2027-01-03",
+          "due": "2027-01-09"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-002",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO003",
+      "title": "Chức năng mẫu 03 — Danh mục",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Upcoming",
+      "start": "2027-01-04",
+      "due": "2027-01-11",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 3,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 3,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "Upcoming",
+          "milestone": 1,
+          "start": "2027-01-04",
+          "due": "2027-01-11"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-003",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO004",
+      "title": "Chức năng mẫu 04 — Thông báo",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Onsite Review",
+      "start": "2027-01-05",
+      "due": "2027-01-13",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 4,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 4,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Onsite Review",
+          "milestone": 1,
+          "start": "2027-01-05",
+          "due": "2027-01-13"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-004",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO005",
+      "title": "Chức năng mẫu 05 — Tìm kiếm",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Confirming",
+      "start": "2027-01-01",
+      "due": "2027-01-10",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 5,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 5,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Confirming",
+          "milestone": 1,
+          "start": "2027-01-01",
+          "due": "2027-01-10"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-005",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO006",
+      "title": "Chức năng mẫu 06 — Bộ lọc",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Pending",
+      "start": "2027-01-02",
+      "due": "2027-01-12",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 6,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 6,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Pending",
+          "milestone": 1,
+          "start": "2027-01-02",
+          "due": "2027-01-12"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-006",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO007",
+      "title": "Chức năng mẫu 07 — Báo cáo",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "InternalReview",
+      "start": "2027-01-03",
+      "due": "2027-01-07",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 7,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 7,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "InternalReview",
+          "milestone": 1,
+          "start": "2027-01-03",
+          "due": "2027-01-07"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO008",
+      "title": "Chức năng mẫu 08 — Danh mục",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Reconfirmation",
+      "start": "2027-01-04",
+      "due": "2027-01-09",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 8,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 8,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Reconfirmation",
+          "milestone": 1,
+          "start": "2027-01-04",
+          "due": "2027-01-09"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-008",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO009",
+      "title": "Chức năng mẫu 09 — Thông báo",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Canceled",
+      "start": "2027-01-05",
+      "due": "2027-01-11",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 9,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 9,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "Canceled",
+          "milestone": 1,
+          "start": "2027-01-05",
+          "due": "2027-01-11"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-009",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": true,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO010",
+      "title": "Chức năng mẫu 10 — Tìm kiếm",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Doing",
+      "start": "2027-01-01",
+      "due": "2027-01-08",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 10,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 10,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 1,
+          "start": "2027-01-01",
+          "due": "2027-01-08"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-010",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO011",
+      "title": "Chức năng mẫu 11 — Bộ lọc",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "",
+      "pic": "",
+      "status": "Done",
+      "start": "2027-01-02",
+      "due": "2027-01-10",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": "2027-01-09",
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": true
+        }
+      ],
+      "evidence": "demo-reference.html#evidence",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 11,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 11,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Done",
+          "milestone": 1,
+          "start": "2027-01-02",
+          "due": "2027-01-10"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-011",
+          "status": "Closed",
+          "assignee": "",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO012",
+      "title": "Chức năng mẫu 12 — Báo cáo",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Doing",
+      "start": "2027-01-03",
+      "due": "2027-01-12",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 12,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 12,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 1,
+          "start": "2027-01-03",
+          "due": "2027-01-12"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-012",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO013",
+      "title": "Chức năng mẫu 13 — Danh mục",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Upcoming",
+      "start": "2027-01-04",
+      "due": "2027-01-14",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": null,
+      "dev_estimate": null,
+      "test_estimate": null,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": null
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": null
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 13,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 13,
+          "hours": null,
+          "type": "Demo",
+          "status": "Upcoming",
+          "milestone": 1,
+          "start": "2027-01-04",
+          "due": "2027-01-14"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-013",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO014",
+      "title": "Chức năng mẫu 14 — Thông báo",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Onsite Review",
+      "start": "2027-01-05",
+      "due": "2027-01-09",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 14,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 14,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Onsite Review",
+          "milestone": 1,
+          "start": "2027-01-05",
+          "due": "2027-01-09"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO015",
+      "title": "Chức năng mẫu 15 — Tìm kiếm",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Confirming",
+      "start": "2027-01-01",
+      "due": "2027-01-06",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 15,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 15,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "Confirming",
+          "milestone": 1,
+          "start": "2027-01-01",
+          "due": "2027-01-06"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-015",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO016",
+      "title": "Chức năng mẫu 16 — Bộ lọc",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Pending",
+      "start": "2027-01-02",
+      "due": "2027-01-08",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 16,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 16,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Pending",
+          "milestone": 1,
+          "start": "2027-01-02",
+          "due": "2027-01-08"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-016",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO017",
+      "title": "Chức năng mẫu 17 — Báo cáo",
+      "kind": "Chưa rõ",
+      "rank": "C",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "InternalReview",
+      "start": "2027-01-03",
+      "due": "2027-01-10",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 17,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 17,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "InternalReview",
+          "milestone": 1,
+          "start": "2027-01-03",
+          "due": "2027-01-10"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-017",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO018",
+      "title": "Chức năng mẫu 18 — Danh mục",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Reconfirmation",
+      "start": "2027-01-04",
+      "due": "2027-01-12",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 18,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 18,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Reconfirmation",
+          "milestone": 1,
+          "start": "2027-01-04",
+          "due": "2027-01-12"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-018",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": true,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO019",
+      "title": "Chức năng mẫu 19 — Thông báo",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Canceled",
+      "start": "2027-01-05",
+      "due": "2027-01-14",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 19,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 19,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "Canceled",
+          "milestone": 1,
+          "start": "2027-01-05",
+          "due": "2027-01-14"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-019",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO020",
+      "title": "Chức năng mẫu 20 — Tìm kiếm",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 1,
+      "client": "Đợt mẫu 1",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Doing",
+      "start": "2027-01-01",
+      "due": "2027-01-11",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 20,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 20,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 1,
+          "start": "2027-01-01",
+          "due": "2027-01-11"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-020",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO021",
+      "title": "Chức năng mẫu 21 — Bộ lọc",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Done",
+      "start": "2027-01-12",
+      "due": "2027-01-16",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": "2027-01-15",
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": true
+        }
+      ],
+      "evidence": "demo-reference.html#evidence",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 21,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 21,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "Done",
+          "milestone": 2,
+          "start": "2027-01-12",
+          "due": "2027-01-16"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO022",
+      "title": "Chức năng mẫu 22 — Báo cáo",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "",
+      "pic": "",
+      "status": "Doing",
+      "start": "2027-01-13",
+      "due": "2027-01-18",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 22,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 22,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 2,
+          "start": "2027-01-13",
+          "due": "2027-01-18"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-022",
+          "status": "Open",
+          "assignee": "",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO023",
+      "title": "Chức năng mẫu 23 — Danh mục",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Upcoming",
+      "start": "2027-01-14",
+      "due": "2027-01-20",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 23,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 23,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Upcoming",
+          "milestone": 2,
+          "start": "2027-01-14",
+          "due": "2027-01-20"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-023",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO024",
+      "title": "Chức năng mẫu 24 — Thông báo",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Onsite Review",
+      "start": "2027-01-15",
+      "due": "2027-01-22",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 24,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 24,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Onsite Review",
+          "milestone": 2,
+          "start": "2027-01-15",
+          "due": "2027-01-22"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-024",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO025",
+      "title": "Chức năng mẫu 25 — Tìm kiếm",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Confirming",
+      "start": "2027-01-11",
+      "due": "2027-01-19",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 25,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 25,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "Confirming",
+          "milestone": 2,
+          "start": "2027-01-11",
+          "due": "2027-01-19"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-025",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO026",
+      "title": "Chức năng mẫu 26 — Bộ lọc",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Pending",
+      "start": "2027-01-12",
+      "due": "2027-01-21",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": null,
+      "dev_estimate": null,
+      "test_estimate": null,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": null
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": null
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": null
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 26,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 26,
+          "hours": null,
+          "type": "Demo",
+          "status": "Pending",
+          "milestone": 2,
+          "start": "2027-01-12",
+          "due": "2027-01-21"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-026",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO027",
+      "title": "Chức năng mẫu 27 — Báo cáo",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "InternalReview",
+      "start": "2027-01-13",
+      "due": "2027-01-23",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 27,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 27,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "InternalReview",
+          "milestone": 2,
+          "start": "2027-01-13",
+          "due": "2027-01-23"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-027",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": true,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO028",
+      "title": "Chức năng mẫu 28 — Danh mục",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Reconfirmation",
+      "start": "2027-01-14",
+      "due": "2027-01-18",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 28,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 28,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Reconfirmation",
+          "milestone": 2,
+          "start": "2027-01-14",
+          "due": "2027-01-18"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO029",
+      "title": "Chức năng mẫu 29 — Thông báo",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Canceled",
+      "start": "2027-01-15",
+      "due": "2027-01-20",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 29,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 29,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Canceled",
+          "milestone": 2,
+          "start": "2027-01-15",
+          "due": "2027-01-20"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-029",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO030",
+      "title": "Chức năng mẫu 30 — Tìm kiếm",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Doing",
+      "start": "2027-01-11",
+      "due": "2027-01-17",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 30,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 30,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 2,
+          "start": "2027-01-11",
+          "due": "2027-01-17"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-030",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO031",
+      "title": "Chức năng mẫu 31 — Bộ lọc",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Done",
+      "start": "2027-01-12",
+      "due": "2027-01-19",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": "2027-01-18",
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": true
+        }
+      ],
+      "evidence": "demo-reference.html#evidence",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 31,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 31,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "Done",
+          "milestone": 2,
+          "start": "2027-01-12",
+          "due": "2027-01-19"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-031",
+          "status": "Closed",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO032",
+      "title": "Chức năng mẫu 32 — Báo cáo",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Doing",
+      "start": "2027-01-13",
+      "due": "2027-01-21",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 32,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 32,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 2,
+          "start": "2027-01-13",
+          "due": "2027-01-21"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-032",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO033",
+      "title": "Chức năng mẫu 33 — Danh mục",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "",
+      "pic": "",
+      "status": "Upcoming",
+      "start": "2027-01-14",
+      "due": "2027-01-23",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 33,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 33,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "Upcoming",
+          "milestone": 2,
+          "start": "2027-01-14",
+          "due": "2027-01-23"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-033",
+          "status": "Open",
+          "assignee": "",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO034",
+      "title": "Chức năng mẫu 34 — Thông báo",
+      "kind": "Chưa rõ",
+      "rank": "B",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Onsite Review",
+      "start": "2027-01-15",
+      "due": "2027-01-25",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 34,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 34,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Onsite Review",
+          "milestone": 2,
+          "start": "2027-01-15",
+          "due": "2027-01-25"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-034",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO035",
+      "title": "Chức năng mẫu 35 — Tìm kiếm",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Confirming",
+      "start": "2027-01-11",
+      "due": "2027-01-15",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 35,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 35,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Confirming",
+          "milestone": 2,
+          "start": "2027-01-11",
+          "due": "2027-01-15"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO036",
+      "title": "Chức năng mẫu 36 — Bộ lọc",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Pending",
+      "start": "2027-01-12",
+      "due": "2027-01-17",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 36,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 36,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Pending",
+          "milestone": 2,
+          "start": "2027-01-12",
+          "due": "2027-01-17"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-036",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": true,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO037",
+      "title": "Chức năng mẫu 37 — Báo cáo",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "InternalReview",
+      "start": "2027-01-13",
+      "due": "2027-01-19",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 37,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 37,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "InternalReview",
+          "milestone": 2,
+          "start": "2027-01-13",
+          "due": "2027-01-19"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-037",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO038",
+      "title": "Chức năng mẫu 38 — Danh mục",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Reconfirmation",
+      "start": "2027-01-14",
+      "due": "2027-01-21",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 38,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 38,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Reconfirmation",
+          "milestone": 2,
+          "start": "2027-01-14",
+          "due": "2027-01-21"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-038",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO039",
+      "title": "Chức năng mẫu 39 — Thông báo",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Canceled",
+      "start": "2027-01-15",
+      "due": "2027-01-23",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": null,
+      "dev_estimate": null,
+      "test_estimate": null,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": null
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": null
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": null
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": null
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 39,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 39,
+          "hours": null,
+          "type": "Demo",
+          "status": "Canceled",
+          "milestone": 2,
+          "start": "2027-01-15",
+          "due": "2027-01-23"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-039",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO040",
+      "title": "Chức năng mẫu 40 — Tìm kiếm",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 2,
+      "client": "Đợt mẫu 2",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Doing",
+      "start": "2027-01-11",
+      "due": "2027-01-20",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 40,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 40,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 2,
+          "start": "2027-01-11",
+          "due": "2027-01-20"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-040",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO041",
+      "title": "Chức năng mẫu 41 — Bộ lọc",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Done",
+      "start": "2027-01-13",
+      "due": "2027-01-20",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": "2027-01-20",
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": true
+        }
+      ],
+      "evidence": "demo-reference.html#evidence",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 41,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 41,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Done",
+          "milestone": 3,
+          "start": "2027-01-13",
+          "due": "2027-01-20"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-041",
+          "status": "Closed",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO042",
+      "title": "Chức năng mẫu 42 — Báo cáo",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Doing",
+      "start": "2027-01-23",
+      "due": "2027-01-27",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 42,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 42,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 3,
+          "start": "2027-01-23",
+          "due": "2027-01-27"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO043",
+      "title": "Chức năng mẫu 43 — Danh mục",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Upcoming",
+      "start": "2027-01-24",
+      "due": "2027-01-29",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 43,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 43,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "Upcoming",
+          "milestone": 3,
+          "start": "2027-01-24",
+          "due": "2027-01-29"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-043",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO044",
+      "title": "Chức năng mẫu 44 — Thông báo",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "",
+      "pic": "",
+      "status": "Onsite Review",
+      "start": "2027-01-25",
+      "due": "2027-01-31",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 44,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 44,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Onsite Review",
+          "milestone": 3,
+          "start": "2027-01-25",
+          "due": "2027-01-31"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-044",
+          "status": "Open",
+          "assignee": "",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO045",
+      "title": "Chức năng mẫu 45 — Tìm kiếm",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Confirming",
+      "start": "2027-01-21",
+      "due": "2027-01-28",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 45,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 45,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "Confirming",
+          "milestone": 3,
+          "start": "2027-01-21",
+          "due": "2027-01-28"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-045",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": true,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO046",
+      "title": "Chức năng mẫu 46 — Bộ lọc",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Pending",
+      "start": "2027-01-22",
+      "due": "2027-01-30",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 46,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 46,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Pending",
+          "milestone": 3,
+          "start": "2027-01-22",
+          "due": "2027-01-30"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-046",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO047",
+      "title": "Chức năng mẫu 47 — Báo cáo",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "InternalReview",
+      "start": "2027-01-23",
+      "due": "2027-02-01",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 47,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 47,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "InternalReview",
+          "milestone": 3,
+          "start": "2027-01-23",
+          "due": "2027-02-01"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-047",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO048",
+      "title": "Chức năng mẫu 48 — Danh mục",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Reconfirmation",
+      "start": "2027-01-24",
+      "due": "2027-02-03",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 48,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 48,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Reconfirmation",
+          "milestone": 3,
+          "start": "2027-01-24",
+          "due": "2027-02-03"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-048",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO049",
+      "title": "Chức năng mẫu 49 — Thông báo",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Canceled",
+      "start": "2027-01-25",
+      "due": "2027-01-29",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 49,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 49,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "Canceled",
+          "milestone": 3,
+          "start": "2027-01-25",
+          "due": "2027-01-29"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO050",
+      "title": "Chức năng mẫu 50 — Tìm kiếm",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Doing",
+      "start": "2027-01-21",
+      "due": "2027-01-26",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 50,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 50,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 3,
+          "start": "2027-01-21",
+          "due": "2027-01-26"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-050",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO051",
+      "title": "Chức năng mẫu 51 — Bộ lọc",
+      "kind": "Chưa rõ",
+      "rank": "A",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Done",
+      "start": "2027-01-13",
+      "due": "2027-01-20",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": "2027-01-20",
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": true
+        }
+      ],
+      "evidence": "demo-reference.html#evidence",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 51,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 51,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "Done",
+          "milestone": 3,
+          "start": "2027-01-13",
+          "due": "2027-01-20"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-051",
+          "status": "Closed",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO052",
+      "title": "Chức năng mẫu 52 — Báo cáo",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Doing",
+      "start": "2027-01-23",
+      "due": "2027-01-30",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": null,
+      "dev_estimate": null,
+      "test_estimate": null,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": null
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": null
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 52,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 52,
+          "hours": null,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 3,
+          "start": "2027-01-23",
+          "due": "2027-01-30"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-052",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO053",
+      "title": "Chức năng mẫu 53 — Danh mục",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "Upcoming",
+      "start": "2027-01-24",
+      "due": "2027-02-01",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 53,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 53,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Upcoming",
+          "milestone": 3,
+          "start": "2027-01-24",
+          "due": "2027-02-01"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-053",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO054",
+      "title": "Chức năng mẫu 54 — Thông báo",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Onsite Review",
+      "start": "2027-01-25",
+      "due": "2027-02-03",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 54,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 54,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Onsite Review",
+          "milestone": 3,
+          "start": "2027-01-25",
+          "due": "2027-02-03"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-054",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": true,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO055",
+      "title": "Chức năng mẫu 55 — Tìm kiếm",
+      "kind": "UI",
+      "rank": "B",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "",
+      "pic": "",
+      "status": "Confirming",
+      "start": "2027-01-21",
+      "due": "2027-01-31",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 3.5,
+      "dev_estimate": 3.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 0.9
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.3
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 1.2
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.3
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": true
+        },
+        {
+          "label": "Double check",
+          "done": true
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 55,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 55,
+          "hours": 3.5,
+          "type": "Demo",
+          "status": "Confirming",
+          "milestone": 3,
+          "start": "2027-01-21",
+          "due": "2027-01-31"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-055",
+          "status": "Open",
+          "assignee": "",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO056",
+      "title": "Chức năng mẫu 56 — Bộ lọc",
+      "kind": "Service",
+      "rank": "C",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Pending",
+      "start": "2027-01-22",
+      "due": "2027-01-26",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 4.5,
+      "dev_estimate": 4.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 1.2
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.4
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 1.6
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.4
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 56,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 56,
+          "hours": 4.5,
+          "type": "Demo",
+          "status": "Pending",
+          "milestone": 3,
+          "start": "2027-01-22",
+          "due": "2027-01-26"
+        }
+      ],
+      "issues": [],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO057",
+      "title": "Chức năng mẫu 57 — Báo cáo",
+      "kind": "UI",
+      "rank": "A",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-2",
+      "pic": "Vai trò 2",
+      "status": "InternalReview",
+      "start": "2027-01-23",
+      "due": "2027-01-28",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 5.5,
+      "dev_estimate": 5.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.5
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.5
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": true,
+          "estimate": 2.0
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": true,
+          "estimate": 0.5
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 57,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 57,
+          "hours": 5.5,
+          "type": "Demo",
+          "status": "InternalReview",
+          "milestone": 3,
+          "start": "2027-01-23",
+          "due": "2027-01-28"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-057",
+          "status": "Open",
+          "assignee": "demo-role-2",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO058",
+      "title": "Chức năng mẫu 58 — Danh mục",
+      "kind": "Service",
+      "rank": "B",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-3",
+      "pic": "Vai trò 3",
+      "status": "Reconfirmation",
+      "start": "2027-01-24",
+      "due": "2027-01-30",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 6.5,
+      "dev_estimate": 6.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 1.8
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.4
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.6
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 58,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 58,
+          "hours": 6.5,
+          "type": "Demo",
+          "status": "Reconfirmation",
+          "milestone": 3,
+          "start": "2027-01-24",
+          "due": "2027-01-30"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-058",
+          "status": "Open",
+          "assignee": "demo-role-3",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO059",
+      "title": "Chức năng mẫu 59 — Thông báo",
+      "kind": "UI",
+      "rank": "C",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-4",
+      "pic": "Vai trò 4",
+      "status": "Canceled",
+      "start": "2027-01-25",
+      "due": "2027-02-01",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 7.5,
+      "dev_estimate": 7.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": true,
+          "estimate": 2.1
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": true,
+          "estimate": 0.7
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 2.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.7
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 59,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 59,
+          "hours": 7.5,
+          "type": "Demo",
+          "status": "Canceled",
+          "milestone": 3,
+          "start": "2027-01-25",
+          "due": "2027-02-01"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-059",
+          "status": "Open",
+          "assignee": "demo-role-4",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    },
+    {
+      "id": "DEMO060",
+      "title": "Chức năng mẫu 60 — Tìm kiếm",
+      "kind": "Service",
+      "rank": "A",
+      "milestone": 3,
+      "client": "Đợt mẫu 3",
+      "account": "demo-role-1",
+      "pic": "Vai trò 1",
+      "status": "Doing",
+      "start": "2027-01-21",
+      "due": "2027-01-29",
+      "deadline_verified": true,
+      "actual_start": null,
+      "completed_on": null,
+      "estimate": 2.5,
+      "dev_estimate": 2.0,
+      "test_estimate": 0.5,
+      "actual": null,
+      "steps": [
+        {
+          "key": "DEPLOY",
+          "label": "Deploy",
+          "done": false,
+          "estimate": 0.6
+        },
+        {
+          "key": "RUN_NEW",
+          "label": "Run New",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "RUN_OLD",
+          "label": "Run Old",
+          "done": false,
+          "estimate": 0.2
+        },
+        {
+          "key": "DATA_NEW",
+          "label": "Data New",
+          "done": false,
+          "estimate": 0.8
+        },
+        {
+          "key": "DATA_OLD",
+          "label": "Data Old",
+          "done": false,
+          "estimate": 0.2
+        }
+      ],
+      "tests": [
+        {
+          "label": "Compare",
+          "done": false
+        },
+        {
+          "label": "Double check",
+          "done": false
+        },
+        {
+          "label": "Evidence",
+          "done": false
+        }
+      ],
+      "evidence": "",
+      "note": "Tình huống học tập được tạo giả lập hoàn toàn.",
+      "source_row": 60,
+      "source_url": "demo-reference.html#jobs",
+      "wbs": [
+        {
+          "row": 60,
+          "hours": 2.5,
+          "type": "Demo",
+          "status": "Doing",
+          "milestone": 3,
+          "start": "2027-01-21",
+          "due": "2027-01-29"
+        }
+      ],
+      "issues": [
+        {
+          "key": "DEMO-ISSUE-060",
+          "status": "Open",
+          "assignee": "demo-role-1",
+          "url": "demo-reference.html#issues"
+        }
+      ],
+      "diff": {
+        "data": false,
+        "header": false,
+        "db": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Nguồn giả lập · Danh sách job",
+      "role": "Scope, PIC và checklist minh họa",
+      "url": "demo-reference.html#jobs",
+      "captured_at": "2027-01-21T00:00:00Z"
+    },
+    {
+      "label": "Nguồn giả lập · WBS",
+      "role": "Kế hoạch và estimate minh họa",
+      "url": "demo-reference.html#wbs",
+      "captured_at": "2027-01-21T00:00:00Z"
+    },
+    {
+      "label": "Nguồn giả lập · Issue",
+      "role": "Trạng thái giả lập, không kết nối hệ thống",
+      "url": "demo-reference.html#issues",
+      "captured_at": "2027-01-21T00:00:00Z"
+    }
+  ],
+  "limitations": [
+    "Demo giả lập hoàn toàn; không chứa dữ liệu dự án hoặc nhân sự thực.",
+    "Ngày, baseline, checklist và trạng thái được tạo để luyện đọc dashboard.",
+    "Offline: không API, không đồng bộ, không cập nhật Excel hay kết nối issue tracker.",
+    "Nạp JSON chỉ trong bộ nhớ tab; Reset demo hoặc tải lại trang để khôi phục.",
+    "Burndown gồm các điểm minh họa độc lập; không suy lịch sử thực tế từ trạng thái hiện tại."
+  ],
+  "management": {
+    "url": "demo-reference.html#manage",
+    "scopes": [],
+    "links": [
+      {
+        "label": "Hướng dẫn job",
+        "url": "demo-reference.html#jobs"
+      },
+      {
+        "label": "Hướng dẫn WBS",
+        "url": "demo-reference.html#wbs"
+      },
+      {
+        "label": "Hướng dẫn issue",
+        "url": "demo-reference.html#issues"
+      },
+      {
+        "label": "Hướng dẫn chỉ số",
+        "url": "demo-reference.html#manage"
+      }
+    ],
+    "burndown": {
+      "start": "2027-01-01",
+      "end": "2027-02-10",
+      "report": "2027-01-21",
+      "baseline": 54,
+      "total": 60,
+      "canceled": 6,
+      "scope": 54,
+      "done": 6,
+      "remaining": 48,
+      "scope_delta": 0,
+      "anchor_remaining": 54,
+      "invalid_done_dates": 0,
+      "anomalies": [],
+      "series": [
+        {
+          "date": "2027-01-01",
+          "plan": 54.0,
+          "actual": 54
+        },
+        {
+          "date": "2027-01-06",
+          "plan": 47.2,
+          "actual": null
+        },
+        {
+          "date": "2027-01-11",
+          "plan": 40.5,
+          "actual": null
+        },
+        {
+          "date": "2027-01-16",
+          "plan": 33.8,
+          "actual": null
+        },
+        {
+          "date": "2027-01-21",
+          "plan": 27.0,
+          "actual": 48
+        },
+        {
+          "date": "2027-01-26",
+          "plan": 20.2,
+          "actual": null
+        },
+        {
+          "date": "2027-01-31",
+          "plan": 13.5,
+          "actual": null
+        },
+        {
+          "date": "2027-02-05",
+          "plan": 6.8,
+          "actual": null
+        },
+        {
+          "date": "2027-02-10",
+          "plan": 0.0,
+          "actual": null
+        }
+      ]
+    }
+  }
+}

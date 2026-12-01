@@ -1,0 +1,452 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "demo": {
+      "const": true
+    },
+    "cutoff": {
+      "type": "string"
+    },
+    "built_at": {
+      "type": "string"
+    },
+    "default_milestone": {
+      "type": "integer"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "string"
+          },
+          "milestone": {
+            "type": "integer"
+          },
+          "client": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          },
+          "pic": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "start": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "due": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deadline_verified": {
+            "type": "boolean"
+          },
+          "actual_start": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completed_on": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "estimate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "dev_estimate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "test_estimate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "actual": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "estimate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "done",
+                "estimate"
+              ]
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label",
+                "done"
+              ]
+            }
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source_row": {
+            "type": "integer"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "wbs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "integer"
+                },
+                "hours": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "type": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "integer"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "row",
+                "hours",
+                "type",
+                "status",
+                "milestone",
+                "start",
+                "due"
+              ]
+            }
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "assignee": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "status",
+                "assignee",
+                "url"
+              ]
+            }
+          },
+          "diff": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "boolean"
+              },
+              "header": {
+                "type": "boolean"
+              },
+              "db": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "data",
+              "header",
+              "db"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "rank",
+          "milestone",
+          "client",
+          "account",
+          "pic",
+          "status",
+          "start",
+          "due",
+          "deadline_verified",
+          "actual_start",
+          "completed_on",
+          "estimate",
+          "dev_estimate",
+          "test_estimate",
+          "actual",
+          "steps",
+          "tests",
+          "evidence",
+          "note",
+          "source_row",
+          "source_url",
+          "wbs",
+          "issues",
+          "diff"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "captured_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "role",
+          "url",
+          "captured_at"
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "management": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {}
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ]
+          }
+        },
+        "burndown": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "report": {
+              "type": "string"
+            },
+            "baseline": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            },
+            "canceled": {
+              "type": "integer"
+            },
+            "scope": {
+              "type": "integer"
+            },
+            "done": {
+              "type": "integer"
+            },
+            "remaining": {
+              "type": "integer"
+            },
+            "scope_delta": {
+              "type": "integer"
+            },
+            "anchor_remaining": {
+              "type": "integer"
+            },
+            "invalid_done_dates": {
+              "type": "integer"
+            },
+            "anomalies": {
+              "type": "array",
+              "items": {}
+            },
+            "series": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "number"
+                  },
+                  "actual": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "date",
+                  "plan",
+                  "actual"
+                ]
+              }
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "report",
+            "baseline",
+            "total",
+            "canceled",
+            "scope",
+            "done",
+            "remaining",
+            "scope_delta",
+            "anchor_remaining",
+            "invalid_done_dates",
+            "anomalies",
+            "series"
+          ]
+        }
+      },
+      "required": [
+        "url",
+        "scopes",
+        "links",
+        "burndown"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "demo",
+    "cutoff",
+    "built_at",
+    "default_milestone",
+    "jobs",
+    "sources",
+    "limitations",
+    "management"
+  ],
+  "title": "Offline Dashboard Synthetic Snapshot"
+}
