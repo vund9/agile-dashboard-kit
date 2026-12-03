@@ -1,0 +1,5 @@
+Review kit v0.2, 25/11/2026.
+PASS UTF-8/SQLite smoke và cả 3 suite: Monitor core, Monitor CLI/worker, morning reference (19 tests).
+Thực thi trên macOS/Python 3.9; chưa có Windows runtime, Windows TUI chưa thử.
+Không có dữ liệu vận hành thật hoặc ứng dụng bridge trong ZIP.
+Đã rà toàn bộ file text trong bản review cho tên/bối cảnh cũ, email và đường dẫn máy đã xác định; không có kết quả khớp. Rà từ khóa không thay thế review bảo mật.

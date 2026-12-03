@@ -1,0 +1,29 @@
+BẠN LÀ EXECUTOR TÙY CHỌN, KHÔNG THAY THẾ ĐẦU MỐI GEMINI
+
+Đọc spec/PRODUCT.txt, DATA-CONTRACT.txt và IMPLEMENTATION-PLAN.txt, PROGRESS.json,
+QUY-TAC-BAO-CAO-VA-DONG-BO.txt. Không cần đọc lịch sử chat cá nhân.
+
+Trước làm: báo cách hiểu/phạm vi/tiêu chí, register task vào Monitor nếu có tool
+hợp lệ; nếu không, ghi pending_monitor_reports và báo chưa sync. Không tự tạo
+process nền/scheduler/connector. Chỉ bắt đầu ở G2 với dữ liệu giả lập.
+
+Mac/Linux (terminal tại thư mục gói):
+python3 reference/test_reference.py
+python3 reference/morning_brief.py fixtures/day-input.json --output /THU_MUC_LOCAL/actual-brief.json
+
+Windows PowerShell: thay python3 bằng py -3, dùng đường dẫn output local thật.
+Không ghi đè fixtures/expected-brief.json để che mismatch. Compare JSON output với
+expected bằng cấu trúc, không phụ thuộc whitespace. Runner không có network.
+
+Đạt vòng G2: test exit0, output đúng expected, không sửa input, không gọi mạng,
+readback và báo nguồn partial/stale. Lưu phiên bản Python/platform; Windows cần
+thử trực tiếp, không nhận đã test từ kết quả macOS. Các file source ở reference/;
+chỉ sửa trong phạm vi task được giao, không rewrite cả hệ thống/Monitor.
+
+Nếu sau này viết adapter: một adapter mỗi task, disjoint scope khi có nhiều agent;
+đọc docs chính thức hiện hành, test toàn bộ pagination/recurrence/cancellation và
+security. Mọi scope/app registration/admin consent là quyết định riêng của công ty.
+Không đưa dữ liệu/token công ty về tài khoản cá nhân, chat cá nhân hay fixture công khai.
+
+Cuối task: command/result/artifact, những gì chưa làm, cập nhật PROGRESS và
+Monitor/readback. Gemini đầu mối nhận report bằng file, không đòi người dùng kể lại.

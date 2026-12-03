@@ -1,0 +1,41 @@
+KẾ HOẠCH THỰC HIỆN CHO MỘT GEMINI PRO
+
+Làm tuần tự; mỗi lượt chỉ lấy file liên quan, kết thúc bằng checkpoint.
+
+G0 — Xác nhận khả năng (Gemini)
+Đọc START-HERE, bootstrap, PROGRESS. Trả môi trường web/CLI và tool được thấy,
+các quyền chưa có, phạm vi offline. Không cài/gọi mạng. Đạt khi không nhận có tool giả.
+
+G1 — Hiểu bản tin (Gemini web cũng làm được)
+Đọc PRODUCT + fixture + prompt 01; tạo report có evidence, so với expected-morning.
+Đạt khi đếm đúng, phân biệt nguồn thiếu/cũ, agenda đề xuất và vai trò unknown.
+
+G2 — Kiểm tra logic (executor: Gemini CLI hoặc Claude Code nếu có)
+Đọc DATA-CONTRACT + reference + test; chạy 19 test, chạy fixture sinh JSON, diff
+expected-brief. Lưu command/output/platform. Web chỉ đề xuất test, không báo đã chạy.
+Không sửa runner chỉ để khớp output sai; giải thích mỗi thay đổi.
+
+G3 — Chọn nguồn đầu tiên (PM + Gemini)
+Điền SOURCE-INVENTORY, xác nhận danh tính PM và cách map project; chọn 1 calendar
+và 1 file/nguồn tiến độ được cấp phép. Đạt khi account/scope/cutoff/owner rõ.
+Chưa có quyền thì blocked, tiếp tục demo offline. Không tự dùng tài khoản cá nhân.
+
+G4 — Adapter read-only (executor)
+Có fixture payload đã loại dữ liệu nhạy cảm; chuyển sang schema0.1, test pagination,
+timezone, recurring instance, cancellation, exception/reschedule, access-denied,
+partial failure và cùng title khác event. Receipt có query window/coverage/error.
+Quyền/API cụ thể tra docs chính thức tại lúc làm, không copy endpoint giả định.
+
+G5 — Tích hợp Monitor + report local (executor)
+Register task trước thao tác; capture input hash/output/evidence/log; lưu report
+nguyên tử; readback; cập nhật trạng thái và vault theo cơ chế được cấu hình. Dừng
+khi report thiếu coverage thay vì báo đủ. Không gửi mail/lịch.
+
+G6 — Demo PM (Gemini + PM)
+Một câu “Khởi động ngày mới” -> report -> chọn meeting -> prep -> PM xác nhận
+những thứ còn thiếu. PM xem demo trước khi xây giao diện hoặc auto sync thêm.
+
+CHECKPOINT MỖI LƯỢT
+Đã làm / Chưa làm / Bằng chứng / Điểm vướng / Bước tiếp / Monitor đã ghi chưa /
+Vault local đã xác minh chưa / Cloud đã xác minh chưa. Cập nhật PROGRESS có các
+mã artifact thật. Người dùng không phải nhắc mới có báo cáo.

@@ -34,3 +34,7 @@ Không commit các ZIP gói cũ; Download ZIP của GitHub đã đóng gói toà
 - Chưa chỉ định giấy phép open-source. Việc repo public không phải tuyên bố cấp thêm quyền đối với tài liệu bên thứ ba được dẫn nguồn.
 
 Cập nhật đóng gói: 01/12/2026. Nguồn kiến thức giữ ngày xác minh ghi trong từng chương; không tự coi lần đóng gói là xác minh nguồn mới.
+
+## Workday Toolkit v0.2
+
+Bổ sung [Workday Toolkit](workday-toolkit/README.md): mã nguồn Monitor quản lý job, logic bản tin Ngày mới và hướng dẫn Windows. Đọc [START-HERE](workday-toolkit/START-HERE.txt) và [khả năng tương thích Windows](workday-toolkit/WINDOWS-COMPATIBILITY.txt). Monitor cần Python và dòng lệnh; chưa có app/web thay terminal, chưa kiểm thử trên Windows thật. Mole không kèm trong gói.

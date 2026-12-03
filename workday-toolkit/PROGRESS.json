@@ -1,0 +1,35 @@
+{
+  "version": "0.1",
+  "stage": "generic_review_kit_pending_target_os_test",
+  "owner": "Agent tại nhà",
+  "completed": [
+    "Fixture chuẩn hóa",
+    "Reference runner offline",
+    "19 tests PASS trên macOS/Python 3.9",
+    "Expected JSON khớp structural",
+    "Spec/prompt cho 1 Gemini Pro",
+    "Quy tắc Monitor/Vault"
+  ],
+  "next_action": "Đọc START-HERE; xác nhận được phép chạy; trên Windows chạy py -3 -X utf8 preflight.py rồi xem report mới. Gemini dùng fixture trước, chưa nối nguồn thật.",
+  "blocked": [
+    "Chưa test Windows thật",
+    "Chưa xác minh quyền và nguồn tại môi trường đích"
+  ],
+  "evidence": [
+    "reference/test_reference.py",
+    "fixtures/expected-brief.json",
+    "fixtures/expected-morning.txt"
+  ],
+  "last_updated": "2026-11-24T23:49:45+07:00",
+  "rules": [
+    "Đầu task báo hiểu việc/phạm vi/cách kiểm chứng.",
+    "Trong task báo kết quả/điểm vướng/bước tiếp.",
+    "Cuối task báo đã xong/chưa xong/bằng chứng."
+  ],
+  "pending_monitor_reports": [],
+  "package_layout": {
+    "monitor": "monitor/",
+    "morning": "morning/",
+    "knowledge": "knowledge/"
+  }
+}

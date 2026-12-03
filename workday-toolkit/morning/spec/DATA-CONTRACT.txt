@@ -1,0 +1,55 @@
+HỢP ĐỒNG DỮ LIỆU CHUẨN HÓA 0.1
+
+File fixtures/day-input.json là ví dụ đầy đủ. Đây là hợp đồng nội bộ,
+không phải payload gốc từ Microsoft/Google/Slack. Không có OAuth/API trong gói.
+
+ROOT
+schema_version=0.1; synthetic boolean; as_of ISO8601 có offset; timezone hiện
+reference chỉ hỗ trợ Asia/Ho_Chi_Minh (UTC+7); user_id là mã nội bộ, không email
+đăng nhập hay token. sources, meetings, tasks, projects là arrays.
+
+SOURCE
+id duy nhất; kind calendar/project/messages; status fresh/stale/partial/unavailable;
+fetched_at: lúc collector nhận; data_as_of: cutoff dữ kiện; cả hai không nằm sau
+as_of. fresh bắt buộc đủ hai mốc. freshness_max_age_minutes >0 là chính sách
+cấu hình; fixture dùng lịch/tin 30 phút, tiến độ 1440 phút, không phải SLA chung.
+Reference hạ fresh thành stale khi cutoff quá hạn, không tự nâng unavailable/partial.
+Đăng nhập thành công không chứng minh đã đọc đúng lịch/tài khoản/toàn bộ dữ liệu.
+
+MEETING
+id là ID record; canonical_id là định danh sự kiện dùng để map giữa nguồn khi
+adapter có bằng chứng (không suy từ title); occurrence_start là thời điểm occurrence
+gốc ổn định có offset, giữ nguyên khi reschedule. Key dedupe = canonical_id +
+occurrence_start chuẩn UTC. Khi thiếu canonical dùng source_id:id, không đoán.
+start/end là khoảng thực hiện hiện hành, end exclusive; end>start. updated_at
+quyết định revision mới; cùng revision mà khác trường nghiệp vụ -> báo conflict.
+Cùng title nhưng khác identity vẫn là hai cuộc. Giữ evidence của mọi bản gộp.
+status confirmed/tentative/cancelled; all_day riêng; user_role host/facilitator/
+attendee/unknown. Không suy PM phải conduct chỉ từ organizer nếu chưa map danh tính.
+project_id đã map rõ hoặc null; evidence_id bắt buộc; agenda_confirmed là nguồn
+đã xác nhận. agenda_proposed do model/rules đề xuất, luôn gắn nhãn.
+
+NGÀY VÀ SỐ ĐẾM
+Lấy khoảng [00:00, 24:00) theo timezone, giữ event giao với ngày: start<day_end
+và end>day_start. Hủy bị loại sau chọn revision mới nhất; event qua nửa đêm tính
+vào cả hai ngày giao nhau, đánh ended/upcoming/ongoing theo as_of. All-day riêng,
+không cộng vào số họp có giờ. tentative riêng, không coi là cuộc chủ trì đã chốt.
+Không double-count cùng occurrence xuất hiện ở Outlook và Teams.
+
+PROJECT/TASK
+project id, source_id, milestone_due, baseline_status, evidence_id. Chưa có baseline
+thì milestone_conclusion=not_assessed. Task id/project_id/name/owner/state/due/
+evidence_id; due là ngày địa phương, chỉ overdue khi due<ngày báo cáo và chưa done.
+Task kẹt/trễ lấy từ snapshot cũ phải nói cutoff; không báo như xác nhận live.
+
+CANDIDATE TỪ TIN NHẮN
+id/source_id/text/proposed_start/state=needs_confirmation/evidence_id. Không tạo
+calendar event, không cộng số họp; “mai” cần reference timestamp của tin nhắn khi
+adapter thật trích xuất. Fixture đã chuẩn hóa proposed_start để kiểm tra downstream.
+
+ĐẦU RA
+fixtures/expected-brief.json là output runner; coverage chỉ phản ánh các calendar
+source được khai báo. complete_for_configured_sources không có nghĩa mọi lịch trên
+thế giới đều được đọc. Report cuối có report_id, input hash, as_of, evidence index,
+model/source và hạn chế ở lớp orchestration tương lai; reference chỉ tính JSON lõi.
+Runner là tham chiếu logic 0.1, chưa là schema validator đầy đủ cho payload tùy ý.

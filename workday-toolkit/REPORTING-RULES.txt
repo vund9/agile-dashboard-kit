@@ -1,0 +1,34 @@
+Quy tắc báo cáo và đồng bộ task
+
+Đã chốt với người dùng ngày 24/11/2026. Áp dụng cho công việc mới của Đội Dọn và agent tiếp nhận; không tự khôi phục các công việc dự án cũ.
+
+#Nguồn chuẩn
+
+Job Monitor là nguồn trạng thái task và lịch sử thay đổi. Vault Obsidian giữ bối cảnh, quyết định và bản chiếu trạng thái để đọc. Không sửa hai bản độc lập rồi đoán bản nào đúng. Nguồn lịch/dự án bên ngoài vẫn giữ dữ kiện nghiệp vụ riêng; monitor chỉ ghi việc thu thập/xử lý chúng.
+
+#Báo cáo theo vòng đời
+
+1. Trước công việc có nhiều bước hoặc tạo/sửa sản phẩm: đăng ký task với mã duy nhất, người/agent phụ trách trong tên, phạm vi và bước tiếp theo. Báo người dùng cách hiểu việc và tiêu chí kiểm chứng. Không đợi người dùng nhắc.
+2. Khi chuyển bước, nhận kết quả agent phụ, gặp lỗi, bị chặn, đổi phạm vi hoặc giao lại: cập nhật cùng mã task và ghi lý do cụ thể. Tạo mã mới cho lượt thử thay thế; giữ mã liên kết và log cũ.
+3. Đọc lại record trong Monitor trước khi thông báo trạng thái đã lưu. Nếu write/readback thất bại, báo lỗi đồng bộ; không tuyên bố cập nhật thành công.
+4. Khi kết thúc: ghi kết quả, đường dẫn/link sản phẩm, việc đã kiểm thử và phần chưa làm. Hoàn tất cần bằng chứng. Được báo exit 0 không có nghĩa sản phẩm đã được người dùng nghiệm thu.
+5. Báo người dùng trạng thái cuối, phần còn thiếu và cách xem lại. Nếu chưa xong, giữ trạng thái thật; không xanh hóa cho đẹp bảng.
+
+#Đồng bộ vault
+
+- Trong lúc cửa sổ Monitor đang chạy, mỗi lần snapshot task đổi sẽ xuất lại note sinh tự động và đọc lại local; không ghi lại khi dữ liệu không đổi.
+- Note sinh tự động có marker riêng. Không ghi đè note do người dùng tự viết; nếu mất marker thì báo lỗi và giữ nguyên nội dung.
+- Xuất local thành công không chứng minh Drive cloud hoặc điện thoại đã đồng bộ. Xác minh metadata/content cloud riêng khi người dùng cần mang sang máy khác.
+- Không dùng SQLite đang chạy trong thư mục sync để nhiều máy cùng ghi. DB chạy local; vault nhận bản tổng hợp.
+- Nếu không có watcher hay agent không dùng cơ chế báo cáo, việc đồng bộ không tự xảy ra. Không hứa có agent luôn chạy nền.
+- Lỗi xuất note không được đổi kết quả nghiệp vụ task thành thành công/thất bại khác; hiển thị lỗi sync riêng và thử lại khi điều kiện được khắc phục.
+
+#Chống lệch trạng thái
+
+Mỗi trạng thái lưu một lần ở Monitor; note chỉ chiếu lại. Sửa note không ghi ngược DB. Lịch sử event append-only cho các thay đổi đã được ghi nhận; snapshot cũ chỉ có baseline, không bịa lại quá khứ. Không xóa event/log để giảm lỗi trên giao diện.
+
+#Mẫu báo cáo
+
+Mã task | Trạng thái | Đã làm | Đang làm/Bị chặn | Bước tiếp | Bằng chứng | Đồng bộ local/cloud.
+
+Không tự gán phần trăm khi chưa có cách đo. Không nói đã giao Qwen/Claude/Gemini nếu chưa có biên nhận thật. Khi không thao tác được Monitor, báo rõ và ghi pending report để nộp lại sau; không giả vờ đã sync.

@@ -1,0 +1,43 @@
+ĐẶC TẢ SẢN PHẨM NGÀY MỚI 0.1
+
+NGƯỜI DÙNG VÀ CÂU HỎI
+PM muốn một đầu mối trả lời: Hôm nay họp gì? Tôi chủ trì mấy cuộc? Dự án đang
+ở đâu so với kế hoạch? Cuộc này cần báo cáo gì? Tôi cần chốt/gỡ việc nào trước?
+
+KÍCH HOẠT
+“Khởi động ngày mới” -> dựng report theo as_of và timezone được chỉ định.
+Không dùng đồng hồ model để tự đoán ngày. Báo ngày, cutoff và phạm vi nguồn.
+“Họp M-01 cần gì?” -> bộ chuẩn bị dùng đúng meeting_id và project_id đã map.
+“Cập nhật lại” -> tạo snapshot/report mới có id; không ghi đè báo cáo cũ.
+
+BẢN TIN BẮT BUỘC
+A. Phạm vi tin cậy: nguồn fresh/stale/partial/unavailable, hai timestamp và câu
+   nói rõ số đếm chưa đầy đủ nếu thiếu nguồn. Không biến unavailable thành 0.
+B. Lịch: cuộc giờ cụ thể hôm nay, đã kết thúc/còn lại, confirmed/tentative,
+   xung đột, hủy bị loại, all-day riêng. Số chủ trì chỉ theo role rõ và confirmed.
+C. Tiến độ: số task trong snapshot, task kẹt/trễ, mốc và baseline nếu có. Không
+   dùng số task done chia tổng snapshot làm phần trăm hoàn thành toàn dự án.
+D. Chuẩn bị họp: mục tiêu/agenda confirmed, đề xuất riêng, evidence dự án,
+   action từ lần trước khi có, dữ liệu còn thiếu, quyết định cần PM chốt.
+E. Ưu tiên: đề xuất hành động có evidence_id, người cần phối hợp và lý do.
+F. Câu cần xác nhận: vai trò unknown, lịch conflict, candidate từ tin nhắn,
+   map project chưa có. Không hỏi lại thứ đã đọc được từ nguồn.
+
+PHẠM VI BẢN ĐẦU
+Đọc JSON chuẩn hóa và xuất JSON + văn bản. Một Gemini tổng hợp/ngôn ngữ;
+phần định danh, lọc ngày, dedupe, đếm và freshness bằng logic kiểm tra được.
+Nguồn thật chọn từng nguồn, read-only, sau khi xác nhận tài khoản/quyền/tool.
+Không đồng bộ hai chiều, không tự gửi agenda/biên bản hay tạo task giao người khác.
+
+KHẢ NĂNG TRÊN WEB VÀ CLI
+Gemini web: có thể đọc tài liệu/fixture được cung cấp và soạn report. Các quyền
+kết nối tùy môi trường phải kiểm tra, không suy từ nhãn Pro. Nếu không có tool,
+chưa thể xem là đã cập nhật file/Monitor hoặc chạy test.
+CLI/executor: chạy runner, test, adapter đã được phép; có log/readback. Claude
+Code tùy chọn, không bắt buộc cho vòng thử đọc hiểu bằng dữ liệu giả lập.
+
+NGHIỆM THU VÒNG OFFLINE
+Đúng số đếm fixture; mọi kết luận dựa dữ liệu có evidence; nói rõ Google thiếu,
+project cũ, role chưa biết và đề xuất agenda chưa phải agenda chính thức.
+19 test reference phải qua ở môi trường chạy. Một người đọc thấy phải chuẩn
+bị gì cho hai cuộc chủ trì và xử lý conflict nào, không bị báo “đủ mọi lịch”.

@@ -1,0 +1,33 @@
+CÁCH NỐI VÀO BÀN ĐIỀU PHỐI
+
+Một cửa vào cho PM, các vai trò dữ liệu tách rõ:
+1. Ngày mới: màn hình/bản tin tổng hợp lịch + dự án + chuẩn bị họp.
+2. Dự án: task nghiệp vụ, mốc, blocker, baseline, người chịu trách nhiệm.
+3. Lượt AI/Monitor: thu nguồn, chuẩn hóa, dựng report, review; exit code và evidence.
+4. Cẩm nang Agile: hướng dẫn nguyên tắc liên quan quyết định, không làm nguồn số liệu.
+
+Không lấy task AI “thu lịch hoàn tất” làm task dự án “xong”. Không nhập trạng thái
+ở hai nơi. ID report liên kết job_id và source_snapshot_id; evidence dẫn về snapshot
+đúng cutoff. Phần này là thiết kế adapter, chưa có integration tự động.
+
+PIPELINE ĐỀ XUẤT
+collect (read-only) -> snapshot chuẩn hóa -> validate -> dedupe -> brief engine ->
+Gemini diễn giải -> kiểm tra evidence/coverage -> report đã lưu -> readback -> PM.
+Mỗi lỗi collector độc lập; nguồn lỗi vẫn được khai báo. Không bỏ nguồn lỗi để tạo
+ảo giác report đầy đủ. Không retry vô hạn, không log token/nội dung mail thừa.
+
+TÍCH HỢP NGUỒN THẬT
+Trước mỗi adapter: xác nhận platform, tenant/account, tool hiện có, quyền read,
+phạm vi calendar/project/channel, thời gian, danh tính PM, cutoff, nơi lưu được phép.
+Đọc tài liệu chính thức hiện hành tại lúc triển khai trước chọn endpoint/scope.
+Không tự đăng ký app, cấp admin consent hay xuất dữ liệu công ty ra Drive cá nhân.
+Bản đầu ưu tiên một calendar và một nguồn project được phép; thêm Teams/Slack sau.
+Nếu chỉ có export file được phép, dùng adapter file trước và báo độ cũ.
+
+TRẠNG THÁI VÀ VAULT
+Áp dụng QUY-TAC-BAO-CAO-VA-DONG-BO.txt: Monitor nguồn chuẩn trạng thái thực thi;
+vault chiếu lại. Trong web không có quyền ghi Monitor -> pending_monitor_reports,
+không ghi “đã sync”. Ghi rule/hand-off trong vault là bối cảnh, không đẩy ngược DB.
+Bản monitor v0.6.3 ở nhà có watcher xuất local khi DB đổi; gói portable 0.6.2 và
+máy công ty chưa tự có tính năng này. Phải tích hợp và kiểm tra riêng, không suy
+rằng rule đã viết tức mọi agent tương lai tự tuân thủ.

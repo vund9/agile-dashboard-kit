@@ -1,0 +1,16 @@
+PHẠM VI RÀ NỘI DUNG
+
+Bản mẫu cá nhân do AI hỗ trợ. Chỉ giữ logic/kiến thức tổng quát và dữ liệu giả lập.
+Đã bỏ tên dự án/tổ chức cũ, bối cảnh nhiều tài khoản và đường dẫn máy nhà không
+cần thiết. Chương nguồn gốc vẫn ghi rõ là tài liệu cá nhân do AI biên soạn; phần
+tham chiếu công khai và giấy phép/nguồn được giữ. Không đổi thành tài liệu “nội bộ
+chính thức”, không obfuscate code, không tắt công cụ giám sát hay vượt quyền IT.
+
+Không chứa DB/log vận hành thật, cache chat, dữ liệu lịch/mail công ty, token,
+mật khẩu hoặc thư viện executable tải ngoài. Có mã Python đọc được, CSV/JSON
+giả lập và HTML/Markdown kiến thức. Công cụ preflight chỉ kiểm tra môi trường,
+không cài Mole hoặc phần mềm khác, không gọi mạng.
+
+Việc rà theo từ khóa và kiểm tra mẫu không là chứng nhận bảo mật đầy đủ. Kiểm tra
+IT, license hoặc quyền chạy tại công ty là bước riêng trong môi trường đích.
+Bản cũ giữ nguyên trong kho cá nhân để truy vết, không coi bản mới xóa được lịch sử.

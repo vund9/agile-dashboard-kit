@@ -1,0 +1,42 @@
+WORKDAY TOOLKIT — BẢN THỬ DÙNG CHUNG v0.2
+Đây là bản mẫu CÁ NHÂN do AI hỗ trợ biên soạn. Không phải phần mềm chính thức
+của tổ chức nào; không có dữ liệu công ty, lịch thật hoặc token trong gói.
+
+MỤC ĐÍCH
+Một gói để đánh giá khả năng chạy tại môi trường được phép: Monitor task,
+logic bản tin Ngày mới và tài liệu Agile/Dashboard. Gói không tự kết nối dịch vụ.
+Bản này thay thế các ZIP cũ cho vòng đánh giá dùng chung; giữ gói cũ riêng trong
+Drive cá nhân làm lịch sử, không cần mang các gói cũ sang máy mới.
+
+TRÊN WINDOWS
+1. Chỉ chạy ở môi trường tổ chức cho phép. Giải nén vào thư mục local.
+2. Kiểm tra Python: py -3 --version (cần Python 3.9 trở lên).
+3. Tại thư mục gói, chạy: py -3 -X utf8 preflight.py
+4. Đọc preflight-report.json. Chỉ trên Windows thật mới có windows_native_tested=true.
+   all_checks_passed=true xác nhận test lõi, không chứng minh giao diện TUI đã tốt.
+5. Xem Monitor: py -3 -X utf8 monitor\monitor.py status
+   Thử giao diện: py -3 -X utf8 monitor\monitor.py watch
+   Nếu thiếu curses, dùng status/show/history/log; không tự cài gói khi chưa được phép.
+6. Đọc kiến thức: mở knowledge/index.html trong trình duyệt, không cần server.
+
+Mac/Linux dùng python3 thay py -3. Test tạo dữ liệu tạm, không đụng công việc thật.
+Monitor thật dùng thư mục local riêng qua WORKDAY_MONITOR_HOME; không để DB đang
+chạy trong thư mục cloud sync. Biến cấu hình bản thử này có tiền tố WORKDAY_;
+không dùng chung DB với bản cài máy nhà. Đây là instance độc lập để đánh giá.
+
+GIỚI HẠN ĐÃ BIẾT
+Chưa chạy Windows thật tại thời điểm đóng gói. Monitor chưa phát hiện worker
+bị kill trên Windows. TUI phụ thuộc curses/terminal. Lõi JSON/SQLite có test,
+nhưng phải chạy preflight trên máy đích mới xác nhận được môi trường đó.
+Mole không kèm trong gói; bản cài Mac không dùng lại trên Windows. Cầu nối Gemini/
+Codex chạy ở máy nhà, không có trong gói và không được cài thành remote access.
+
+GEMINI
+Nạp GEMINI-BOOTSTRAP.txt và PROGRESS.json để làm việc từng bước. Đường dẫn file
+Ngày mới nằm dưới morning/. Executor đọc EXECUTOR-HANDOFF.txt; các lệnh trong
+file đó cần chạy ở thư mục morning/ hoặc thêm tiền tố morning/.
+
+NGUỒN GỐC VÀ RÀ NỘI DUNG
+Đã loại bối cảnh dự án/công ty cũ và cấu hình cá nhân không phục vụ mục đích dùng
+chung. Không mã hóa hay che giấu mã nguồn. Đây không phải chứng nhận IT chấp thuận;
+người dùng vẫn cần kênh và môi trường được tổ chức cho phép. Xem CONTENT-REVIEW.txt.

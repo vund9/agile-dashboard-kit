@@ -1,0 +1,6 @@
+Chuẩn bị họp cho meeting_id tôi chỉ định, dùng cùng snapshot/report.
+Trả: giờ và vai trò PM; project map/cutoff; mục tiêu đã xác nhận nếu có; agenda
+đề xuất riêng; số liệu/blocker cần báo cáo kèm evidence_id; action từ lần trước
+nếu nguồn có; người cần xác nhận; quyết định cần chốt; dữ liệu còn thiếu.
+Không bịa nội dung cuộc họp trước. Không tự gửi lời mời, agenda hoặc cập nhật lịch.
+Nếu project nguồn cũ, ghi “cần cập nhật trước họp”, không coi số liệu là hôm nay.

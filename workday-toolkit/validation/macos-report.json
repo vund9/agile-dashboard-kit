@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-11-25T00:16:30.424298+07:00",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "checks": [
+    {
+      "name": "python_3_9_or_later",
+      "passed": true,
+      "detail": "3.9.6"
+    },
+    {
+      "name": "utf8_file_readback",
+      "passed": true,
+      "detail": "Temporary directory only"
+    },
+    {
+      "name": "sqlite_readback",
+      "passed": true,
+      "detail": "3.54.0"
+    },
+    {
+      "name": "monitor/test_monitor.py",
+      "passed": true,
+      "detail": "PASS: transitions, separate SQL writer, no duplicate baseline, no timestamp spam, filters, history Unicode\n"
+    },
+    {
+      "name": "monitor/test_handoff.py",
+      "passed": true,
+      "detail": "PASS: portable CLI evidence guard, duplicate ID, rollback, worker success/failure, log, timeline, totals\n"
+    },
+    {
+      "name": "morning/reference/test_reference.py",
+      "passed": true,
+      "detail": "...................\n----------------------------------------------------------------------\nRan 19 tests in 0.006s\n\nOK\n"
+    }
+  ],
+  "all_checks_passed": true,
+  "windows_native_tested": false,
+  "windows_checks_passed": false,
+  "curses_importable": true,
+  "tui_interaction_tested": false,
+  "notes": [
+    "This report reflects this OS only.",
+    "Importable curses does not prove interactive UI quality.",
+    "No connectors, admin actions, software installation or provider requests."
+  ]
+}

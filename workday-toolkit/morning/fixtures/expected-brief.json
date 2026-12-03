@@ -1,0 +1,294 @@
+{
+  "schema_version": "0.1",
+  "synthetic": true,
+  "as_of": "2026-11-25T08:00:00+07:00",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "coverage": "partial",
+  "source_health": [
+    {
+      "source_id": "outlook-demo",
+      "status": "fresh",
+      "fetched_at": "2026-11-25T07:55:00+07:00",
+      "data_as_of": "2026-11-25T07:55:00+07:00",
+      "evidence_id": "outlook-demo"
+    },
+    {
+      "source_id": "teams-demo",
+      "status": "fresh",
+      "fetched_at": "2026-11-25T07:56:00+07:00",
+      "data_as_of": "2026-11-25T07:56:00+07:00",
+      "evidence_id": "teams-demo"
+    },
+    {
+      "source_id": "google-demo",
+      "status": "unavailable",
+      "fetched_at": null,
+      "data_as_of": null,
+      "evidence_id": "google-demo"
+    },
+    {
+      "source_id": "project-demo",
+      "status": "stale",
+      "fetched_at": "2026-11-25T07:58:00+07:00",
+      "data_as_of": "2026-11-23T17:00:00+07:00",
+      "evidence_id": "project-demo"
+    },
+    {
+      "source_id": "slack-demo",
+      "status": "partial",
+      "fetched_at": "2026-11-25T07:54:00+07:00",
+      "data_as_of": "2026-11-25T07:54:00+07:00",
+      "evidence_id": "slack-demo"
+    }
+  ],
+  "meeting_counts": {
+    "scheduled": 4,
+    "confirmed": 4,
+    "tentative": 0,
+    "ended": 1,
+    "upcoming_or_ongoing": 3,
+    "conduct_confirmed": 2,
+    "conduct_remaining": 2,
+    "role_unknown": 1,
+    "all_day_items": 1
+  },
+  "meetings": [
+    {
+      "id": "M-NIGHT",
+      "canonical_id": "NIGHT-24",
+      "occurrence_start": "2026-11-24T23:45:00+07:00",
+      "source_id": "outlook-demo",
+      "start": "2026-11-24T23:45:00+07:00",
+      "end": "2026-11-25T00:15:00+07:00",
+      "title": "Trao đổi ca đêm",
+      "user_role": "attendee",
+      "status": "confirmed",
+      "all_day": false,
+      "project_id": "P-ALPHA",
+      "updated_at": "2026-11-24T17:00:00+07:00",
+      "evidence_id": "M-NIGHT-E",
+      "agenda_confirmed": [],
+      "source_evidence": [
+        {
+          "source_id": "outlook-demo",
+          "evidence_id": "M-NIGHT-E"
+        }
+      ],
+      "needs_preparation": false,
+      "agenda_proposed": [
+        "Xác nhận tiến độ và số liệu còn thiếu",
+        "Gỡ blocker và chốt người phụ trách",
+        "Chốt quyết định, hạn và bước theo dõi"
+      ],
+      "prep_evidence": [
+        "TASK-DEMO-01",
+        "TASK-DEMO-02"
+      ],
+      "project_data_status": "stale",
+      "prep_status": "incomplete",
+      "timing": "ended"
+    },
+    {
+      "id": "M-01",
+      "canonical_id": "DAILY-25",
+      "occurrence_start": "2026-11-25T09:00:00+07:00",
+      "source_id": "outlook-demo",
+      "start": "2026-11-25T09:00:00+07:00",
+      "end": "2026-11-25T09:20:00+07:00",
+      "title": "Daily Alpha",
+      "user_role": "host",
+      "status": "confirmed",
+      "all_day": false,
+      "project_id": "P-ALPHA",
+      "updated_at": "2026-11-24T17:00:00+07:00",
+      "evidence_id": "M-01-E",
+      "agenda_confirmed": [],
+      "source_evidence": [
+        {
+          "source_id": "outlook-demo",
+          "evidence_id": "M-01-E"
+        },
+        {
+          "source_id": "teams-demo",
+          "evidence_id": "M-01-TEAMS-E"
+        }
+      ],
+      "needs_preparation": true,
+      "agenda_proposed": [
+        "Xác nhận tiến độ và số liệu còn thiếu",
+        "Gỡ blocker và chốt người phụ trách",
+        "Chốt quyết định, hạn và bước theo dõi"
+      ],
+      "prep_evidence": [
+        "TASK-DEMO-01",
+        "TASK-DEMO-02"
+      ],
+      "project_data_status": "stale",
+      "prep_status": "incomplete",
+      "timing": "upcoming"
+    },
+    {
+      "id": "M-02",
+      "canonical_id": "REVIEW-25",
+      "occurrence_start": "2026-11-25T09:15:00+07:00",
+      "source_id": "outlook-demo",
+      "start": "2026-11-25T09:15:00+07:00",
+      "end": "2026-11-25T10:00:00+07:00",
+      "title": "Review phương án",
+      "user_role": "unknown",
+      "status": "confirmed",
+      "all_day": false,
+      "project_id": "P-ALPHA",
+      "updated_at": "2026-11-24T17:00:00+07:00",
+      "evidence_id": "M-02-E",
+      "agenda_confirmed": [],
+      "source_evidence": [
+        {
+          "source_id": "outlook-demo",
+          "evidence_id": "M-02-E"
+        }
+      ],
+      "needs_preparation": false,
+      "agenda_proposed": [
+        "Xác nhận tiến độ và số liệu còn thiếu",
+        "Gỡ blocker và chốt người phụ trách",
+        "Chốt quyết định, hạn và bước theo dõi"
+      ],
+      "prep_evidence": [
+        "TASK-DEMO-01",
+        "TASK-DEMO-02"
+      ],
+      "project_data_status": "stale",
+      "prep_status": "incomplete",
+      "timing": "upcoming"
+    },
+    {
+      "id": "M-03",
+      "canonical_id": "PLAN-25",
+      "occurrence_start": "2026-11-25T14:00:00+07:00",
+      "source_id": "outlook-demo",
+      "start": "2026-11-25T14:00:00+07:00",
+      "end": "2026-11-25T15:00:00+07:00",
+      "title": "Planning tuần tới",
+      "user_role": "host",
+      "status": "confirmed",
+      "all_day": false,
+      "project_id": "P-ALPHA",
+      "updated_at": "2026-11-24T17:00:00+07:00",
+      "evidence_id": "M-03-E",
+      "agenda_confirmed": [],
+      "source_evidence": [
+        {
+          "source_id": "outlook-demo",
+          "evidence_id": "M-03-E"
+        }
+      ],
+      "needs_preparation": true,
+      "agenda_proposed": [
+        "Xác nhận tiến độ và số liệu còn thiếu",
+        "Gỡ blocker và chốt người phụ trách",
+        "Chốt quyết định, hạn và bước theo dõi"
+      ],
+      "prep_evidence": [
+        "TASK-DEMO-01",
+        "TASK-DEMO-02"
+      ],
+      "project_data_status": "stale",
+      "prep_status": "incomplete",
+      "timing": "upcoming"
+    }
+  ],
+  "all_day_items": [
+    {
+      "id": "M-ALLDAY",
+      "canonical_id": "ALLDAY-25",
+      "occurrence_start": "2026-11-25T00:00:00+07:00",
+      "source_id": "outlook-demo",
+      "start": "2026-11-25T00:00:00+07:00",
+      "end": "2026-11-26T00:00:00+07:00",
+      "title": "Mốc nộp tài liệu",
+      "user_role": "unknown",
+      "status": "confirmed",
+      "all_day": true,
+      "project_id": "P-ALPHA",
+      "updated_at": "2026-11-24T17:00:00+07:00",
+      "evidence_id": "M-ALLDAY-E",
+      "agenda_confirmed": [],
+      "source_evidence": [
+        {
+          "source_id": "outlook-demo",
+          "evidence_id": "M-ALLDAY-E"
+        }
+      ]
+    }
+  ],
+  "overlaps": [
+    {
+      "meeting_ids": [
+        "M-01",
+        "M-02"
+      ],
+      "evidence_ids": [
+        "M-01-E",
+        "M-02-E"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "project_id": "P-ALPHA",
+      "name": "Cổng yêu cầu Alpha (giả lập)",
+      "tasks_in_snapshot": 4,
+      "done_in_snapshot": 1,
+      "blocked_ids": [
+        "T-01"
+      ],
+      "overdue_ids": [
+        "T-01"
+      ],
+      "source_status": "stale",
+      "data_as_of": "2026-11-23T17:00:00+07:00",
+      "milestone_due": "2026-11-27",
+      "milestone_conclusion": "not_assessed",
+      "reason": "Snapshot counts are not whole-project progress or a forecast.",
+      "evidence_ids": [
+        "PROJECT-DEMO-01",
+        "TASK-DEMO-01",
+        "TASK-DEMO-02",
+        "TASK-DEMO-03",
+        "TASK-DEMO-04"
+      ]
+    }
+  ],
+  "priorities": [
+    {
+      "action": "Cập nhật nguồn tiến độ Cổng yêu cầu Alpha (giả lập) trước khi báo cáo như dữ liệu hôm nay.",
+      "evidence_ids": [
+        "project-demo",
+        "PROJECT-DEMO-01"
+      ]
+    },
+    {
+      "action": "Xác nhận/gỡ blocker T-01 với Dev A; số liệu theo snapshot, chưa coi là trạng thái live.",
+      "evidence_ids": [
+        "TASK-DEMO-01"
+      ]
+    }
+  ],
+  "appointment_candidates": [
+    {
+      "id": "CAND-01",
+      "source_id": "slack-demo",
+      "text": "Mai 16h xem lại phương án nhé",
+      "proposed_start": "2026-11-25T16:00:00+07:00",
+      "state": "needs_confirmation",
+      "evidence_id": "MSG-DEMO-01"
+    }
+  ],
+  "limitations": [
+    "Only configured, supplied sources; no live connectors.",
+    "Role unknown is not counted as host.",
+    "Agenda proposed is not confirmed meeting content.",
+    "No calendar or message writes."
+  ]
+}

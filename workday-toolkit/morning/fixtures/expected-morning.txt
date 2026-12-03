@@ -1,0 +1,37 @@
+BẢN TIN MẪU — GIẢ LẬP 25/11/2026, 08:00 UTC+7
+
+MỨC ĐẦY ĐỦ: CHƯA ĐỦ TOÀN BỘ LỊCH.
+Outlook/Teams có snapshot mới; Google Calendar chưa đọc được [google-demo].
+Tiến độ Alpha mới đến 23/11 17:00, dù vừa được lấy lúc 07:58 hôm nay
+[project-demo]. Slack chỉ đọc được một phần [slack-demo].
+
+LỊCH TRONG PHẠM VI ĐÃ CÓ
+Có 4 cuộc có giờ giao với ngày hôm nay, 1 đã kết thúc, còn 3 cuộc. Có 2 cuộc
+confirmed PM chủ trì, còn 1 cuộc chưa xác định vai trò. 1 mốc all-day riêng.
+- 23:45 hôm trước–00:15: Trao đổi ca đêm; đã kết thúc [M-NIGHT-E].
+- 09:00–09:20: Daily Alpha; PM chủ trì [M-01-E, M-01-TEAMS-E]. Hai bản Outlook/
+  Teams là cùng occurrence, chỉ tính một cuộc.
+- 09:15–10:00: Review phương án; vai trò PM chưa biết [M-02-E].
+- 14:00–15:00: Planning tuần tới; PM chủ trì [M-03-E].
+Daily và Review trùng 09:15–09:20: đề xuất xác nhận người đại diện/đổi lịch,
+chưa tự thay lịch. Họp hủy không tính; Daily ngày mai không tính.
+Lời hẹn “mai 16h” chỉ là candidate cần xác nhận, chưa cộng lịch [MSG-DEMO-01].
+
+TIẾN ĐỘ ALPHA THEO SNAPSHOT CŨ
+1/4 task trong snapshot done; không phải 25% toàn dự án. T-01 blocked và hạn
+24/11 đã qua; T-02 chờ review; T-03 đang làm [TASK-DEMO-01..04]. Mốc demo 27/11
+đã biết, chưa có baseline đủ để kết luận đúng hạn/trễ [PROJECT-DEMO-01].
+
+CHUẨN BỊ HAI CUỘC CHỦ TRÌ — AGENDA ĐỀ XUẤT, CHƯA XÁC NHẬN
+09:00 Daily: cập nhật snapshot với team; hỏi Dev A blocker T-01; hỏi PM tiêu chí
+review T-02; chốt người và thời hạn xử lý. Dữ liệu cũ nên chưa báo tiến độ như
+hôm nay. Nguồn: PROJECT-DEMO-01, TASK-DEMO-01, TASK-DEMO-02.
+14:00 Planning: xác nhận mục tiêu, sức chứa và tác động blocker trước chọn việc.
+Đề xuất kiểm tra action từ kỳ trước; snapshot chưa có action log nên chưa biết.
+
+ƯU TIÊN PM
+1. Cập nhật nguồn tiến độ trước Daily [project-demo].
+2. Xác nhận cách xử lý trùng Daily/Review và vai trò ở M-02 [M-01-E, M-02-E].
+3. Gỡ blocker T-01 với Dev A và xác nhận T-02 [TASK-DEMO-01, TASK-DEMO-02].
+
+Đây là ví dụ dựa fixture, không xác nhận lịch, người hay công việc thật.
