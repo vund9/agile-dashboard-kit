@@ -4,7 +4,8 @@ Cập nhật repo: **08/12/2026**. Mỗi bộ có mục đích và phiên bản 
 
 | Bộ | Phiên bản / phạm vi | Đọc ở đâu |
 |---|---|---|
-| Company Agent Kit | 1.3; Company Desk PowerShell + backend1.3.0, ba vai trò và Skill điều phối | company-agent-kit/README.md |
+| Company Agent Kit | 1.4; Gemini Team 1.0, Company Desk PowerShell + backend1.3.0, ba vai trò và Skill điều phối | company-agent-kit/README.md |
+| Gemini Team | 1.0; 9 vai, 9 Skill adapter, quy tắc và hồ sơ mẫu; chưa cài tài khoản đích | company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md |
 | Monitor đi cùng Company Agent Kit | 0.6.4-review; code UTF-8 từ Workday Toolkit, DB mới độc lập | company-agent-kit/tools/monitor/USE.txt |
 | Workday Toolkit | 0.2; bản thử Ngày mới và preflight; giữ nguồn đã bàn giao | workday-toolkit/README.md |
 | Kiến thức Agile/Dashboard | v1 portable; ngày kiểm nguồn nằm trong từng chương | knowledge/README.md |

@@ -1,4 +1,4 @@
-COMPANY AGENT KIT v1.3 — kiểm tra 08/12/2026
+COMPANY AGENT KIT v1.4 — kiểm tra 08/12/2026
 
 PASS: 14 tests backend Company Desk trên Python3.9.6 và3.13.5/macOS. Gồm demo tách khỏi DB, empty không tạo file, DB read-only không thay schema/mtime, lỗi DB không che bằng nguồn khác, chống symlink escape, counts khi giới hạn dòng, UTF-8 pipe và lỗi tham số.
 PASS: Monitor0.6.4-review test_monitor.py và test_handoff.py với DB tạm; worker thành công/thất bại, lịch sử, evidence guard và UTF-8 pipe. Không dùng DB cá nhân.
@@ -10,3 +10,9 @@ CHƯA KIỂM: Windows/Dell, runtime launcher, Copilot/subagent, MCP, account/ten
 
 Monitor completed của managed process là PROCESS_OK/other trên Desk, chưa phải task DONE. DB và task Markdown chưa đồng bộ. Desk không tự chạy agent hay theo dõi mọi cuộc chat.
 Không có token, account, email, đường dẫn máy cá nhân, lịch sử chat, workbook/snapshot dự án hoặc DB/log cá nhân trong bộ mẫu.
+
+BỔ SUNG 1.4 — Gemini Team 1.0
+9 vai công việc/học tập,9 Skill adapter, quy tắc chung, mẫu đầu ra, hồ sơ/câu sai và ca
+kiểm. Frontmatter/relative links/privacy và reader offline đã kiểm local. Có forward
+test PM/Anh; chưa thử native Gemini/Gems/Skills hay cài trên tài khoản công ty.
+Xem gemini-team/VALIDATION.txt và gemini-team/SOURCES.md để biết phạm vi kiểm.

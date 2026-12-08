@@ -1,5 +1,5 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "target": "Company Windows; capabilities unverified",
   "files": {
     ".claude/agents/implementer.md": {
@@ -35,52 +35,52 @@
       "sha256": "d2264d1b87d18ea4eea8766996c069fb625de5541607ed70d808da416327f1c6"
     },
     ".github/copilot-instructions.md": {
-      "bytes": 3151,
-      "sha256": "1711ca2326133f47bb00799f557b2ac95af4173b90f3de4cc7b2a4d95b2c9225"
+      "bytes": 3236,
+      "sha256": "af327e4a91ba3353fcf969004699befcf8beb194ec3553d6ac9a02375728b68d"
     },
     ".gitignore": {
       "bytes": 100,
       "sha256": "2a7616d84c90fa8eadb3f2133a3dc9410da5bbce29d91245a633fd2aac544169"
     },
     "AGENTS.md": {
-      "bytes": 2744,
-      "sha256": "fda5aec3ccbf47ba4fe1594e1592817be9ac13ff2f46d1d3ec77c8860d012fe0"
+      "bytes": 2829,
+      "sha256": "f055804af560705378821ddcfff8545f9e59e0845f7ccf60c7e517c32e25bbe5"
     },
     "CHANGELOG.md": {
-      "bytes": 965,
-      "sha256": "e699321aefd8b647fe6ca9cd82ded87b0d2b442cc1a76f5a5f7e6a4ce783b161"
+      "bytes": 1494,
+      "sha256": "44430523cef987ec0b7f04de43655a62381510bca96adf33cd0f7586f63ff410"
     },
     "CLAUDE.md": {
-      "bytes": 3468,
-      "sha256": "d907c6419b0979f467c47a45129835ec0640aae1807a9ed237f92f361f70606d"
+      "bytes": 3553,
+      "sha256": "6528bf0aa09d9afc37926403ca550ea7ae4e56a34e3b26115b93e285a1c9908a"
     },
     "HANDOFF-GEMINI.txt": {
-      "bytes": 753,
-      "sha256": "5e9ace9e47ad7540e69a6a40f3caecdf37644fa72d3c564606061a2275e0d479"
+      "bytes": 904,
+      "sha256": "610015fd937445623cd238c54287d71487e8bbd32ad7344757796aeb2b6eeeb1"
     },
     "README.md": {
-      "bytes": 2950,
-      "sha256": "4681f5170ce03120ba9ee61e38786d8d61b292789ba736355a30c7c458b829b6"
+      "bytes": 3308,
+      "sha256": "0a1579ad446989136ef8ac59aad38ca9b89144b5b97479d59c8a6f25ca0ee335"
     },
     "README.txt": {
       "bytes": 1587,
       "sha256": "7bd19914cf3fa7c7afd62b5c34fd159f311633c05bf2617b1396f0b6a6442687"
     },
     "START-HERE.txt": {
-      "bytes": 2806,
-      "sha256": "685d7012d151459b2ac2fd55f2aaeccad61a3bdca40ad2f82af30bdbb3ba72f0"
+      "bytes": 3103,
+      "sha256": "d3c6056eb4c5d9fa54bd4445531f8458f6178e2d41094952a33f4b0cb9c1400c"
     },
     "Start-CompanyDesk.ps1": {
       "bytes": 20024,
       "sha256": "2981797fedad0b515cd5ece8eedd1c03f8e99a59e18b67754ae4873f56a637dd"
     },
     "VALIDATION.txt": {
-      "bytes": 1688,
-      "sha256": "429443dcb54616f72fb958330008a2f990dcfb3021456ebf700a82f6c71e5089"
+      "bytes": 2101,
+      "sha256": "a71bb556223a2105772d451db5dcf6a625dc47521ba69fb8d637384c8731c06b"
     },
     "context/BRIEF.md": {
-      "bytes": 1582,
-      "sha256": "483eb82fb1466f2fd6c16f6690df5f83669bea7ebbee24d2727715b96082d2b0"
+      "bytes": 1644,
+      "sha256": "c6f752cea1d6a1cfcfcf9fb82fde834c8cef14cd66d59af4fcb081cb20abd3db"
     },
     "context/CAPABILITIES.md": {
       "bytes": 2071,
@@ -93,6 +93,130 @@
     "fixtures/demo-status.csv": {
       "bytes": 238,
       "sha256": "59f0aec26d2503373d434d3df0d18f8ae57cf6e9fb90e44d3a258808313f545c"
+    },
+    "gemini-team/GEMINI-TEAM-READ-FIRST.txt": {
+      "bytes": 54549,
+      "sha256": "f3c4a14c3a8ab57013329bec0f111183565a5af60bf8724bd7ad9aa2eca9535d"
+    },
+    "gemini-team/HANDOFF-PACKET.txt": {
+      "bytes": 949,
+      "sha256": "6fbae70714ec0f4d8f51b7d67a5795390bda9dea3fe0a7a0f8ed080d015a7b1f"
+    },
+    "gemini-team/LEARNING-PROGRESS-TEMPLATE.txt": {
+      "bytes": 1137,
+      "sha256": "3f7c1f3c23c7b3f3a1f3b643d3e32a16402baa45cee2fad2cbcfb27236983ad8"
+    },
+    "gemini-team/MISTAKE-LOG-TEMPLATE.txt": {
+      "bytes": 752,
+      "sha256": "05ae5276cde57c5212023e78a080747c9b16bc73d68e9aecac0d408afd635b2b"
+    },
+    "gemini-team/OUTPUT-EXAMPLES.txt": {
+      "bytes": 3114,
+      "sha256": "7e3cf6b8327d735ae9764ce1ecc0ecd1e31b1c469bd1132e6ae4d670784c3f1c"
+    },
+    "gemini-team/PROJECT-BRIEF-TEMPLATE.txt": {
+      "bytes": 1336,
+      "sha256": "410c4f0fa7ae32c832431808b27211c802e35d4387ff19d029eb34f856ceb1f6"
+    },
+    "gemini-team/ROLE-CATALOG.json": {
+      "bytes": 2258,
+      "sha256": "44813177c81b17120359b362afbb0fd1d914b0c3f57e1101a23a8462703fdfdb"
+    },
+    "gemini-team/SOURCES.md": {
+      "bytes": 2730,
+      "sha256": "cfff6c7ec1c7357b2fbb6184dd706382b2561f16103cb22295f9b75cb27756aa"
+    },
+    "gemini-team/START-HERE-GEMINI-TEAM.md": {
+      "bytes": 8270,
+      "sha256": "fd57ebcbe2e5b24e200f8af8fdf3b3008070e5ba116568ab65e4fed53d289a03"
+    },
+    "gemini-team/TEAM-KNOWLEDGE.txt": {
+      "bytes": 7469,
+      "sha256": "32838be8ae388c6d807e8a6c0118d0ab08579b01e1cb482bbc8c632058c96779"
+    },
+    "gemini-team/TRAINING-AND-TESTS.txt": {
+      "bytes": 6815,
+      "sha256": "c359a4d61b66cdfec470ca478ecb345d78bb12b146b6c9e54053dbb4cd764221"
+    },
+    "gemini-team/VALIDATION.txt": {
+      "bytes": 1963,
+      "sha256": "bc145c305ee7eae9c346de72e79c5459b03c0ed443db2eacea1015e6440c0dd0"
+    },
+    "gemini-team/index.html": {
+      "bytes": 50284,
+      "sha256": "933a04cc57dd7ddaa48092e007414bd23da61ec3601861a9e9c7177a1355117c"
+    },
+    "gemini-team/roles/01-dieu-phoi.md": {
+      "bytes": 5107,
+      "sha256": "3dbe701bdeaa1fe5f7304ea6e93b572d0651ca269c660fdb6035db0be379e032"
+    },
+    "gemini-team/roles/02-pm.md": {
+      "bytes": 5104,
+      "sha256": "456f2738cea1b3dc86124dc6dd75fbc15bf3d78212392c00792fa24bf181dfee"
+    },
+    "gemini-team/roles/03-ba.md": {
+      "bytes": 5181,
+      "sha256": "685d07484b81a71daaba1d2854e13230fecd77c1799a78ae5feeeaccf3e2a227"
+    },
+    "gemini-team/roles/04-ky-thuat.md": {
+      "bytes": 4964,
+      "sha256": "f6a92f195b9c8b31d78ad4fb2d806235ab47ae3f421d793794db621224de1da3"
+    },
+    "gemini-team/roles/05-reviewer.md": {
+      "bytes": 5304,
+      "sha256": "4951f40225b2817dd84820132f9762a22953155c6a74350362c6455ec296e7ad"
+    },
+    "gemini-team/roles/06-mentor-anh.md": {
+      "bytes": 4082,
+      "sha256": "c93c6757133b91e519c08a01a9031895647c0899f41887a2e8086871f41e293d"
+    },
+    "gemini-team/roles/07-mentor-nhat.md": {
+      "bytes": 4224,
+      "sha256": "372143d5f62771f95651ed6560c24e8618510dc0844e82c3022d131d01c7a775"
+    },
+    "gemini-team/roles/08-mentor-pmp.md": {
+      "bytes": 4809,
+      "sha256": "3af7e6cf88679c39ee6ea39681355cac5b66246baf46827f166519d5ceb756d1"
+    },
+    "gemini-team/roles/09-mentor-claude.md": {
+      "bytes": 4871,
+      "sha256": "b22cf2eb44986ffd9e155f1b5f26c6fcb5dbcfdb89b7d266f43aedd193ec3f24"
+    },
+    "gemini-team/skills/analyze-business-requirements/SKILL.md": {
+      "bytes": 6901,
+      "sha256": "88c8490cf10a8c6a051667b5df75369ad98665f8f148ad70fc8f3b11b5499e8c"
+    },
+    "gemini-team/skills/coach-workplace-english/SKILL.md": {
+      "bytes": 5806,
+      "sha256": "396c6e51f99fbb7d32b1e60a57fbebe1f838d3466995140cf98f0e1c514d5639"
+    },
+    "gemini-team/skills/coach-workplace-japanese/SKILL.md": {
+      "bytes": 5963,
+      "sha256": "37254159899c0dd8bfb83a6c0355d0b8555255cb30cab3695134ced948717bb5"
+    },
+    "gemini-team/skills/coordinate-work-and-study/SKILL.md": {
+      "bytes": 6831,
+      "sha256": "76e3315d629898ab59b2c106bf231f54e38198664b68ae24812070e83c2c412f"
+    },
+    "gemini-team/skills/develop-technical-solutions/SKILL.md": {
+      "bytes": 6714,
+      "sha256": "06de0eac4c8953d3cf218238028defc372ba8e5c1f339e66e5358422568ba329"
+    },
+    "gemini-team/skills/learn-claude-agent-design/SKILL.md": {
+      "bytes": 6615,
+      "sha256": "9911a80a61f1533d6abe496e7a3c6a7dbd586d110bdb0b1d9f62b78871095a67"
+    },
+    "gemini-team/skills/learn-project-management/SKILL.md": {
+      "bytes": 6554,
+      "sha256": "0b2c9cdecd5881bb4714572f8dace0ca9c34afd805484a03382590fbe25d9dc4"
+    },
+    "gemini-team/skills/plan-project-work/SKILL.md": {
+      "bytes": 6826,
+      "sha256": "364ae8cb766d1a6bc57f248851ebb4a5b53d0ec560e42e73f7db4d256cc9188a"
+    },
+    "gemini-team/skills/review-delivery-evidence/SKILL.md": {
+      "bytes": 7020,
+      "sha256": "6e189aedcd8f91a22d93bba7b1d47671add19e384f47b2e44ed9334760092dd8"
     },
     "setup/COMPANY-DESK.txt": {
       "bytes": 6197,

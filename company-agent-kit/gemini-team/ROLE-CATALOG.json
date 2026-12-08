@@ -1,0 +1,62 @@
+{
+  "team_version": "1.0",
+  "date": "2026-12-08",
+  "roles": [
+    {
+      "label": "Điều phối",
+      "role_file": "roles/01-dieu-phoi.md",
+      "skill_file": "skills/coordinate-work-and-study/SKILL.md",
+      "sha256": "76e3315d629898ab59b2c106bf231f54e38198664b68ae24812070e83c2c412f"
+    },
+    {
+      "label": "PM",
+      "role_file": "roles/02-pm.md",
+      "skill_file": "skills/plan-project-work/SKILL.md",
+      "sha256": "364ae8cb766d1a6bc57f248851ebb4a5b53d0ec560e42e73f7db4d256cc9188a"
+    },
+    {
+      "label": "BA",
+      "role_file": "roles/03-ba.md",
+      "skill_file": "skills/analyze-business-requirements/SKILL.md",
+      "sha256": "88c8490cf10a8c6a051667b5df75369ad98665f8f148ad70fc8f3b11b5499e8c"
+    },
+    {
+      "label": "Kỹ thuật",
+      "role_file": "roles/04-ky-thuat.md",
+      "skill_file": "skills/develop-technical-solutions/SKILL.md",
+      "sha256": "06de0eac4c8953d3cf218238028defc372ba8e5c1f339e66e5358422568ba329"
+    },
+    {
+      "label": "Reviewer",
+      "role_file": "roles/05-reviewer.md",
+      "skill_file": "skills/review-delivery-evidence/SKILL.md",
+      "sha256": "6e189aedcd8f91a22d93bba7b1d47671add19e384f47b2e44ed9334760092dd8"
+    },
+    {
+      "label": "Mentor Anh",
+      "role_file": "roles/06-mentor-anh.md",
+      "skill_file": "skills/coach-workplace-english/SKILL.md",
+      "sha256": "396c6e51f99fbb7d32b1e60a57fbebe1f838d3466995140cf98f0e1c514d5639"
+    },
+    {
+      "label": "Mentor Nhật",
+      "role_file": "roles/07-mentor-nhat.md",
+      "skill_file": "skills/coach-workplace-japanese/SKILL.md",
+      "sha256": "37254159899c0dd8bfb83a6c0355d0b8555255cb30cab3695134ced948717bb5"
+    },
+    {
+      "label": "Mentor PMP",
+      "role_file": "roles/08-mentor-pmp.md",
+      "skill_file": "skills/learn-project-management/SKILL.md",
+      "sha256": "0b2c9cdecd5881bb4714572f8dace0ca9c34afd805484a03382590fbe25d9dc4"
+    },
+    {
+      "label": "Mentor Claude",
+      "role_file": "roles/09-mentor-claude.md",
+      "skill_file": "skills/learn-claude-agent-design/SKILL.md",
+      "sha256": "9911a80a61f1533d6abe496e7a3c6a7dbd586d110bdb0b1d9f62b78871095a67"
+    }
+  ],
+  "canonical_source": "roles/*.md; skills are generated adapters",
+  "native_account_setup": "NOT RUN"
+}

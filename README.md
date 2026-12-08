@@ -9,7 +9,18 @@ Bộ kiến thức tiếng Việt và dashboard demo để học vận hành Agi
 
 Phần dashboard và kiến thức HTML chạy sau khi tải, không cần Internet, tài khoản, server, AI hoặc cài thư viện. Công cụ Python/PowerShell bên dưới có điều kiện riêng. Các liên kết nguồn chính thức chỉ truy cập mạng khi bạn chủ động mở.
 
-## Company Desk và bộ điều phối v1.3
+## Đội trợ lý Gemini — bắt đầu ở đây
+
+Bộ mới dành cho **Gemini Pro trên web**: [Gemini Team — 9 vai trò](company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md).
+
+- **Công việc:** Điều phối, PM, BA, Kỹ thuật, Reviewer.
+- **Học tập:** mentor Anh, Nhật, PMP và Claude.
+- **Luyện cách làm:** instructions riêng, quy tắc chung, mẫu output, bài thử, hồ sơ tiến độ/câu sai và handoff.
+- **Lấy một file cho Gemini đọc trước:** [GEMINI-TEAM-READ-FIRST.txt](company-agent-kit/gemini-team/GEMINI-TEAM-READ-FIRST.txt).
+
+Tải toàn repo, giải nén rồi chọn hướng dẫn **Gems** hoặc **Skills** theo menu tài khoản. Có 9 role instructions và 9 SKILL.md tương ứng; không import nguyên ZIP repo thành một Skill. Chưa tạo/cài trên tài khoản công ty và chưa xác minh 9 vai tự gọi nhau. Monitor/PowerShell là công cụ local riêng.
+
+## Company Desk và bộ điều phối v1.4
 
 Bắt đầu tại [Company Agent Kit](company-agent-kit/README.md). Đã gom **dashboard PowerShell, Monitor, Skill điều phối, ba vai trò agent, bối cảnh chung, task mẫu và handoff Gemini**. Tải toàn repo bằng **Code → Download ZIP** để lấy đủ bộ; không cần tải từng file.
 
@@ -47,7 +58,7 @@ Không commit các ZIP gói cũ; Download ZIP của GitHub đã đóng gói toà
 - [Nguồn và bài học](knowledge/skills/agile-dashboard-design/references/07-provenance-and-lessons.md), [tài liệu chính thức](knowledge/skills/agile-dashboard-design/references/08-sources.md).
 - Chưa chỉ định giấy phép open-source. Việc repo public không phải tuyên bố cấp thêm quyền đối với tài liệu bên thứ ba được dẫn nguồn.
 
-Cập nhật repo: 08/12/2026 — thêm Company Agent Kit1.3; các bộ cũ giữ phạm vi và phiên bản riêng. Nguồn kiến thức giữ ngày xác minh ghi trong từng chương; không tự coi lần đóng gói là xác minh nguồn mới.
+Cập nhật repo: 08/12/2026 — thêm Company Agent Kit1.4; các bộ cũ giữ phạm vi và phiên bản riêng. Nguồn kiến thức giữ ngày xác minh ghi trong từng chương; không tự coi lần đóng gói là xác minh nguồn mới.
 
 ## Workday Toolkit v0.2
 
@@ -57,7 +68,7 @@ Bổ sung [Workday Toolkit](workday-toolkit/README.md): mã nguồn Monitor qu�
 
 | Thư mục | Mục đích | Điểm vào |
 |---|---|---|
-| company-agent-kit/ | Điều phối và Company Desk PowerShell mới | README.md, Start-CompanyDesk.ps1 |
+| company-agent-kit/ | Đội Gemini web, điều phối và Company Desk PowerShell | README.md, gemini-team/START-HERE-GEMINI-TEAM.md |
 | dashboard/ | Demo dashboard web với dữ liệu giả lập | index.html |
 | knowledge/ | Kiến thức Agile và Skill thiết kế dashboard | index.html |
 | workday-toolkit/ | Bộ tham chiếu Ngày mới, preflight và Monitor đã bàn giao | START-HERE.txt |

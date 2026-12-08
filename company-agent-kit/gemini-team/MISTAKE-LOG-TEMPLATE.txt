@@ -1,0 +1,15 @@
+NHẬT KÝ LỖI / CÂU SAI — MẪU TRỐNG
+Môn / phiên bản / ngày cập nhật:
+
+ID:
+Ngày / chủ đề / nguồn hoặc bài tự soạn:
+Đề bài hoặc câu người học thật sự viết:
+Đáp án gốc của người học:
+Đáp án/sửa câu có giải thích:
+Nguyên nhân: thiếu khái niệm / áp sai tình huống / ngữ pháp / từ vựng / khác:
+Bằng chứng người học đã hiểu lại:
+Flashcard hoặc bài biến thể cần tự làm:
+Mốc ôn đề xuất / kết quả lần ôn / trạng thái:
+
+Không tự điền "người học trả lời sai" từ một bài kiểm thử do agent tự chạy.
+Không lưu nguyên đề thi thật hoặc nội dung bị hạn chế; dùng ví dụ tự soạn.

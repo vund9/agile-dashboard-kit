@@ -1,4 +1,6 @@
-# Company Agent Kit v1.3
+# Company Agent Kit v1.4
+
+Bắt đầu với [đội Gemini 9 vai](gemini-team/START-HERE-GEMINI-TEAM.md) nếu dùng Gemini web: có Instructions cho Gems, adapter SKILL.md, kiến thức chung, mẫu đầu ra và hồ sơ học.
 
 Company Desk là cửa vào PowerShell cho task, Monitor và Skill. Bộ này chuyển cách điều phối bằng file; tài khoản, quyền và runtime được kiểm riêng tại máy đích.
 
@@ -12,6 +14,7 @@ Giải nén toàn bộ trước khi chạy. Cần Python >=3.9 đã được ph�
 
 | Thành phần | Dùng để làm gì |
 |---|---|
+| [Gemini Team 9 vai](gemini-team/START-HERE-GEMINI-TEAM.md) | Điều phối, PM, BA, Kỹ thuật, Reviewer và bốn mentor Anh/Nhật/PMP/Claude |
 | [Company Desk](setup/COMPANY-DESK.txt) | Bảng có màu, thanh số lượng theo trạng thái, blocker; phím mở task, bối cảnh, Skill và launcher |
 | [Monitor](tools/monitor/USE.txt) | Đăng ký job, lịch sử, bằng chứng và lệnh được quản lý; không tự theo dõi mọi chat |
 | [Skill điều phối](.claude/skills/company-orchestrator/SKILL.md) | Một owner, chia việc có phạm vi, review artifact thật |

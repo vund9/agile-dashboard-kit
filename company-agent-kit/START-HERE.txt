@@ -1,6 +1,10 @@
-BỘ ĐIỀU PHỐI CÔNG TY — STARTER v1.3 —08/12/2026
+BỘ ĐIỀU PHỐI CÔNG TY — STARTER v1.4 —08/12/2026
 
-ĐỀ XUẤT: tận dụng công cụ công ty đang có, khởi chạy bằng claude-launcher trong PowerShell, thử DEMO-001 để biết runtime thực có thể làm gì. Nếu đủ tool/delegation thì dùng làm điều phối; nếu không, Copilot Agent trong VS Code là lựa chọn thay thế khi được tenant bật. Giữ nguyên server API và model được tổ chức cho phép. Rovo tra Jira/Confluence, Gemini web đọc chéo artifact. Không cần cho tất cả chat với nhau mỗi lần.
+GEMINI WEB — ĐỘI 9 VAI
+Mở gemini-team/START-HERE-GEMINI-TEAM.md hoặc gemini-team/index.html. Có bản Instructions cho Gems và SKILL.md cho Skills, gồm Điều phối/PM/BA/Kỹ thuật/Reviewer/Anh/Nhật/PMP/Claude. Chưa cài trên tài khoản công ty.
+
+CLI/POWERSHELL — TÙY MÔI TRƯỜNG
+Tận dụng công cụ công ty đang có, khởi chạy bằng claude-launcher trong PowerShell, thử DEMO-001 để biết runtime thực có thể làm gì. Nếu đủ tool/delegation thì dùng làm điều phối; nếu không, Copilot Agent trong VS Code là lựa chọn thay thế khi được tenant bật. Giữ nguyên server API và model được tổ chức cho phép. Rovo tra Jira/Confluence, Gemini web đọc chéo artifact. Không cần cho tất cả chat với nhau mỗi lần.
 
 MỞ COMPANY DESK
 Tại PowerShell trong thư mục này: .\Start-CompanyDesk.ps1

@@ -1,0 +1,23 @@
+BÀN GIAO MỘT PHẦN VIỆC GIỮA GEM
+
+Task ID / owner tích hợp:
+Vai trò nhận:
+Mục tiêu và câu hỏi cụ thể:
+Đầu vào thực đính kèm / version / cutoff:
+Quyết định đã chốt:
+Phần còn chưa rõ / giả định được phép dùng:
+Đầu ra cần nhận, định dạng và giới hạn:
+Tiêu chí nghiệm thu:
+Quyền thao tác / hành động chưa được phép:
+Hạn do người dùng chốt (nếu có):
+
+GEM NHẬN TRẢ VỀ
+Kết quả ngắn:
+Artifact/nội dung đã tạo:
+Nguồn hoặc phép kiểm đã thực hiện:
+Điểm chưa đạt / chưa kiểm chứng:
+Quyết định cần owner:
+Đề xuất cập nhật BRIEF hoặc hồ sơ học (chưa tự coi là đã lưu):
+
+Người dùng chuyển packet và file liên quan sang Gem chuyên môn, rồi đưa kết quả
+về Điều phối. Không nói packet đã được gửi tự động nếu thực tế chưa có công cụ đó.

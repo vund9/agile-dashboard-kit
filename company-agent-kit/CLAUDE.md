@@ -2,7 +2,7 @@
 
 Đây là bộ khởi đầu portable, không phải dịch vụ tự chạy hoặc bản sao lịch sử chat ở nhà.
 Đọc context/BRIEF.md và context/CAPABILITIES.md trước; với mỗi việc, đọc đúng task trong tasks/.
-Chỉ một host chính điều phối một task tại một thời điểm. Bắt đầu kiểm runtime được mở qua claude-launcher; nếu đủ công cụ thì có thể làm host chính. Copilot Agent trong VS Code là lựa chọn khác khi được tenant bật. Với CLI qua server API, chọn vai trò worker/host sau kiểm tính năng thực. Tên model trong menu có thể là alias; không suy nhà cung cấp hoặc khả năng từ tên. Các host không tự chia sẻ session, tài khoản hay quota.
+Chỉ một host chính điều phối một task tại một thời điểm. Chọn môi trường người dùng yêu cầu trước: Gemini web dùng gemini-team/START-HERE-GEMINI-TEAM.md; với CLI, kiểm runtime được mở qua launcher hiện có trước khi chọn host. Copilot Agent trong VS Code là lựa chọn khác khi được tenant bật. Với CLI qua server API, chọn vai trò worker/host sau kiểm tính năng thực. Tên model trong menu có thể là alias; không suy nhà cung cấp hoặc khả năng từ tên. Các host không tự chia sẻ session, tài khoản hay quota.
 
 - Việc nhỏ xử lý trực tiếp. Việc phức tạp chia phần độc lập, ghi rõ owner và file được sửa. Chỉ giao tối đa hai phần song song lúc đầu; điều phối viên tích hợp và giao reviewer kiểm tra phần có rủi ro.
 - Mỗi agent nhận gói bối cảnh nhỏ: mục tiêu, đầu vào cần đọc, phần được sở hữu, tiêu chí nghiệm thu, nơi ghi kết quả và công cụ thật sự có. Không giả định subagent biết toàn bộ chat.

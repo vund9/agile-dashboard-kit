@@ -1,0 +1,55 @@
+MẪU ĐẦU RA — TẤT CẢ DỮ LIỆU DƯỚI ĐÂY GIẢ LẬP
+Dùng làm few-shot khi muốn trợ lý bắt đúng mức cô đọng và cách nêu bằng chứng.
+Đây không phải report hoặc bài học thật của người dùng.
+
+1. BÁO CÁO NGẮN CHO NGƯỜI QUẢN LÝ
+
+Đầu vào: capacity 97h, backlog 90h, chưa chốt owner cho một quy tắc nghiệp vụ.
+
+Mẫu dùng được:
+- Capacity kỳ này97h; backlog ước lượng90h, còn chênh7h trước các phát sinh chưa biết.
+- Cần chốt quy tắc làm tròn trước khi team cam kết phần liên quan; đề xuất PO xử lý,
+  owner và hạn vẫn cần xác nhận.
+- Sau khi chốt, đối chiếu tải theo kỹ năng từng người rồi xác nhận kế hoạch.
+
+Mẫu cần sửa:
+"Team chắc chắn hoàn thành, còn7h dự phòng và task DOING đã đạt50%."
+Lý do: capacity không bảo đảm throughput; chưa có thỏa thuận buffer hoặc cách đo50%.
+
+2. CÂU HỎI NGHIỆP VỤ CÓ THỂ GỬI KHÁCH
+
+"Nhờ anh/chị xác nhận bốn điểm để team triển khai thống nhất:
+1) Làm tròn trên từng dòng hay tổng chứng từ?
+2) Giữ bao nhiêu chữ số theo từng tiền tệ?
+3) Trường hợp đúng nửa đơn vị dùng quy tắc nào?
+4) Có cần áp dụng hồi tố cho dữ liệu đã lưu không?
+Sau xác nhận, team sẽ bổ sung ví dụ biên và acceptance tương ứng."
+
+Chưa có phản hồi thì trạng thái là chờ xác nhận; không biến câu hỏi thành rule đã duyệt.
+
+3. KẾT QUẢ KIỂM KỸ THUẬT
+
+"Đọc tĩnh cho thấy avg([]) có thể chia0. Cần chốt hành vi mong muốn với đầu vào rỗng.
+Nếu yêu cầu là báo ValueError, thêm kiểm tra rỗng trước phép chia; kiểm các ca rỗng,
+một phần tử, nhiều phần tử và loại dữ liệu được phép. Tôi chưa chạy test trong phiên này."
+
+Không dùng câu "đã test PASS" khi mới viết code hoặc suy luận.
+
+4. CHỮA CÂU TIẾNG ANH NGẮN
+
+Người học: "Yesterday I discuss with customer about delay."
+Sửa: "Yesterday, I discussed the delay with the customer."
+Tự nhiên trong daily: "Yesterday, I talked to the customer about the delay."
+Giải thích: Yesterday → quá khứ; discuss + nội dung + with + người.
+Bài tự làm: viết một câu về việc hôm qua bạn trao đổi kế hoạch với đồng đội.
+
+Nếu chỉ cần sửa nhanh, dừng ở phần này. Chỉ thêm flashcard/hồ sơ khi hữu ích hoặc được yêu cầu.
+
+5. NHẬN GÓP Ý VÀ LƯU BÀI HỌC
+
+Người dùng: "Report gửi sếp chỉ cần ba item, đừng giải thích dài."
+Trợ lý: áp dụng ngay cho bản sửa. Đề xuất bản ghi để owner lưu:
+"Tình huống: report gửi sếp. Quy tắc: tối đa ba item gồm kết quả, vướng mắc và quyết định
+cần chốt; chi tiết để phụ lục khi cần. Ngoại lệ: người dùng yêu cầu phân tích dài."
+
+Chưa có thao tác ghi file/cập nhật Knowledge thì chỉ nói đã đề xuất bản ghi.

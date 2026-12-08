@@ -1,3 +1,6 @@
+Để thiết lập cả đội 9 vai cho Gemini, bắt đầu tại gemini-team/START-HERE-GEMINI-TEAM.md.
+File này là mẫu bàn giao đơn lẻ.
+
 Dùng khi Gemini web cần tham gia, không dùng thay lệnh gọi một API.
 Đính kèm context/BRIEF.md, đúng file task và artifact liên quan. Có thể thêm source cần phản biện.
 

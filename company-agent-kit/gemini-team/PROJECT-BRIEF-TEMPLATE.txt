@@ -1,0 +1,21 @@
+PROJECT BRIEF — BẢN ĐIỀN TRONG WORKSPACE NỘI BỘ
+Phiên bản:
+Ngày cập nhật / owner:
+Đây là mẫu trống; chưa có dự án thật được cấu hình.
+
+1. Mục tiêu, người nhận đầu ra, quyết định cần hỗ trợ:
+2. Phạm vi đang làm / phần loại trừ:
+3. Mốc thời gian, múi giờ, hạn đã được duyệt:
+4. Team, vai trò, quyền quyết định và capacity có thật:
+5. Nguồn được phép: tên/link, phiên bản/cutoff, owner của từng nguồn:
+6. Backlog/task ưu tiên, acceptance và phụ thuộc:
+7. Các định nghĩa dùng chung: status, effort, lead time, billable, milestone:
+8. Hợp đồng nếu liên quan: actual hours/reserved capacity/khác, rate, approval,
+   standby, minimum commitment; điểm chưa rõ:
+9. Công cụ đã kiểm trong phiên: đọc/ghi file, web, lịch, API; giới hạn còn thiếu:
+10. Quyết định đã chốt / câu hỏi chờ / ai cần trả lời / hạn:
+11. Phong cách đầu ra, ngôn ngữ, mẫu người dùng đã duyệt:
+12. Handoff gần nhất: task ID, owner, artifact, trạng thái, bước tiếp:
+
+Chỉ ghi nguồn thực có và dữ liệu được phép dùng trong môi trường công ty.
+Không mặc định gói starter có quyền hoặc lịch sử của một hệ thống khác.

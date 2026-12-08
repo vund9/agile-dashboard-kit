@@ -1,5 +1,13 @@
 # Thay đổi
 
+## 1.4 — 08/12/2026
+
+- Thêm Gemini Team 1.0: 9 vai Điều phối/PM/BA/Kỹ thuật/Reviewer/Anh/Nhật/PMP/Claude.
+- Có role instructions cho Gems và 9 adapter SKILL.md cho Skills, chọn theo giao diện thực tế.
+- Thêm quy tắc chung, mẫu đầu ra, bối cảnh/hồ sơ/câu sai trống, handoff và bài thử.
+- Thêm cửa vào HTML offline và một file TXT để Gemini đọc cấu trúc đội.
+- Kiểm cấu trúc và forward test local; chưa cài/kiểm native trên tài khoản Gemini công ty.
+
 ## 1.3 — 08/12/2026
 
 - Thêm Company Desk cho PowerShell: bảng task, thanh số lượng, blocker/owner, mở launcher/task/Skill/bối cảnh.
