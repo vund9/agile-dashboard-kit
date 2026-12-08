@@ -1,0 +1,4 @@
+id,title,state,blocker,decision_owner
+DEMO-A,Form nhập đơn hàng,REVIEW,Chờ kiểm tra tiêu chí nghiệm thu,Lead
+DEMO-B,Xuất báo cáo,BLOCKED,Chưa chốt quy tắc làm tròn,PO
+DEMO-C,Sửa hướng dẫn cài đặt,DONE,,

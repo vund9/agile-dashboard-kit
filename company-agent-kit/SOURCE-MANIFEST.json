@@ -1,0 +1,150 @@
+{
+  "version": "1.3",
+  "target": "Company Windows; capabilities unverified",
+  "files": {
+    ".claude/agents/implementer.md": {
+      "bytes": 754,
+      "sha256": "282e120bead0b4f6b18c86efe2d2a1afac722a67ba362c693dbfdc53557d6f01"
+    },
+    ".claude/agents/planner.md": {
+      "bytes": 793,
+      "sha256": "20ca21938598a434baac977edc77fb9ded36a9a09719379da693f808ba31031b"
+    },
+    ".claude/agents/reviewer.md": {
+      "bytes": 844,
+      "sha256": "ba2dce4db213a2c287cc6dd6c992ba6bb7d647b29b968e63098823825d5be982"
+    },
+    ".claude/skills/company-orchestrator/SKILL.md": {
+      "bytes": 2539,
+      "sha256": "52cc731c19d612b64a41853e6a6bbf9c4303d5571fc9cc4259f0f320b202d877"
+    },
+    ".claude/skills/company-orchestrator/references/OPERATIONS.md": {
+      "bytes": 2207,
+      "sha256": "9df13af9ee668d77b8183c5ab54a6ec591da61e7644bf405cf9f568a62a55f81"
+    },
+    ".github/agents/implementer.agent.md": {
+      "bytes": 739,
+      "sha256": "2686db4700cc9c06b9392bc3a6d4b30483648f832b9730da230ef91f86987ea1"
+    },
+    ".github/agents/planner.agent.md": {
+      "bytes": 778,
+      "sha256": "893e037f48a140132ae7c8245ae910380fe147f9fae6965b4f77627f3bf7b79a"
+    },
+    ".github/agents/reviewer.agent.md": {
+      "bytes": 829,
+      "sha256": "d2264d1b87d18ea4eea8766996c069fb625de5541607ed70d808da416327f1c6"
+    },
+    ".github/copilot-instructions.md": {
+      "bytes": 3151,
+      "sha256": "1711ca2326133f47bb00799f557b2ac95af4173b90f3de4cc7b2a4d95b2c9225"
+    },
+    ".gitignore": {
+      "bytes": 100,
+      "sha256": "2a7616d84c90fa8eadb3f2133a3dc9410da5bbce29d91245a633fd2aac544169"
+    },
+    "AGENTS.md": {
+      "bytes": 2744,
+      "sha256": "fda5aec3ccbf47ba4fe1594e1592817be9ac13ff2f46d1d3ec77c8860d012fe0"
+    },
+    "CHANGELOG.md": {
+      "bytes": 965,
+      "sha256": "e699321aefd8b647fe6ca9cd82ded87b0d2b442cc1a76f5a5f7e6a4ce783b161"
+    },
+    "CLAUDE.md": {
+      "bytes": 3468,
+      "sha256": "d907c6419b0979f467c47a45129835ec0640aae1807a9ed237f92f361f70606d"
+    },
+    "HANDOFF-GEMINI.txt": {
+      "bytes": 753,
+      "sha256": "5e9ace9e47ad7540e69a6a40f3caecdf37644fa72d3c564606061a2275e0d479"
+    },
+    "README.md": {
+      "bytes": 2950,
+      "sha256": "4681f5170ce03120ba9ee61e38786d8d61b292789ba736355a30c7c458b829b6"
+    },
+    "README.txt": {
+      "bytes": 1587,
+      "sha256": "7bd19914cf3fa7c7afd62b5c34fd159f311633c05bf2617b1396f0b6a6442687"
+    },
+    "START-HERE.txt": {
+      "bytes": 2806,
+      "sha256": "685d7012d151459b2ac2fd55f2aaeccad61a3bdca40ad2f82af30bdbb3ba72f0"
+    },
+    "Start-CompanyDesk.ps1": {
+      "bytes": 20024,
+      "sha256": "2981797fedad0b515cd5ece8eedd1c03f8e99a59e18b67754ae4873f56a637dd"
+    },
+    "VALIDATION.txt": {
+      "bytes": 1688,
+      "sha256": "429443dcb54616f72fb958330008a2f990dcfb3021456ebf700a82f6c71e5089"
+    },
+    "context/BRIEF.md": {
+      "bytes": 1582,
+      "sha256": "483eb82fb1466f2fd6c16f6690df5f83669bea7ebbee24d2727715b96082d2b0"
+    },
+    "context/CAPABILITIES.md": {
+      "bytes": 2071,
+      "sha256": "f7f7d00b50134a444e09f9e1a562f866f0f8d12913aa90d11285f867229c3be0"
+    },
+    "context/DECISIONS.md": {
+      "bytes": 414,
+      "sha256": "358251d866fcac75d0555820b31417df8c495eecb51aa77b73009b7ff92c73ee"
+    },
+    "fixtures/demo-status.csv": {
+      "bytes": 238,
+      "sha256": "59f0aec26d2503373d434d3df0d18f8ae57cf6e9fb90e44d3a258808313f545c"
+    },
+    "setup/COMPANY-DESK.txt": {
+      "bytes": 6197,
+      "sha256": "372b964d35ca73cd510aef057f114d608ba2f384494e1da8ad526958d313ade1"
+    },
+    "setup/COMPUTER-USE.txt": {
+      "bytes": 3470,
+      "sha256": "326cb91cf28805840f982f8db44b68129d6693045b52a6f753bf59e303b7c781"
+    },
+    "setup/SOURCES.txt": {
+      "bytes": 1003,
+      "sha256": "034c6523bc74cc91d8818ae32cce3025a6e828fd89a5cc412782dce4fc4bead4"
+    },
+    "setup/WINDOWS.txt": {
+      "bytes": 2598,
+      "sha256": "95cb149d1f69d462cc757cba2016a09147ab6579bb85f9c1eec1159a6640a81f"
+    },
+    "tasks/DEMO-001.md": {
+      "bytes": 817,
+      "sha256": "a6efd01eba1cfebc8a64b2f413b89ded2989f3fa65b1ef5f18ea00d7071d8b1c"
+    },
+    "tasks/TEMPLATE.md": {
+      "bytes": 369,
+      "sha256": "0473bae6e09c27df60b0ff4dac0872d09ebc23625b594966618caf8d747f6818"
+    },
+    "tools/desk/company_desk.py": {
+      "bytes": 17711,
+      "sha256": "a7c590e2d2e47f338ca6844ca6b8b1454b6b54f6abe3c1522c2a774dff6cc9da"
+    },
+    "tools/desk/test_company_desk.py": {
+      "bytes": 11773,
+      "sha256": "66df1e7649dbea1474014e22db614f0178d1112b277062d7336a281e4837ecd3"
+    },
+    "tools/monitor/USE.txt": {
+      "bytes": 1651,
+      "sha256": "23921d18389bdb7c4c2d694625ff81bfddb2e675adab5e7c643c48874f74b78c"
+    },
+    "tools/monitor/demo_task.py": {
+      "bytes": 323,
+      "sha256": "33041628071f4bd6e38457b98ddaf04253c987831094dc9ff6beef54200d06c9"
+    },
+    "tools/monitor/monitor.py": {
+      "bytes": 27114,
+      "sha256": "5d48ab3ac52727460e13a456c098754d62d44e3452dcc773047bb9b654a014e3"
+    },
+    "tools/monitor/test_handoff.py": {
+      "bytes": 2560,
+      "sha256": "dcbf18b31ba8d01fab736ab6a5dae09a6e1b882178e3b86f00f8d88d5b7086be"
+    },
+    "tools/monitor/test_monitor.py": {
+      "bytes": 2465,
+      "sha256": "9fcf45e4f36b3a1b8386212ee41e648d869136ea9f9eb1a5d85b955e33738678"
+    }
+  }
+}

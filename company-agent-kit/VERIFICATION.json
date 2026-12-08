@@ -1,0 +1,11 @@
+{
+  "version": "1.3",
+  "date": "2026-12-08",
+  "kit_files": 36,
+  "backend_tests": "14 PASS on Python3.9.6 and3.13.5/macOS",
+  "monitor_tests": "test_monitor and test_handoff PASS; UTF8 legacy encoding verified",
+  "skill": "quick_validate PASS",
+  "powershell": "static review only; NOT RUN native Windows/PowerShell",
+  "privacy": "PASS: no known homepaths, emails, tokens, company aliases, real DB/logs",
+  "zip_crc_hash_readback": "PASS"
+}

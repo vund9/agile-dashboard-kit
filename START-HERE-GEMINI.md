@@ -2,6 +2,14 @@
 
 Cập nhật 01/12/2026. Bản này chuyển hướng dẫn bàn giao đã cập nhật sang cấu trúc repo; không cần Drive hay lịch sử chat để dùng.
 
+## Chọn đúng nhu cầu trước
+
+- **Điều phối công việc, Monitor, Skill và giao diện PowerShell:** bắt đầu tại [Company Agent Kit](company-agent-kit/README.md), rồi dùng [HANDOFF-GEMINI](company-agent-kit/HANDOFF-GEMINI.txt) với đúng BRIEF/task/output. Bạn không cần bắt đầu học Agile lại để dùng bộ điều phối.
+- **Học Agile và thiết kế dashboard:** tiếp tục hướng dẫn bên dưới. Prompt trong file này chỉ dành cho bộ kiến thức đó.
+- **Bản tin Ngày mới và preflight:** xem [Workday Toolkit](workday-toolkit/START-HERE.txt).
+
+Điều hướng bổ sung08/12/2026; không thay ngày kiểm nguồn kiến thức bên dưới.
+
 ## Bối cảnh
 
 Học vận hành team Agile và thiết kế dashboard mới từ bài học thiết kế Minos. Dự án cũ đã kết thúc. Mọi ví dụ và 60 job demo đều giả lập; không khôi phục nguồn hay công việc cũ. Gemini không có lịch sử ChatGPT/Codex của bạn.

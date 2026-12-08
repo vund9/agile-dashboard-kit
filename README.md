@@ -7,7 +7,21 @@ Bộ kiến thức tiếng Việt và dashboard demo để học vận hành Agi
 1. Trên trang repo GitHub, chọn **Code → Download ZIP**, rồi giải nén toàn bộ.
 2. Mở **dashboard/index.html** bằng Chrome để dùng demo, hoặc **knowledge/index.html** để đọc cẩm nang. Không mở file ngay trong cửa sổ preview ZIP.
 
-Sau khi tải, không cần Internet, tài khoản, server, AI hoặc cài thư viện. Các liên kết nguồn chính thức chỉ truy cập mạng khi bạn chủ động mở.
+Phần dashboard và kiến thức HTML chạy sau khi tải, không cần Internet, tài khoản, server, AI hoặc cài thư viện. Công cụ Python/PowerShell bên dưới có điều kiện riêng. Các liên kết nguồn chính thức chỉ truy cập mạng khi bạn chủ động mở.
+
+## Company Desk và bộ điều phối v1.3
+
+Bắt đầu tại [Company Agent Kit](company-agent-kit/README.md). Đã gom **dashboard PowerShell, Monitor, Skill điều phối, ba vai trò agent, bối cảnh chung, task mẫu và handoff Gemini**. Tải toàn repo bằng **Code → Download ZIP** để lấy đủ bộ; không cần tải từng file.
+
+Trong PowerShell, chuyển vào thư mục `company-agent-kit` đã giải nén rồi chạy:
+
+```powershell
+.\Start-CompanyDesk.ps1 -Demo -Once
+.\Start-CompanyDesk.ps1 -Action Doctor
+.\Start-CompanyDesk.ps1
+```
+
+Cần Python3.9+ được phép sử dụng. Desk có màu/thanh số lượng task và mở launcher sẵn có; không tự gọi mọi model. Backend/Monitor đã kiểm trên macOS; PowerShell/Windows thật còn cần smoke test. Xem [cửa vào offline](company-agent-kit/index.html), [hướng dẫn Desk](company-agent-kit/setup/COMPANY-DESK.txt) và [kết quả kiểm tra](company-agent-kit/VALIDATION.txt).
 
 ## Bắt đầu ở đâu?
 
@@ -33,8 +47,19 @@ Không commit các ZIP gói cũ; Download ZIP của GitHub đã đóng gói toà
 - [Nguồn và bài học](knowledge/skills/agile-dashboard-design/references/07-provenance-and-lessons.md), [tài liệu chính thức](knowledge/skills/agile-dashboard-design/references/08-sources.md).
 - Chưa chỉ định giấy phép open-source. Việc repo public không phải tuyên bố cấp thêm quyền đối với tài liệu bên thứ ba được dẫn nguồn.
 
-Cập nhật đóng gói: 01/12/2026. Nguồn kiến thức giữ ngày xác minh ghi trong từng chương; không tự coi lần đóng gói là xác minh nguồn mới.
+Cập nhật repo: 08/12/2026 — thêm Company Agent Kit1.3; các bộ cũ giữ phạm vi và phiên bản riêng. Nguồn kiến thức giữ ngày xác minh ghi trong từng chương; không tự coi lần đóng gói là xác minh nguồn mới.
 
 ## Workday Toolkit v0.2
 
-Bổ sung [Workday Toolkit](workday-toolkit/README.md): mã nguồn Monitor quản lý job, logic bản tin Ngày mới và hướng dẫn Windows. Đọc [START-HERE](workday-toolkit/START-HERE.txt) và [khả năng tương thích Windows](workday-toolkit/WINDOWS-COMPATIBILITY.txt). Monitor cần Python và dòng lệnh; chưa có app/web thay terminal, chưa kiểm thử trên Windows thật. Mole không kèm trong gói.
+Bổ sung [Workday Toolkit](workday-toolkit/README.md): mã nguồn Monitor quản lý job, logic bản tin Ngày mới và hướng dẫn Windows. Đọc [START-HERE](workday-toolkit/START-HERE.txt) và [khả năng tương thích Windows](workday-toolkit/WINDOWS-COMPATIBILITY.txt). Monitor cần Python và dòng lệnh; giao diện PowerShell mới nằm tại company-agent-kit; chưa kiểm thử trên Windows thật. Mole không kèm trong gói.
+
+## Danh mục và lựa chọn bản dùng
+
+| Thư mục | Mục đích | Điểm vào |
+|---|---|---|
+| company-agent-kit/ | Điều phối và Company Desk PowerShell mới | README.md, Start-CompanyDesk.ps1 |
+| dashboard/ | Demo dashboard web với dữ liệu giả lập | index.html |
+| knowledge/ | Kiến thức Agile và Skill thiết kế dashboard | index.html |
+| workday-toolkit/ | Bộ tham chiếu Ngày mới, preflight và Monitor đã bàn giao | START-HERE.txt |
+
+Với công việc mới, dùng Monitor trong **company-agent-kit/tools/monitor/** và DB local của nó. Bản Workday được giữ để hướng dẫn cũ còn dùng được; hai nơi không tự dùng chung DB. Không khởi chạy cả hai rồi coi trạng thái đã đồng bộ. Không copy DB hay cấu hình cá nhân vào repo public.

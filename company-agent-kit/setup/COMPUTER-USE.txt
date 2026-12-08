@@ -1,0 +1,19 @@
+CHỌN ĐÚNG MỨC THAO TÁC — kiểm chứng tài liệu chính thức08/12/2026
+
+A. Lệnh, file và code
+Copilot Agent/Claude Code dùng công cụ file/terminal trong workspace theo quyền. Không cần điều khiển chuột để sửa file hoặc chạy test.
+
+B. Trình duyệt — nên thử trước
+Copilot VS Code có browser tools tích hợp; kiểm tra tools và chính sách tenant. Tab agent mở có thể tách phiên đăng nhập; chia sẻ tab với agent theo giao diện được hỗ trợ khi cần. Đây chưa là quyền điều khiển mọi app Windows.
+CLI tùy biến qua server API không tự có Claude in Chrome. Tích hợp Chrome của Claude Code chính thức là lựa chọn riêng: chỉ xem xét nếu công ty có account/plan Anthropic phù hợp. Docs yêu cầu direct Anthropic plan và /login; API key, setup-token hoặc third-party-only access không tự dùng được tích hợp này. Native Windows hỗ trợ; WSL không hỗ trợ tích hợp Chrome. Không đổi endpoint/client hoặc dùng account cá nhân để có tính năng này. Với CLI mod, browser/MCP phải được client và model hỗ trợ thật, không chỉ thêm một tên tool vào prompt.
+Nếu cần web testing chuyên biệt và host không có browser phù hợp, xem Playwright MCP/CLI chính thức và version được IT duyệt; không tự cài MCP chỉ để có thêm công cụ.
+
+C. Bấm/gõ trong ứng dụng Windows
+Tài liệu Claude Desktop hiện có computer use trên Windows và macOS theo plan/platform. Pro/Max/Ultra và Team/Enterprise có điều kiện triển khai khác; Team/Enterprise cần phiên bản Desktop phù hợp và Owner bật tính năng. Đây không phải tính năng được bảo đảm chỉ vì máy đã cài Claude CLI.
+Nếu công ty cho phép: cập nhật/cài Claude Desktop chính thức, đăng nhập tổ chức, vào Settings > Capabilities > Computer use. Nếu không có hoặc bị khóa, kiểm plan/version/role với IT; không tự đổi chính sách. Thử app/file giả lập, quan sát và xác nhận kết quả trước công việc thật. Quyền theo từng app; browser và terminal có giới hạn riêng. Đây không tự làm mọi thao tác desktop được phép.
+
+D. Jira/Confluence
+Rovo là nguồn tìm kiếm/tri thức và tác vụ trong Atlassian. Có Rovo không mặc định có Rovo Dev CLI. Atlassian MCP là kết nối chính thức cho host như VS Code/Copilot hoặc Claude Code nếu tenant cho phép: https://mcp.atlassian.com/v2/mcp . Xác thực OAuth bằng tài khoản công ty; kiểm một thao tác đọc có thật trước. Chỉ mở quyền ghi đúng việc được giao.
+Với VS Code được phép dùng MCP: mở Command Palette (Ctrl+Shift+P), chọn MCP: Add Server, loại HTTP, nhập endpoint trên, đặt tên và hoàn tất xác thực theo giao diện. Nếu tenant không cho phép hoặc menu khác ở phiên bản hiện tại, đối chiếu docs VS Code/IT, không chép token vào file. Sau đó yêu cầu agent đọc một issue hoặc trang cụ thể được cấp quyền và đối chiếu nội dung trước khi ghi capability hoạt động.
+
+Không có MCP nào tự tái tạo toàn bộ môi trường, account, permission và bộ nhớ của Codex ở nhà. Gói này chuyển cách vận hành; máy công ty phải xác minh công cụ và đăng nhập riêng.

@@ -1,0 +1,26 @@
+BỘ ĐIỀU PHỐI CÔNG TY — STARTER v1.3 —08/12/2026
+
+ĐỀ XUẤT: tận dụng công cụ công ty đang có, khởi chạy bằng claude-launcher trong PowerShell, thử DEMO-001 để biết runtime thực có thể làm gì. Nếu đủ tool/delegation thì dùng làm điều phối; nếu không, Copilot Agent trong VS Code là lựa chọn thay thế khi được tenant bật. Giữ nguyên server API và model được tổ chức cho phép. Rovo tra Jira/Confluence, Gemini web đọc chéo artifact. Không cần cho tất cả chat với nhau mỗi lần.
+
+MỞ COMPANY DESK
+Tại PowerShell trong thư mục này: .\Start-CompanyDesk.ps1
+Thử dữ liệu mẫu: .\Start-CompanyDesk.ps1 -Demo -Once
+Kiểm môi trường: .\Start-CompanyDesk.ps1 -Action Doctor
+Desk có màu/thanh trạng thái; phím L mở launcher trong phiên hiện tại. Không tự chạy agent khi mở Desk.
+Chi tiết: setup/COMPANY-DESK.txt. PowerShell là shell; Desk chạy bên trong cửa sổ terminal.
+
+BA VIỆC ĐỂ BẮT ĐẦU
+1. Giải nén vào folder riêng trên Windows. Đọc setup/WINDOWS.txt. Có thể mở folder bằng VS Code hoặc PowerShell rồi chạy claude-launcher; xác nhận đúng workspace trước khi thử.
+2. Kiểm context/BRIEF.md và công cụ thật ở context/CAPABILITIES.md.
+3. Gửi prompt này cho host chính:
+
+Đọc AGENTS.md, context/BRIEF.md, context/CAPABILITIES.md và tasks/DEMO-001.md. Dùng quy trình company-orchestrator trong .claude/skills/company-orchestrator/SKILL.md. Hãy làm DEMO-001 trong phạm vi được giao, chỉ gọi subagent khi có công cụ thật. Bàn giao một phần có owner rõ, đọc chéo artifact, ghi trạng thái và bằng chứng. Không nối nguồn ngoài, không cài hệ thống hoặc gửi dữ liệu. Tóm tắt vài câu dễ hiểu khi xong.
+
+GÓI NÀY CÓ
+- Ba vai trò cho Copilot và adapter Claude-Code-compatible CHƯA kiểm trên CLI mod; bộ nhớ chung và mẫu task.
+- Skill điều phối và hướng dẫn đưa artifact cho Gemini.
+- Company Desk PowerShell: menu, số task/thanh trạng thái, blocker, mở task/Skill/launcher.
+- Monitor CLI portable0.6.4-review, không dữ liệu cá nhân. completed của lệnh không tự là task DONE.
+- Cách thiết lập browser/desktop, nguồn chính thức và ca thử giả lập.
+
+TRẠNG THÁI: đây là starter đã kiểm cấu trúc/file và CLI trong môi trường nhà, chưa cài/kiểm trên Windows hoặc tài khoản tổ chức. Thư mục công cụ này không thay thế giáo trình đã bàn giao riêng. Khi lấy toàn repo, xem knowledge/ và workday-toolkit/ ở cấp trên; hãy thêm tham chiếu được phép khi cần. Không có API key, account hoặc tiến độ cá nhân trong gói.

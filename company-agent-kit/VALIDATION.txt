@@ -1,0 +1,12 @@
+COMPANY AGENT KIT v1.3 — kiểm tra 08/12/2026
+
+PASS: 14 tests backend Company Desk trên Python3.9.6 và3.13.5/macOS. Gồm demo tách khỏi DB, empty không tạo file, DB read-only không thay schema/mtime, lỗi DB không che bằng nguồn khác, chống symlink escape, counts khi giới hạn dòng, UTF-8 pipe và lỗi tham số.
+PASS: Monitor0.6.4-review test_monitor.py và test_handoff.py với DB tạm; worker thành công/thất bại, lịch sử, evidence guard và UTF-8 pipe. Không dùng DB cá nhân.
+PASS: Skill quick_validate; tham chiếu tương đối, ZIP CRC/readback/hash và scan thông tin riêng trước phát hành.
+PASS local từ bản1.0: DEMO-001 tạo output đúng fixture; tự kiểm ghi rõ và được điều phối viên đối chiếu riêng. Không phải ca chạy trên account công ty.
+
+KIỂM TĨNH: PowerShell5.1/7 có UTF-8 BOM, không đổi profile/PATH/policy, mở đúng Skill, giữ launcher trong phiên, phân biệt demo/local và trạng thái lệnh. Chưa có PowerShell trong môi trường kiểm thử nên chưa chạy script native hoặc chụp giao diện thật.
+CHƯA KIỂM: Windows/Dell, runtime launcher, Copilot/subagent, MCP, account/tenant, Rovo, Gemini API, browser và desktop tại công ty. Capability khởi đầu unverified; quota unknown.
+
+Monitor completed của managed process là PROCESS_OK/other trên Desk, chưa phải task DONE. DB và task Markdown chưa đồng bộ. Desk không tự chạy agent hay theo dõi mọi cuộc chat.
+Không có token, account, email, đường dẫn máy cá nhân, lịch sử chat, workbook/snapshot dự án hoặc DB/log cá nhân trong bộ mẫu.

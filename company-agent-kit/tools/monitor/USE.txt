@@ -1,0 +1,12 @@
+MONITOR0.6.4-review — tùy chọn, code tái sử dụng từ Workday Toolkit đã bàn giao
+Không chứa DB/log cá nhân, không tự mở agent hoặc kết nối cloud. DB mới mặc định nằm cạnh script.
+
+Kiểm tra CLI: py -3 -X utf8 tools/monitor/monitor.py status
+Kiểm tra bản portable trong DB tạm: py -3 tools/monitor/test_handoff.py
+Đăng ký ví dụ: py -3 -X utf8 tools/monitor/monitor.py record --id DEMO-001 --name "DEMO-001 | điều phối công ty" --reason "Bắt đầu kiểm tra giả lập"
+Xem lại: py -3 -X utf8 tools/monitor/monitor.py show DEMO-001
+Hoàn tất chỉ sau review: py -3 -X utf8 tools/monitor/monitor.py transition DEMO-001 --state completed --reason "Đã tạo và review đúng fixture" --evidence "outputs/DEMO-001.txt; outputs/DEMO-001-review.txt"
+Đọc history DEMO-001 để kiểm vết. Dùng blocked/running theo trạng thái thực. File task của workspace vẫn cần cập nhật; Monitor không tự sync hai chiều với file này.
+Không đem DB từ Mac ở nhà vào công ty. Bản0.6.3-fix1 trên Mac là nhánh riêng, không nằm trong gói này.
+DB mặc định: tools/monitor/monitor-data/jobs.sqlite3. Company Desk chỉ đọc DB mặc định trong workspace; nếu tự đặt WORKDAY_MONITOR_HOME khác, Desk chưa đọc ledger đó. Không dùng chung hai DB rồi coi là đã đồng bộ.
+completed của một lệnh được Monitor quản lý chỉ chứng minh lệnh thoát0, chưa chứng minh task đạt acceptance. Company Desk phân biệt kết quả lệnh với DONE của task; đọc file task và review để chốt nghiệp vụ.

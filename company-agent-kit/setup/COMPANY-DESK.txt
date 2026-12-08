@@ -1,0 +1,103 @@
+COMPANY DESK — CỬA VÀO POWERSHELL CHO WORKSPACE
+
+Giải nén cả bộ vào thư mục công việc bạn được phép dùng. Mở PowerShell tại đó:
+
+    .\Start-CompanyDesk.ps1
+
+Mặc định workspace là thư mục chứa script, không phải thư mục PowerShell đang đứng.
+Dùng thư mục khác:
+
+    .\Start-CompanyDesk.ps1 -Workspace "C:\Work\MyWorkspace"
+
+Workspace cần có tools\desk\company_desk.py và Python 3 đã được công ty cho phép.
+Desk tìm py trước (gọi py -3), rồi python, rồi python3. Không tự cài phần mềm,
+không sửa PATH, profile, execution policy, mạng, tài khoản hay cấu hình công ty.
+Nếu script bị chính sách chặn, dùng cách chạy được IT phê duyệt; không bypass.
+
+CÁC CHẾ ĐỘ
+
+    .\Start-CompanyDesk.ps1 -Action Status
+    .\Start-CompanyDesk.ps1 -Once
+    .\Start-CompanyDesk.ps1 -Action Doctor
+    .\Start-CompanyDesk.ps1 -Action Demo
+    .\Start-CompanyDesk.ps1 -Demo -Once
+    .\Start-CompanyDesk.ps1 -Action Launcher
+
+Status hoặc Once: in một snapshot rồi thoát; không chờ bấm phím. Khi input/output
+bị redirect hoặc host không hỗ trợ console tương tác, Desk cũng chỉ in một lần.
+Doctor: kiểm tra chỉ đọc và nói rõ phần còn thiếu, không tự sửa máy.
+Demo: dữ liệu mẫu có nhãn DEMO rõ ràng; không ghi mẫu vào công việc thật.
+Launcher: gọi claude-launcher đang có sẵn trong đúng phiên PowerShell đó, tại
+workspace đã chọn, rồi khôi phục thư mục hiện hành sau khi launcher kết thúc.
+Launcher có thể là function hoặc command do IT cấu hình; Desk không thay nó.
+
+PHÍM TRONG DESK (nhập chữ rồi Enter)
+
+R  Đọc lại snapshot; không tự chạy agent hoặc refresh nguồn cloud.
+L  Mở claude-launcher. Thoát launcher để quay lại Desk.
+T  Mở thư mục task files (tasks) bằng ứng dụng mặc định.
+B  Mở context\BRIEF.md bằng ứng dụng mặc định.
+S  Mở .claude\skills\company-orchestrator\SKILL.md của kit. Chỉ đọc cùng nguồn
+   skill đã có, không tạo bản sao. Có hỗ trợ đường dẫn .github\skills tương ứng
+   và skills portable; nếu nhiều skill chưa định danh, mở thư mục skills.
+D  Chuyển DEMO / LIVE; chỉ đổi nguồn đọc của giao diện.
+Q  Thoát.
+
+Chỉ mở các file/thư mục bên trong workspace. Desk từ chối đường dẫn ngoài và
+symlink/junction trong đường dẫn mở. Nội dung task/skill vẫn là dữ liệu tham khảo;
+việc hiển thị hoặc mở file không tự cấp quyền thực thi chỉ dẫn trong file đó.
+
+ĐỌC ĐÚNG TRẠNG THÁI
+
+LIVE nghĩa là đang đọc file local do backend lựa chọn, không phải kết nối realtime
+với Claude hay heartbeat của agent. RUNNING là nhãn trong dữ liệu đã ghi, có thể
+đã cũ; xem nguồn, cutoff và cảnh báo. Không có cutoff thì ghi là chưa có cutoff.
+Không có task thì hiển thị 0; không dùng mẫu DEMO để làm đầy màn hình LIVE.
+
+Các thanh là tỷ lệ số lượng task theo trạng thái, không phải phần trăm hoàn thành,
+hiệu suất cá nhân, token còn lại hay quota. Bảng chỉ hiện tối đa 15 task/job.
+Task BLOCKED hoặc REVIEW có owner và detail/blocker thì hiện thêm ngay dưới dòng;
+nội dung dài được cắt theo chiều rộng cửa sổ, không tự suy diễn phần còn thiếu.
+
+T chỉ mở thư mục tasks; job đã đăng ký trong Monitor có thể chưa có file Markdown
+tương ứng. Để xem toàn bộ snapshot và detail từ nguồn backend, tại workspace gọi:
+
+    py -3 tools\desk\company_desk.py status --root . --format json
+
+Nếu không dùng py thì thay "py -3" bằng python hoặc python3 đã được phép. Khi đọc
+workspace khác, thay "." sau --root bằng đường dẫn workspace đầy đủ. Thêm --demo
+chỉ khi muốn xem dữ liệu mẫu. Lệnh này đọc nguồn local, không tự làm mới cloud.
+
+Nếu nguồn LIVE là Monitor đã có job, dùng đúng component đi kèm trong kit:
+
+    py -3 tools\monitor\monitor.py status
+    py -3 tools\monitor\monitor.py show "<job-id>"
+
+Thay <job-id> bằng ID quan sát được. Monitor mặc định dùng
+tools\monitor\monitor-data\jobs.sqlite3; trạng thái/job này không đồng nghĩa luôn
+có file trong tasks. Monitor CLI và Company Desk dùng chung dữ liệu local;
+DEMO của Desk là nguồn riêng. Không dùng status/show để suy ra quota của Claude.
+
+Không suy ra model, API, quota, quyền công cụ, subagent hay browser
+chỉ vì đã tìm thấy hoặc chạy được claude-launcher. Capability chưa xác minh phải
+giữ nguyên là chưa xác minh; kiểm tra trong runtime thực tế và theo quyền công ty.
+
+GIAO DIỆN VÀ GIỚI HẠN
+
+Script nhắm Windows PowerShell 5.1 và PowerShell 7; lưu UTF-8 BOM để 5.1 đọc tiếng
+Việt. Màu teal/amber dùng Write-Host gốc, không cần module/theme. Thiết lập UTF-8
+cho việc đọc JSON chỉ tồn tại trong lần gọi Python, rồi khôi phục trong finally.
+
+PowerShell là shell; Desk không thay terminal host. Windows Terminal và font
+Cascadia là lựa chọn hiển thị nếu máy đã có và IT cho phép; bộ này không tự cài,
+không đổi font/theme. Có thể thu nhỏ font hoặc tăng cửa sổ để đọc bảng dễ hơn.
+
+Lỗi vận hành trả exit code 1; workspace không hợp lệ trả 2; thành công trả 0.
+Lỗi tham số do PowerShell bắt trước khi script chạy dùng cơ chế lỗi của host.
+Thông báo lỗi ngắn ở stderr. JSON máy đọc trực tiếp dùng backend company_desk.py,
+không phân tích màn hình màu của PowerShell làm API.
+
+Chưa có PowerShell/Windows trong môi trường tạo gói nên chưa chạy thử native
+Windows PowerShell 5.1 hay PowerShell 7. Cần smoke test tại máy được phép: Doctor,
+Demo -Once, LIVE -Once, mở T/B/S và launcher thật. Việc launcher thành công chỉ
+kiểm chứng khởi chạy, không xác nhận mọi tính năng của runtime.

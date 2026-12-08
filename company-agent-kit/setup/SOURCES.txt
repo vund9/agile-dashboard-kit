@@ -1,0 +1,35 @@
+NGUỒN CHÍNH THỨC — kiểm tra08/12/2026
+Các khả năng theo docs không chứng minh tenant đã bật. Cần kiểm tra lại khi cài.
+
+Copilot custom agents
+https://code.visualstudio.com/docs/agent-customization/custom-agents
+
+Copilot subagents
+https://code.visualstudio.com/docs/agents/run/subagents
+
+Copilot browser tools
+https://code.visualstudio.com/docs/agents/run/browser-tools
+
+Claude Code subagents
+https://code.claude.com/docs/en/sub-agents
+
+Claude Code Windows setup
+https://code.claude.com/docs/en/setup
+
+Claude in Chrome prerequisites
+https://code.claude.com/docs/en/chrome
+
+Claude Desktop computer use
+https://code.claude.com/docs/en/desktop
+
+Atlassian MCP
+https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/
+
+Rovo and Rovo Dev
+https://support.atlassian.com/rovo/docs/what-is-rovo/
+
+Gemini CLI authentication
+https://geminicli.com/docs/get-started/authentication/
+
+Playwright MCP
+https://github.com/microsoft/playwright-mcp

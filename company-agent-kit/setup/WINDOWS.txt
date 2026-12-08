@@ -1,0 +1,12 @@
+THIẾT LẬP TRÊN DELL WINDOWS — làm trong môi trường công ty
+
+1. Giải nén gói vào một thư mục workspace riêng, ví dụ C:\Work\Company-Agent-Kit. Chưa chép đè .github hoặc .claude của repo có sẵn. Đưa vào repo thật sau khi xem diff và quy ước của repo.
+2. Nếu chọn Copilot: mở folder bằng VS Code, đăng nhập tài khoản công ty được cấp và kiểm Agent/subagent. Nếu thử CLI đang có trước, chuyển sang bước4 rồi gửi prompt ở START-HERE.txt.
+3. Mở context/BRIEF.md, xác nhận bối cảnh. Gửi lệnh ở START-HERE.txt. Kiểm tra ba agent planner/implementer/reviewer được nhận, không chỉ thấy file.
+4. Giữ nguyên công cụ công ty. Mở PowerShell tại workspace, ví dụ: Set-Location 'C:\Work\Company-Agent-Kit' ; sau đó chạy claude-launcher. Nếu launcher mở menu thì chọn model công ty đã cấp. Khi phiên mở, xác nhận workspace vẫn là folder đã giải nén vì launcher có thể đổi thư mục. Lệnh launcher chỉ là điểm vào, chưa chứng minh runtime phía sau đã mod hay giữ nguyên Claude Code.
+Kiểm lần lượt: đọc fixture; ghi output; tool calling/chạy lệnh; MCP; subagent/skills nếu có. Chỉ chạy /agents hoặc dùng .claude/agents khi help/runtime công bố hỗ trợ và đã thử. Nếu chỉ có chat, dùng prompt vai trò và bàn giao văn bản; chưa gọi là điều phối tự động. Không cần gửi API key, endpoint riêng hoặc nội dung cấu hình để xác minh bước này.
+5. Không cài đè bản mod bằng installer/WinGet của Claude Code chính thức, không đổi endpoint hoặc khóa API để khớp gói này. Phần code/model do client và server hiện tại xử lý; cần biết model ID/tool schema thực trước khi cấu hình nâng cao. Không cần mua API hoặc cài WSL chỉ để thử bộ nhớ chung.
+6. Monitor tùy chọn dùng Python3: py -3 tools/monitor/test_handoff.py ; py -3 tools/monitor/monitor.py status . Lệnh watch có thể cần hỗ trợ curses của môi trường Windows; CLI status/show vẫn là bước kiểm trước. Không cài phụ thuộc TUI nếu IT chưa cho phép.
+7. Chạy DEMO-001 trước nguồn thật. Chỉ khi tạo được output, review được và đọc đúng trạng thái mới ghi cấu hình đó đã hoạt động.
+
+Cài tool không tự cấp quyền, tải lịch sử chat hoặc kết nối mọi model. Các đăng nhập và quyền của máy nhà không được mang trong ZIP.
