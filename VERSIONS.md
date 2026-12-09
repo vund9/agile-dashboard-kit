@@ -1,16 +1,17 @@
 # Danh mục phiên bản
 
-Cập nhật repo: **08/12/2026**. Mỗi bộ có mục đích và phiên bản riêng; lần cập nhật repo không tự là ngày kiểm lại mọi nguồn.
+Cập nhật repo: **09/12/2026 — ưu tiên Skills, hướng dẫn sau giải nén/chọn vai và kiến trúc Roo**; thu gọn nguồn trùng ngày 08/12. Mỗi bộ có mục đích/phiên bản riêng; ngày đóng gói không tự là ngày kiểm lại mọi nguồn.
 
-| Bộ | Phiên bản / phạm vi | Đọc ở đâu |
+| Bộ | Phiên bản và phạm vi | Điểm vào |
 |---|---|---|
-| Company Agent Kit | 1.4; Gemini Team 1.0, Company Desk PowerShell + backend1.3.0, ba vai trò và Skill điều phối | company-agent-kit/README.md |
-| Gemini Team | 1.0; 9 vai, 9 Skill adapter, quy tắc và hồ sơ mẫu; chưa cài tài khoản đích | company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md |
-| Monitor đi cùng Company Agent Kit | 0.6.4-review; code UTF-8 từ Workday Toolkit, DB mới độc lập | company-agent-kit/tools/monitor/USE.txt |
-| Workday Toolkit | 0.2; bản thử Ngày mới và preflight; giữ nguồn đã bàn giao | workday-toolkit/README.md |
-| Kiến thức Agile/Dashboard | v1 portable; ngày kiểm nguồn nằm trong từng chương | knowledge/README.md |
-| Dashboard demo | Dữ liệu hoàn toàn giả lập; bản demo HTML/JS hiện tại | dashboard/HUONG-DAN.txt |
+| Company Agent Kit | 1.5; một README, Monitor canonical, Desk/backend1.4.0 và adapter CLI | company-agent-kit/README.md |
+| Gemini Team | 1.2; 11 role (7 công việc + 4 mentor), Skill/HTML/TXT từ nguồn; hồ sơ học mẫu | company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md |
+| PM/SM Operations | 1.0; Outlook/Calendar/Teams, Sprint 2 tuần; catalog 22 mục/18 thiết yếu, chưa xác minh kết nối | company-agent-kit/pm-operations/START-HERE-PM.md |
+| Monitor | 0.6.4-review; một implementation, Workday chuyển tiếp | company-agent-kit/tools/monitor/USE.txt |
+| Workday Toolkit | 0.3; bản tin Ngày mới/preflight, dùng chung Monitor và Knowledge | workday-toolkit/README.md |
+| Kiến thức Agile/Dashboard | v1 portable; ngày kiểm nguồn giữ trong từng chương | knowledge/README.md |
+| Dashboard demo | 60 job giả lập; JSON là nguồn, JS dùng khi mở offline | dashboard/HUONG-DAN.txt |
 
-**Tải tất cả:** trên repo chọn Code → Download ZIP. Giải nén toàn bộ trước khi mở hoặc chạy. Không cần ZIP phụ bên trong repo.
+Tải tất cả bằng **Code → Download ZIP** và giải nén toàn bộ. Không copy riêng thư mục Workday sau khi nguồn đã được gom chung. Các receipt/hash ZIP của lần phát hành cũ không dùng để xác minh source hiện tại.
 
-Company Desk/Monitor đã kiểm Python local và review source; chưa chạy PowerShell trên Windows thật. Xem company-agent-kit/VALIDATION.txt. Với dữ liệu công việc, dùng workspace nội bộ được phép; repo public chỉ dành cho code và mẫu giả lập.
+Chưa kiểm native Windows/PowerShell hoặc tài khoản Gemini công ty. Các nhánh code/runtime riêng trên máy cá nhân không nằm trong repo này.

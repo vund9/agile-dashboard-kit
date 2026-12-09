@@ -199,7 +199,7 @@ class CompanyDeskTests(unittest.TestCase):
     def test_version_flags_are_bare_and_need_no_workspace(self):
         for flag in ("--version", "-v", "-V"):
             result = subprocess.run([sys.executable, "-B", str(SCRIPT), flag], cwd=str(self.root), capture_output=True, text=True, check=False)
-            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "1.3.0\n", ""))
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "1.4.0\n", ""))
 
     def test_process_success_is_not_acceptance_done(self):
         path = self.db([
@@ -222,6 +222,57 @@ class CompanyDeskTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         data = json.loads(result.stdout.decode("utf-8"))
         self.assertEqual(data["tasks"][0]["title"], "Việc tiếng Việt")
+
+    def test_ops_defaults_to_ten_while_status_keeps_one_hundred(self):
+        with mock.patch.object(desk.pm_ops, "operations", return_value={}) as operation:
+            code, data = self.call("ops")
+            self.assertEqual(code, 0)
+            operation.assert_called_once_with(self.root, False, None, 10)
+        with mock.patch.object(desk, "status", return_value={}) as status:
+            code, data = self.call("status")
+            self.assertEqual(code, 0)
+            status.assert_called_once_with(self.root, False, 100)
+
+    def test_ops_no_data_is_explicit_and_does_not_need_catalog(self):
+        before = self.snapshot()
+        code, data = self.call("ops", "--as-of", "2026-12-08")
+        self.assertEqual(code, 0)
+        self.assertFalse(data["setup"]["available"])
+        self.assertEqual(data["setup"]["counts"]["verified"], 0)
+        self.assertEqual(data["pm_items"]["source"]["kind"], "no-data")
+        self.assertEqual(before, self.snapshot())
+        text = desk.to_toon(data)
+        self.assertIn("exceptions[0]{id,title,owner,due_date,reason}:", text)
+        self.assertIn("verified: 0", text)
+
+    def test_ops_invalid_flags_and_dates_fail_before_root_access(self):
+        for arguments in (["ops", "--as-of", "2026-02-30"], ["ops", "--asof", "2026-12-08"], ["status", "--as-of", "2026-12-08"], ["doctor", "--as-of", "2026-12-08"], ["ops", "--limit", "0"], ["ops", "--unexpected"]):
+            with self.subTest(arguments=arguments), mock.patch.object(desk, "checked_root", side_effect=AssertionError("must not access root")):
+                code, data = self.call(*arguments)
+                self.assertEqual(code, 2)
+                self.assertEqual(set(data), {"error", "help"})
+
+    def test_status_adds_setup_and_pm_summary_without_merging_job_counts(self):
+        self.put("pm-operations/SETUP-CATALOG.json", json.dumps({"schema_version": 1, "version": "1.0", "target": {}, "items": [{"id": "role", "name": "Prepared role", "kind": "role", "required": True, "guide": "guide.md", "acceptance": "Manual runtime check"}]}))
+        self.put("tasks/JOB.md", "# Separate job\nTrạng thái: RUNNING\n")
+        code, data = self.call()
+        self.assertEqual(code, 0)
+        self.assertEqual(data["counts"]["total"], 1)
+        self.assertEqual(data["operations"]["pm_items"]["counts"]["total"], 0)
+        self.assertEqual(data["operations"]["setup"]["counts"]["verified"], 0)
+        self.put("pm-operations/setup-state.local.json", '{"schema_version":1,"items":[{"id":"role","status":"VERIFIED"}]}')
+        code, data = self.call()
+        self.assertEqual(code, 1)
+        self.assertIn("VERIFIED", data["error"])
+
+    def test_ops_subprocess_stdout_utf8_no_import_cache_or_source_mutation(self):
+        env = dict(os.environ, PYTHONIOENCODING="cp1252")
+        before = self.snapshot()
+        result = subprocess.run([sys.executable, str(SCRIPT), "ops", "--root", str(self.root), "--format", "json", "--as-of", "2026-12-08"], capture_output=True, env=env, check=False)
+        self.assertEqual(result.returncode, 0)
+        data = json.loads(result.stdout.decode("utf-8"))
+        self.assertIn("Chưa có", data["setup"]["label"])
+        self.assertEqual(before, self.snapshot())
 
 
 if __name__ == "__main__":

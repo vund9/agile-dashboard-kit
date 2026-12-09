@@ -1,0 +1,81 @@
+id,title,status,priority,owner,planned_start,started_at,due_date,done_at,estimate_h,actual_h,blocked_reason,waiting_on,dependency_ids,source_ref,updated_at
+DEMO-001,Đầu việc giả lập 01,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-04,,4,,,,,DEMO/fixture-only,2026-12-08
+DEMO-002,Đầu việc giả lập 02,DOING,LOW,Member-3,2026-11-24,2026-12-05,2026-12-05,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-003,Đầu việc giả lập 03,BLOCKED,HIGH,Member-4,2026-11-24,2026-12-04,2026-12-06,,8,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-004,Đầu việc giả lập 04,REVIEW,MEDIUM,Member-5,2026-11-24,2026-12-03,2026-12-07,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-005,Đầu việc giả lập 05,DONE,LOW,Member-6,2026-11-24,2026-12-02,2026-12-08,2026-12-03,4,2,,,,DEMO/fixture-only,2026-12-08
+DEMO-006,Đầu việc giả lập 06,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-09,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-007,Đầu việc giả lập 07,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-10,,8,,,,,DEMO/fixture-only,2026-12-08
+DEMO-008,Đầu việc giả lập 08,DOING,LOW,Member-3,2026-11-24,2026-11-29,2026-12-11,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-009,Đầu việc giả lập 09,BLOCKED,HIGH,Member-4,2026-11-24,2026-11-28,2026-12-12,,4,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-010,Đầu việc giả lập 10,REVIEW,MEDIUM,Member-5,2026-11-24,2026-11-27,2026-12-13,,6,,,,DEMO-009,DEMO/fixture-only,2026-12-08
+DEMO-011,Đầu việc giả lập 11,DONE,LOW,Member-6,2026-11-24,2026-11-26,2026-12-14,2026-12-04,,4,,,,DEMO/fixture-only,2026-12-08
+DEMO-012,Đầu việc giả lập 12,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-15,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-013,Đầu việc giả lập 13,PLANNED,MEDIUM,,2026-11-24,,2026-12-16,,4,,,,,DEMO/fixture-only,2026-12-08
+DEMO-014,Đầu việc giả lập 14,DOING,LOW,Member-3,2026-11-24,2026-12-05,2026-12-17,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-015,Đầu việc giả lập 15,BLOCKED,HIGH,Member-4,2026-11-24,2026-12-04,2026-12-03,,8,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-016,Đầu việc giả lập 16,REVIEW,MEDIUM,Member-5,2026-11-24,2026-12-03,2026-12-04,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-017,Đầu việc giả lập 17,DONE,LOW,Member-6,2026-11-24,2026-12-02,,2026-12-05,4,6,,,,DEMO/fixture-only,2026-12-08
+DEMO-018,Đầu việc giả lập 18,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-06,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-019,Đầu việc giả lập 19,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-07,,8,,,,,DEMO/fixture-only,2026-12-08
+DEMO-020,Đầu việc giả lập 20,DOING,LOW,Member-3,2026-11-24,2026-11-29,2026-12-08,,2,,,,DEMO-019,DEMO/fixture-only,2026-12-08
+DEMO-021,Đầu việc giả lập 21,BLOCKED,HIGH,Member-4,2026-11-24,2026-11-28,2026-12-09,,4,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-022,Đầu việc giả lập 22,REVIEW,MEDIUM,Member-5,2026-11-24,2026-11-27,2026-12-10,,,,,,,DEMO/fixture-only,2026-12-08
+DEMO-023,Đầu việc giả lập 23,DONE,LOW,Member-6,2026-11-24,2026-11-26,2026-12-11,2026-12-06,8,8,,,,DEMO/fixture-only,2026-12-08
+DEMO-024,Đầu việc giả lập 24,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-12,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-025,Đầu việc giả lập 25,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-13,,4,,,,,DEMO/fixture-only,2026-12-08
+DEMO-026,Đầu việc giả lập 26,DOING,LOW,,2026-11-24,2026-12-05,2026-12-14,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-027,Đầu việc giả lập 27,BLOCKED,HIGH,Member-4,2026-11-24,2026-12-04,2026-12-15,,8,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-028,Đầu việc giả lập 28,REVIEW,MEDIUM,Member-5,2026-11-24,2026-12-03,2026-12-16,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-029,Đầu việc giả lập 29,DONE,LOW,Member-6,2026-11-24,2026-12-02,2026-12-17,2026-12-07,4,10,,,,DEMO/fixture-only,2026-12-08
+DEMO-030,Đầu việc giả lập 30,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-03,,6,,,,DEMO-029,DEMO/fixture-only,2026-12-08
+DEMO-031,Đầu việc giả lập 31,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-04,,8,,,,,DEMO/fixture-only,2026-12-08
+DEMO-032,Đầu việc giả lập 32,DOING,LOW,Member-3,2026-11-24,2026-11-29,2026-12-05,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-033,Đầu việc giả lập 33,BLOCKED,HIGH,Member-4,2026-11-24,2026-11-28,2026-12-06,,,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-034,Đầu việc giả lập 34,REVIEW,MEDIUM,Member-5,2026-11-24,2026-11-27,,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-035,Đầu việc giả lập 35,DONE,LOW,Member-6,2026-11-24,2026-11-26,2026-12-08,2026-12-08,8,2,,,,DEMO/fixture-only,2026-12-08
+DEMO-036,Đầu việc giả lập 36,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-09,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-037,Đầu việc giả lập 37,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-10,,4,,,,,DEMO/fixture-only,2026-12-08
+DEMO-038,Đầu việc giả lập 38,DOING,LOW,Member-3,2026-11-24,2026-12-05,2026-12-11,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-039,Đầu việc giả lập 39,BLOCKED,HIGH,,2026-11-24,2026-12-04,2026-12-12,,8,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-040,Đầu việc giả lập 40,REVIEW,MEDIUM,Member-5,2026-11-24,2026-12-03,2026-12-13,,2,,,,DEMO-039,DEMO/fixture-only,2026-12-08
+DEMO-041,Đầu việc giả lập 41,DONE,LOW,Member-6,2026-11-24,2026-12-02,2026-12-14,2026-12-02,4,4,,,,DEMO/fixture-only,2026-12-08
+DEMO-042,Đầu việc giả lập 42,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-15,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-043,Đầu việc giả lập 43,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-16,,8,,,,,DEMO/fixture-only,2026-12-08
+DEMO-044,Đầu việc giả lập 44,DOING,LOW,Member-3,2026-11-24,2026-11-29,2026-12-17,,,,,,,DEMO/fixture-only,2026-12-08
+DEMO-045,Đầu việc giả lập 45,BLOCKED,HIGH,Member-4,2026-11-24,2026-11-28,2026-12-03,,4,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-046,Đầu việc giả lập 46,REVIEW,MEDIUM,Member-5,2026-11-24,2026-11-27,2026-12-04,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-047,Đầu việc giả lập 47,DONE,LOW,Member-6,2026-11-24,2026-11-26,2026-12-05,2026-12-03,8,6,,,,DEMO/fixture-only,2026-12-08
+DEMO-048,Đầu việc giả lập 48,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-06,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-049,Đầu việc giả lập 49,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-07,,4,,,,,DEMO/fixture-only,2026-12-08
+DEMO-050,Đầu việc giả lập 50,DOING,LOW,Member-3,2026-11-24,2026-12-05,2026-12-08,,6,,,,DEMO-049,DEMO/fixture-only,2026-12-08
+DEMO-051,Đầu việc giả lập 51,BLOCKED,HIGH,Member-4,2026-11-24,2026-12-04,,,8,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-052,Đầu việc giả lập 52,REVIEW,MEDIUM,,2026-11-24,2026-12-03,2026-12-10,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-053,Đầu việc giả lập 53,DONE,LOW,Member-6,2026-11-24,2026-12-02,2026-12-11,2026-12-04,4,8,,,,DEMO/fixture-only,2026-12-08
+DEMO-054,Đầu việc giả lập 54,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-12,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-055,Đầu việc giả lập 55,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-13,,,,,,,DEMO/fixture-only,2026-12-08
+DEMO-056,Đầu việc giả lập 56,DOING,LOW,Member-3,2026-11-24,2026-11-29,2026-12-14,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-057,Đầu việc giả lập 57,BLOCKED,HIGH,Member-4,2026-11-24,2026-11-28,2026-12-15,,4,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-058,Đầu việc giả lập 58,REVIEW,MEDIUM,Member-5,2026-11-24,2026-11-27,2026-12-16,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-059,Đầu việc giả lập 59,DONE,LOW,Member-6,2026-11-24,2026-11-26,2026-12-17,2026-12-05,8,10,,,,DEMO/fixture-only,2026-12-08
+DEMO-060,Đầu việc giả lập 60,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-03,,2,,,,DEMO-059,DEMO/fixture-only,2026-12-08
+DEMO-061,Đầu việc giả lập 61,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-04,,4,,,,,DEMO/fixture-only,2026-12-08
+DEMO-062,Đầu việc giả lập 62,DOING,LOW,Member-3,2026-11-24,2026-12-05,2026-12-05,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-063,Đầu việc giả lập 63,BLOCKED,HIGH,Member-4,2026-11-24,2026-12-04,2026-12-06,,8,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-064,Đầu việc giả lập 64,REVIEW,MEDIUM,Member-5,2026-11-24,2026-12-03,2026-12-07,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-065,Đầu việc giả lập 65,DONE,LOW,,2026-11-24,2026-12-02,2026-12-08,2026-12-06,4,2,,,,DEMO/fixture-only,2026-12-08
+DEMO-066,Đầu việc giả lập 66,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-09,,,,,,,DEMO/fixture-only,2026-12-08
+DEMO-067,Đầu việc giả lập 67,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-10,,8,,,,,DEMO/fixture-only,2026-12-08
+DEMO-068,Đầu việc giả lập 68,DOING,LOW,Member-3,2026-11-24,2026-11-29,,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-069,Đầu việc giả lập 69,BLOCKED,HIGH,Member-4,2026-11-24,2026-11-28,2026-12-12,,4,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-070,Đầu việc giả lập 70,REVIEW,MEDIUM,Member-5,2026-11-24,2026-11-27,2026-12-13,,6,,,,DEMO-069,DEMO/fixture-only,2026-12-08
+DEMO-071,Đầu việc giả lập 71,DONE,LOW,Member-6,2026-11-24,2026-11-26,2026-12-14,2026-12-07,8,4,,,,DEMO/fixture-only,2026-12-08
+DEMO-072,Đầu việc giả lập 72,CANCELED,HIGH,Member-1,2026-11-24,,2026-12-15,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-073,Đầu việc giả lập 73,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-16,,4,,,,,DEMO/fixture-only,2026-12-08
+DEMO-074,Đầu việc giả lập 74,DOING,LOW,Member-3,2026-11-24,2026-12-05,2026-12-17,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-075,Đầu việc giả lập 75,BLOCKED,HIGH,Member-4,2026-11-24,2026-12-04,2026-12-03,,8,,Chờ xác nhận quy tắc làm tròn,PO,,DEMO/fixture-only,2026-12-08
+DEMO-076,Đầu việc giả lập 76,REVIEW,MEDIUM,Member-5,2026-11-24,2026-12-03,2026-12-04,,2,,,,,DEMO/fixture-only,2026-12-08
+DEMO-077,Đầu việc giả lập 77,DONE,LOW,Member-6,2026-11-24,2026-12-02,2026-12-05,2026-12-08,,6,,,,DEMO/fixture-only,2026-12-08
+DEMO-078,Đầu việc giả lập 78,CANCELED,HIGH,,2026-11-24,,2026-12-06,,6,,,,,DEMO/fixture-only,2026-12-08
+DEMO-079,Đầu việc giả lập 79,PLANNED,MEDIUM,Member-2,2026-11-24,,2026-12-07,,8,,,,,DEMO/fixture-only,2026-12-08
+DEMO-080,Đầu việc giả lập 80,DOING,LOW,Member-3,2026-11-24,2026-11-29,2026-12-08,,2,,,,DEMO-079,DEMO/fixture-only,2026-12-08

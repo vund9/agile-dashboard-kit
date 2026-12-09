@@ -1,6 +1,18 @@
 {
-  "version": "1.4",
-  "target": "Company Windows; capabilities unverified",
+  "version": "1.5",
+  "scope": "Company Agent Kit source and generated adapters under this folder only",
+  "target": "Gemini web and local PM/Desk workflows; native account/Windows setup unverified",
+  "exclusions": [
+    "SOURCE-MANIFEST.json",
+    "VERIFICATION.json",
+    "pm-operations/setup-state.local.json",
+    "pm-operations/tasks.local.csv",
+    "**/__pycache__/**",
+    "**/monitor-data/**",
+    "runtime DB/logs",
+    "outputs/**"
+  ],
+  "source_files": 81,
   "files": {
     ".claude/agents/implementer.md": {
       "bytes": 754,
@@ -35,56 +47,44 @@
       "sha256": "d2264d1b87d18ea4eea8766996c069fb625de5541607ed70d808da416327f1c6"
     },
     ".github/copilot-instructions.md": {
-      "bytes": 3236,
-      "sha256": "af327e4a91ba3353fcf969004699befcf8beb194ec3553d6ac9a02375728b68d"
+      "bytes": 525,
+      "sha256": "fadf3cf8aac5fca6f4ec0a364922668c667c751b65b4bafc50d10ec26c663217"
     },
     ".gitignore": {
-      "bytes": 100,
-      "sha256": "2a7616d84c90fa8eadb3f2133a3dc9410da5bbce29d91245a633fd2aac544169"
+      "bytes": 231,
+      "sha256": "3c445fb70aa8cc0c3630c1c026974382e5088c2bea6462d3677f9c155d49ecbd"
     },
     "AGENTS.md": {
       "bytes": 2829,
       "sha256": "f055804af560705378821ddcfff8545f9e59e0845f7ccf60c7e517c32e25bbe5"
     },
     "CHANGELOG.md": {
-      "bytes": 1494,
-      "sha256": "44430523cef987ec0b7f04de43655a62381510bca96adf33cd0f7586f63ff410"
+      "bytes": 2735,
+      "sha256": "502279570bfc6e308c1da497efec09ff8dd70b89db8788bfbd5ef6d0ccfec60b"
     },
     "CLAUDE.md": {
-      "bytes": 3553,
-      "sha256": "6528bf0aa09d9afc37926403ca550ea7ae4e56a34e3b26115b93e285a1c9908a"
-    },
-    "HANDOFF-GEMINI.txt": {
-      "bytes": 904,
-      "sha256": "610015fd937445623cd238c54287d71487e8bbd32ad7344757796aeb2b6eeeb1"
+      "bytes": 863,
+      "sha256": "446fe7f9ec2941a98128db5366d9187095e11f8eab4c7979e1e25d7126f00087"
     },
     "README.md": {
-      "bytes": 3308,
-      "sha256": "0a1579ad446989136ef8ac59aad38ca9b89144b5b97479d59c8a6f25ca0ee335"
-    },
-    "README.txt": {
-      "bytes": 1587,
-      "sha256": "7bd19914cf3fa7c7afd62b5c34fd159f311633c05bf2617b1396f0b6a6442687"
-    },
-    "START-HERE.txt": {
-      "bytes": 3103,
-      "sha256": "d3c6056eb4c5d9fa54bd4445531f8458f6178e2d41094952a33f4b0cb9c1400c"
+      "bytes": 3836,
+      "sha256": "f6c7179ac350496233eb96a9f76b3738c543bc34b81e0a907c152728dadd7f14"
     },
     "Start-CompanyDesk.ps1": {
-      "bytes": 20024,
-      "sha256": "2981797fedad0b515cd5ece8eedd1c03f8e99a59e18b67754ae4873f56a637dd"
+      "bytes": 25754,
+      "sha256": "313891f6c3c815083b900be0745f8fae67c8e63d5beb6366600c313c9fb636f7"
     },
     "VALIDATION.txt": {
-      "bytes": 2101,
-      "sha256": "a71bb556223a2105772d451db5dcf6a625dc47521ba69fb8d637384c8731c06b"
+      "bytes": 1879,
+      "sha256": "6c6fa8f0f3b27dfb95e7d7235a3e079a016fefbffb14358e45590f8744b26e35"
     },
     "context/BRIEF.md": {
       "bytes": 1644,
       "sha256": "c6f752cea1d6a1cfcfcf9fb82fde834c8cef14cd66d59af4fcb081cb20abd3db"
     },
     "context/CAPABILITIES.md": {
-      "bytes": 2071,
-      "sha256": "f7f7d00b50134a444e09f9e1a562f866f0f8d12913aa90d11285f867229c3be0"
+      "bytes": 2494,
+      "sha256": "ffe827238efec16db82d3ec794ab7cf8110c950786e1c73692b1fcb23f4e4875"
     },
     "context/DECISIONS.md": {
       "bytes": 414,
@@ -95,12 +95,12 @@
       "sha256": "59f0aec26d2503373d434d3df0d18f8ae57cf6e9fb90e44d3a258808313f545c"
     },
     "gemini-team/GEMINI-TEAM-READ-FIRST.txt": {
-      "bytes": 54549,
-      "sha256": "f3c4a14c3a8ab57013329bec0f111183565a5af60bf8724bd7ad9aa2eca9535d"
+      "bytes": 105915,
+      "sha256": "b7924aa8cc901b4992b848b54ba886872f9bd1640779f29a78839af02f7d1afc"
     },
     "gemini-team/HANDOFF-PACKET.txt": {
-      "bytes": 949,
-      "sha256": "6fbae70714ec0f4d8f51b7d67a5795390bda9dea3fe0a7a0f8ed080d015a7b1f"
+      "bytes": 1535,
+      "sha256": "ba91a934031a7d840cbe446dbd07e468deacc236c3fcb1c49ac481aa254382c3"
     },
     "gemini-team/LEARNING-PROGRESS-TEMPLATE.txt": {
       "bytes": 1137,
@@ -119,40 +119,40 @@
       "sha256": "410c4f0fa7ae32c832431808b27211c802e35d4387ff19d029eb34f856ceb1f6"
     },
     "gemini-team/ROLE-CATALOG.json": {
-      "bytes": 2258,
-      "sha256": "44813177c81b17120359b362afbb0fd1d914b0c3f57e1101a23a8462703fdfdb"
+      "bytes": 5066,
+      "sha256": "eb7230fe8afe9c7cddffcd9cfb71a4abcd05ca8f5ad1da896f32af36b73f61f5"
     },
     "gemini-team/SOURCES.md": {
       "bytes": 2730,
       "sha256": "cfff6c7ec1c7357b2fbb6184dd706382b2561f16103cb22295f9b75cb27756aa"
     },
     "gemini-team/START-HERE-GEMINI-TEAM.md": {
-      "bytes": 8270,
-      "sha256": "fd57ebcbe2e5b24e200f8af8fdf3b3008070e5ba116568ab65e4fed53d289a03"
+      "bytes": 14009,
+      "sha256": "c788d4c67ecf50c11bf94d4d41feb7607f79fe1cc879fe9390b3df947c088c1d"
     },
     "gemini-team/TEAM-KNOWLEDGE.txt": {
-      "bytes": 7469,
-      "sha256": "32838be8ae388c6d807e8a6c0118d0ab08579b01e1cb482bbc8c632058c96779"
+      "bytes": 8595,
+      "sha256": "540c594de267f473146e90f65639c34541213cc4c7a50d9091842e9526c99a79"
     },
     "gemini-team/TRAINING-AND-TESTS.txt": {
       "bytes": 6815,
       "sha256": "c359a4d61b66cdfec470ca478ecb345d78bb12b146b6c9e54053dbb4cd764221"
     },
     "gemini-team/VALIDATION.txt": {
-      "bytes": 1963,
-      "sha256": "bc145c305ee7eae9c346de72e79c5459b03c0ed443db2eacea1015e6440c0dd0"
+      "bytes": 1023,
+      "sha256": "ae0dc4081db6b465cd84100f114af9497256523d20f092fdfa414b7f0ab7cce3"
     },
     "gemini-team/index.html": {
-      "bytes": 50284,
-      "sha256": "933a04cc57dd7ddaa48092e007414bd23da61ec3601861a9e9c7177a1355117c"
+      "bytes": 65780,
+      "sha256": "9454887f05f7f0e626b3bcf4ad7016a22f0dfb9dc0e9ac22f2b7d843e6b52ec5"
     },
     "gemini-team/roles/01-dieu-phoi.md": {
-      "bytes": 5107,
-      "sha256": "3dbe701bdeaa1fe5f7304ea6e93b572d0651ca269c660fdb6035db0be379e032"
+      "bytes": 6339,
+      "sha256": "762e49847114298c12897c0f278f7edc2800e5d596149ba82eef15d1db38d70b"
     },
     "gemini-team/roles/02-pm.md": {
-      "bytes": 5104,
-      "sha256": "456f2738cea1b3dc86124dc6dd75fbc15bf3d78212392c00792fa24bf181dfee"
+      "bytes": 5717,
+      "sha256": "fad4b9da6ee79ef565e83e98b99dd7cc14d4fd15f7d5ca6e8e27d80d10a47e24"
     },
     "gemini-team/roles/03-ba.md": {
       "bytes": 5181,
@@ -182,6 +182,14 @@
       "bytes": 4871,
       "sha256": "b22cf2eb44986ffd9e155f1b5f26c6fcb5dbcfdb89b7d266f43aedd193ec3f24"
     },
+    "gemini-team/roles/10-mail-report.md": {
+      "bytes": 3600,
+      "sha256": "ed560c991007fb398107ebb8a33f9683cb87b7578cff966f23f1563335169450"
+    },
+    "gemini-team/roles/11-meeting-calendar.md": {
+      "bytes": 4009,
+      "sha256": "7f80444e86023bcc6788b2201671ed2fcd991d34322ba1006212e5ecab8c5ee9"
+    },
     "gemini-team/skills/analyze-business-requirements/SKILL.md": {
       "bytes": 6901,
       "sha256": "88c8490cf10a8c6a051667b5df75369ad98665f8f148ad70fc8f3b11b5499e8c"
@@ -195,8 +203,8 @@
       "sha256": "37254159899c0dd8bfb83a6c0355d0b8555255cb30cab3695134ced948717bb5"
     },
     "gemini-team/skills/coordinate-work-and-study/SKILL.md": {
-      "bytes": 6831,
-      "sha256": "76e3315d629898ab59b2c106bf231f54e38198664b68ae24812070e83c2c412f"
+      "bytes": 8063,
+      "sha256": "27fbe196445513fdfca19c9d5fc1f31faaf9e1a88adc96d719ba620786622ba8"
     },
     "gemini-team/skills/develop-technical-solutions/SKILL.md": {
       "bytes": 6714,
@@ -211,28 +219,76 @@
       "sha256": "0b2c9cdecd5881bb4714572f8dace0ca9c34afd805484a03382590fbe25d9dc4"
     },
     "gemini-team/skills/plan-project-work/SKILL.md": {
-      "bytes": 6826,
-      "sha256": "364ae8cb766d1a6bc57f248851ebb4a5b53d0ec560e42e73f7db4d256cc9188a"
+      "bytes": 7439,
+      "sha256": "56abd8ccf44b652741d2ed32160c66fc9fdef5903eff84cf362e347a8bf37c9b"
     },
     "gemini-team/skills/review-delivery-evidence/SKILL.md": {
       "bytes": 7020,
       "sha256": "6e189aedcd8f91a22d93bba7b1d47671add19e384f47b2e44ed9334760092dd8"
     },
+    "gemini-team/skills/summarize-meetings-and-plan-calendar/SKILL.md": {
+      "bytes": 5861,
+      "sha256": "c9be902c67a4b7486a1f323d9763fd4f48ce325a691fca70f5917fb70216f735"
+    },
+    "gemini-team/skills/triage-mail-and-report-work/SKILL.md": {
+      "bytes": 5432,
+      "sha256": "6ac5f4719bdb3d4304fac3509917159bd4b5df6dbd4be079058036609b9b1060"
+    },
+    "index.html": {
+      "bytes": 2200,
+      "sha256": "7881f5112ee47f9eb8e2fe33f424a5138eaee36eba390f7fd3d959ecfed30d92"
+    },
+    "pm-operations/PM-CADENCE.md": {
+      "bytes": 6181,
+      "sha256": "900f3cf09a108a7528b4b6c707b4874dd2f3a01c746983c2b0d3dbc0b7b7faf8"
+    },
+    "pm-operations/REPORT-TEMPLATES.md": {
+      "bytes": 6762,
+      "sha256": "3aa24b9aca5811b6141575b04c4a7371cd222d0dbd4f6f1bce04f52baea9d1ab"
+    },
+    "pm-operations/SETUP-CATALOG.json": {
+      "bytes": 8069,
+      "sha256": "c6f10bd6abd008d1a3364369aa9f401d57a3ffdf678c48cd93cfa774ca238820"
+    },
+    "pm-operations/SETUP-STATE-TEMPLATE.json": {
+      "bytes": 5846,
+      "sha256": "0017d4c30e9898de5ef021d1f4f5e11ae0b6166e0b8ce52f6bf03d5c1fc7ea3d"
+    },
+    "pm-operations/SOURCES.md": {
+      "bytes": 5632,
+      "sha256": "14c006f1f51c153c2c7b973b93f47436f1d019f45c4db90d2186b38036ba3636"
+    },
+    "pm-operations/START-HERE-PM.md": {
+      "bytes": 15971,
+      "sha256": "a98d5f76ff2fd1c67ec79b1197a6afcf972b848741a0c5028769e353dba595c0"
+    },
+    "pm-operations/TASK-REGISTER-TEMPLATE.csv": {
+      "bytes": 156,
+      "sha256": "2731e7c0f1e0bb8b82acea94709b4c8d2bcfbc18b64d859cd63fe3ce87a0c1a5"
+    },
+    "pm-operations/demo/tasks.csv": {
+      "bytes": 10881,
+      "sha256": "4c69d981533b1ba5c248ddd8dda0e5b861ded832075a5ffbbc7b04b6dabcc841"
+    },
     "setup/COMPANY-DESK.txt": {
-      "bytes": 6197,
-      "sha256": "372b964d35ca73cd510aef057f114d608ba2f384494e1da8ad526958d313ade1"
+      "bytes": 12864,
+      "sha256": "0e816ec0555c4f8d0ca895115cde183a8b4591e3e9f17af6bde5ecb4d301196c"
     },
     "setup/COMPUTER-USE.txt": {
       "bytes": 3470,
       "sha256": "326cb91cf28805840f982f8db44b68129d6693045b52a6f753bf59e303b7c781"
+    },
+    "setup/ROO-VSCODE.md": {
+      "bytes": 8437,
+      "sha256": "29c5b0a7063ef2ebf79977e2536b68c9b3c6fe4ac4b9af33b8c1f887c65719b7"
     },
     "setup/SOURCES.txt": {
       "bytes": 1003,
       "sha256": "034c6523bc74cc91d8818ae32cce3025a6e828fd89a5cc412782dce4fc4bead4"
     },
     "setup/WINDOWS.txt": {
-      "bytes": 2598,
-      "sha256": "95cb149d1f69d462cc757cba2016a09147ab6579bb85f9c1eec1159a6640a81f"
+      "bytes": 2588,
+      "sha256": "929ec4539d80f2c3155e69461c69c8471870036f702bac677def5cbc870cd894"
     },
     "tasks/DEMO-001.md": {
       "bytes": 817,
@@ -243,12 +299,20 @@
       "sha256": "0473bae6e09c27df60b0ff4dac0872d09ebc23625b594966618caf8d747f6818"
     },
     "tools/desk/company_desk.py": {
-      "bytes": 17711,
-      "sha256": "a7c590e2d2e47f338ca6844ca6b8b1454b6b54f6abe3c1522c2a774dff6cc9da"
+      "bytes": 20933,
+      "sha256": "453583c3dc990c338cf5b78e3e262000e7a2c06c3e40eeaea57f3ccd9c51aa7b"
+    },
+    "tools/desk/pm_ops.py": {
+      "bytes": 16797,
+      "sha256": "95a98b9fca0a868cfe8f78fc5478c0a382d72c64e2abcfce229247f36aadc852"
     },
     "tools/desk/test_company_desk.py": {
-      "bytes": 11773,
-      "sha256": "66df1e7649dbea1474014e22db614f0178d1112b277062d7336a281e4837ecd3"
+      "bytes": 15013,
+      "sha256": "52ed33c51236e657045f2c3c69dacae7617f5c13ae83e79497a51f7eafa365a2"
+    },
+    "tools/desk/test_pm_ops.py": {
+      "bytes": 12812,
+      "sha256": "28d5aba93e1112baa45a6410cc55688e5b99bc23055b01867274a97ae32e25eb"
     },
     "tools/monitor/USE.txt": {
       "bytes": 1651,
@@ -269,6 +333,10 @@
     "tools/monitor/test_monitor.py": {
       "bytes": 2465,
       "sha256": "9fcf45e4f36b3a1b8386212ee41e648d869136ea9f9eb1a5d85b955e33738678"
+    },
+    "tools/monitor/test_shared_entrypoint.py": {
+      "bytes": 6074,
+      "sha256": "dbc388e31dec09cc89eb688d8897ce49cfb14d952fc53fb9325f2a79859605da"
     }
   }
 }

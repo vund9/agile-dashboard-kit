@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "version": "1.0",
+  "date": "2026-12-08",
+  "target": {
+    "mail": "Outlook",
+    "calendar": "Microsoft365Calendar",
+    "meetings": "Teams",
+    "sprint_weeks": 2,
+    "timezone": "Asia/Saigon",
+    "project_source": "UNCONFIRMED",
+    "connections": "NOT VERIFIED"
+  },
+  "items": [
+    {
+      "id": "role-coordinator",
+      "name": "Điều phối PM/SM",
+      "kind": "role",
+      "required": true,
+      "guide": "../gemini-team/roles/01-dieu-phoi.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-pm",
+      "name": "PM — kế hoạch và delivery",
+      "kind": "role",
+      "required": true,
+      "guide": "../gemini-team/roles/02-pm.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-ba",
+      "name": "BA — nghiệp vụ và QA",
+      "kind": "role",
+      "required": true,
+      "guide": "../gemini-team/roles/03-ba.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-technical",
+      "name": "Kỹ thuật",
+      "kind": "role",
+      "required": true,
+      "guide": "../gemini-team/roles/04-ky-thuat.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-reviewer",
+      "name": "Reviewer",
+      "kind": "role",
+      "required": true,
+      "guide": "../gemini-team/roles/05-reviewer.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-english",
+      "name": "Mentor Anh",
+      "kind": "role",
+      "required": false,
+      "guide": "../gemini-team/roles/06-mentor-anh.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-japanese",
+      "name": "Mentor Nhật",
+      "kind": "role",
+      "required": false,
+      "guide": "../gemini-team/roles/07-mentor-nhat.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-pmp",
+      "name": "Mentor PMP",
+      "kind": "role",
+      "required": false,
+      "guide": "../gemini-team/roles/08-mentor-pmp.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-claude",
+      "name": "Mentor Claude",
+      "kind": "role",
+      "required": false,
+      "guide": "../gemini-team/roles/09-mentor-claude.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-mail-report",
+      "name": "Mail và báo cáo",
+      "kind": "role",
+      "required": true,
+      "guide": "../gemini-team/roles/10-mail-report.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "role-meeting-calendar",
+      "name": "Họp và lịch",
+      "kind": "role",
+      "required": true,
+      "guide": "../gemini-team/roles/11-meeting-calendar.md",
+      "acceptance": "Vai trò đã lưu trên tài khoản đích và có kết quả bài thử theo đúng nguồn/giới hạn; có người kiểm, ngày và bằng chứng."
+    },
+    {
+      "id": "integration-mail",
+      "name": "Đọc Outlook",
+      "kind": "integration",
+      "required": true,
+      "guide": "START-HERE-PM.md",
+      "acceptance": "Đọc được một mail thử được phép, trả đúng sender/subject/time và action; không gửi mail trong phép thử đọc."
+    },
+    {
+      "id": "integration-calendar",
+      "name": "Đọc Microsoft365 Calendar",
+      "kind": "integration",
+      "required": true,
+      "guide": "START-HERE-PM.md",
+      "acceptance": "Đọc đúng sự kiện thử, thời gian/múi giờ và người tham gia; quyền ghi kiểm riêng."
+    },
+    {
+      "id": "integration-teams",
+      "name": "Transcript/ghi chú Teams",
+      "kind": "integration",
+      "required": true,
+      "guide": "START-HERE-PM.md",
+      "acceptance": "Có nguồn họp được phép, cutoff, nội dung và quyền đọc; không nhận đã nghe nếu chỉ có transcript."
+    },
+    {
+      "id": "integration-task-source",
+      "name": "Nguồn task có thẩm quyền",
+      "kind": "integration",
+      "required": true,
+      "guide": "START-HERE-PM.md",
+      "acceptance": "Chọn nguồn chính, map ID/status/PIC/due/effort, đối chiếu một export với nguồn; không coi CSV snapshot là realtime."
+    },
+    {
+      "id": "integration-decision-store",
+      "name": "Sổ quyết định/action",
+      "kind": "integration",
+      "required": true,
+      "guide": "START-HERE-PM.md",
+      "acceptance": "Xác định nơi lưu nội bộ và owner; có thể đọc lại một quyết định với nguồn/ngày/owner; cập nhật Knowledge theo cơ chế thực có."
+    },
+    {
+      "id": "routine-morning",
+      "name": "Brief đầu ngày",
+      "kind": "routine",
+      "required": true,
+      "guide": "PM-CADENCE.md",
+      "acceptance": "Một bản brief thật từ mail/lịch/task được kiểm; nêu cutoff,3quyết định/việc quan trọng và nguồn còn thiếu."
+    },
+    {
+      "id": "routine-eod",
+      "name": "Báo cáo cuối ngày",
+      "kind": "routine",
+      "required": true,
+      "guide": "PM-CADENCE.md",
+      "acceptance": "Report theo cùngIDtask: thay đổi, done có bằng chứng, blocker, dự báo và action; không tự ghi actual thay member."
+    },
+    {
+      "id": "routine-weekly",
+      "name": "Rà kế hoạch tuần",
+      "kind": "routine",
+      "required": true,
+      "guide": "PM-CADENCE.md",
+      "acceptance": "Capacity/phụ thuộc/aging/việc tuần tới có nguồn; phân biệt đề xuất với cam kết."
+    },
+    {
+      "id": "routine-sprint",
+      "name": "Chu kỳ Sprint2tuần",
+      "kind": "routine",
+      "required": true,
+      "guide": "PM-CADENCE.md",
+      "acceptance": "Có lịch planning/daily/review/retro được team chốt; không coi giờ mẫu trong playbook là event đã tạo."
+    },
+    {
+      "id": "routine-monthly",
+      "name": "Rà tháng",
+      "kind": "routine",
+      "required": true,
+      "guide": "PM-CADENCE.md",
+      "acceptance": "Review delivery, capacity, rủi ro và số liệu chi phí/contract được phép; có quyết định và owner."
+    },
+    {
+      "id": "routine-reminder",
+      "name": "Nhắc lịch có kiểm chứng",
+      "kind": "routine",
+      "required": true,
+      "guide": "PM-CADENCE.md",
+      "acceptance": "Một nhắc thử đã được người dùng yêu cầu, tạo trên nền tảng được phép; đọc lại event/reminder và kiểm nhận thông báo. Văn bản đề xuất chưa là nhắc đã bật."
+    }
+  ],
+  "note": "Catalog là phạm vi cần cấu hình; file mẫu có trong repo chưa là bằng chứng đã cài/kết nối. Các con số dashboard là số item được ghi nhận, không phải %dự án."
+}

@@ -1,5 +1,21 @@
 # Thay đổi
 
+## Hướng dẫn sử dụng — 09/12/2026
+
+- Làm rõ sau giải nén: tạo/lưu vai trong Gemini một lần, sau đó chọn vai theo việc; không chạy tuần tự cả đội.
+- Phân biệt Gems chuyển packet thủ công, Skills kết hợp chỉ dẫn, và Desk theo dõi local.
+- Bổ sung lệnh demo PowerShell từ đúng thư mục; chưa cài hay kiểm tài khoản/máy công ty.
+- Chốt Skills làm hướng dẫn chính theo giao diện người dùng xác nhận; thêm kiến trúc Roo/VS Code, bài thử và các phần chưa có bridge/Monitor event.
+
+## 1.5 — 08/12/2026
+
+- Gom Knowledge về root và Monitor về một implementation; Workday dùng chuyển tiếp.
+- Gom ba hướng dẫn chồng chéo vào README/packet; host đọc AGENTS chung.
+- Thêm generator kiểm bản xuất Gemini/Copilot/dashboard để tránh lệch nguồn.
+- Bổ sung PM/SM Operations, hai vai Mail–Báo cáo và Họp–Lịch, Sprint 2 tuần trên stack Outlook/Calendar/Teams.
+- Desk 1.4.0 thống kê setup theo biên bản và snapshot task 20/40/80; chưa kết nối nguồn hay tạo lịch thật.
+- Kiểm lại link, manifest và các đường chạy sau thay đổi; giới hạn native giữ nguyên.
+
 ## 1.4 — 08/12/2026
 
 - Thêm Gemini Team 1.0: 9 vai Điều phối/PM/BA/Kỹ thuật/Reviewer/Anh/Nhật/PMP/Claude.

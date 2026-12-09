@@ -1,18 +1,27 @@
-COMPANY AGENT KIT v1.4 — kiểm tra 08/12/2026
+COMPANY AGENT KIT v1.5 — KIỂM TRA 08/12/2026
 
-PASS: 14 tests backend Company Desk trên Python3.9.6 và3.13.5/macOS. Gồm demo tách khỏi DB, empty không tạo file, DB read-only không thay schema/mtime, lỗi DB không che bằng nguồn khác, chống symlink escape, counts khi giới hạn dòng, UTF-8 pipe và lỗi tham số.
-PASS: Monitor0.6.4-review test_monitor.py và test_handoff.py với DB tạm; worker thành công/thất bại, lịch sử, evidence guard và UTF-8 pipe. Không dùng DB cá nhân.
-PASS: Skill quick_validate; tham chiếu tương đối, ZIP CRC/readback/hash và scan thông tin riêng trước phát hành.
-PASS local từ bản1.0: DEMO-001 tạo output đúng fixture; tự kiểm ghi rõ và được điều phối viên đối chiếu riêng. Không phải ca chạy trên account công ty.
+ĐÃ KIỂM LOCAL
+- Monitor canonical: core, worker success/failure, evidence guard, lịch sử/Unicode.
+- Shared wrapper: Workday → canonical Monitor → Desk cùng DB mặc định trong bản sao
+  tạm; giữ cwd, đường dẫn có khoảng trắng, override CLI và giới hạn Desk.
+- Desk/PM Ops: 35 tests gồm 14 test cũ, setup evidence/counter, CSV 20/40/80, ngày/asof,
+  duplicate ID, trạng thái, giờ hợp lệ, giới hạn hàng đợi và đọc-only.
+- Export: generator deterministic,check/write/idempotent, adapter theo role/catalog,
+ 11 Skill, HTML/TXT, Copilot và JSON→JS; dữ liệu local/private không đi vào export.
+- Bản tin Ngày mới: 19 test. Skill frontmatter, link, manifest và privacy được kiểm lại.
 
-KIỂM TĨNH: PowerShell5.1/7 có UTF-8 BOM, không đổi profile/PATH/policy, mở đúng Skill, giữ launcher trong phiên, phân biệt demo/local và trạng thái lệnh. Chưa có PowerShell trong môi trường kiểm thử nên chưa chạy script native hoặc chụp giao diện thật.
-CHƯA KIỂM: Windows/Dell, runtime launcher, Copilot/subagent, MCP, account/tenant, Rovo, Gemini API, browser và desktop tại công ty. Capability khởi đầu unverified; quota unknown.
+DỮ LIỆU VÀ KHẢ NĂNG
+LIVE chưa có PM snapshot; setup 0/22 VERIFIED (0/18 thiết yếu) khi chưa có biên bản.
+DEMO 80 item chỉ giả lập, không phải tiến độ thật. OPS không đọc Outlook/Calendar/Teams,
+không cài Gemini và không gửi report/reminder. DONE là nhãn có nguồn, chưa phải %dự án.
 
-Monitor completed của managed process là PROCESS_OK/other trên Desk, chưa phải task DONE. DB và task Markdown chưa đồng bộ. Desk không tự chạy agent hay theo dõi mọi cuộc chat.
-Không có token, account, email, đường dẫn máy cá nhân, lịch sử chat, workbook/snapshot dự án hoặc DB/log cá nhân trong bộ mẫu.
+CHƯA KIỂM
+Native Windows/PowerShell/TUI, native Gemini Skills/Gems import và kích hoạt,
+Microsoft365tenant/license/connector, đọc mail/transcript, ghi lịch hoặc gửi báo cáo.
+Các lịch trong playbook là đề xuất chưa bật. Chưa có tiến độ học cá nhân trong repo.
 
-BỔ SUNG 1.4 — Gemini Team 1.0
-9 vai công việc/học tập,9 Skill adapter, quy tắc chung, mẫu đầu ra, hồ sơ/câu sai và ca
-kiểm. Frontmatter/relative links/privacy và reader offline đã kiểm local. Có forward
-test PM/Anh; chưa thử native Gemini/Gems/Skills hay cài trên tài khoản công ty.
-Xem gemini-team/VALIDATION.txt và gemini-team/SOURCES.md để biết phạm vi kiểm.
+NGUỒN VÀ PHẠM VI
+Xem pm-operations/SOURCES.md và gemini-team/SOURCES.md. Đội hiện 11 vai; các artifact định dạng khác nhau có mục đích import/đọc riêng.
+SOURCE-MANIFEST.json bao phủ source Company Kit theo scope/exclusions, không phải
+hash của GitHub Download ZIP. VERIFICATION.json là tóm tắt kiểm source hiện tại,
+không chứa receipt/hash ZIP của một gói cũ ngoài repo.

@@ -7,3 +7,7 @@ outputs/
 tools/monitor/monitor-data/
 *.sqlite3
 *.sqlite3-*
+
+# Operational data is local/private, never the public fixture.
+pm-operations/setup-state.local.json
+pm-operations/tasks.local.csv

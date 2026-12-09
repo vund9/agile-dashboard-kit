@@ -1,42 +1,48 @@
-WORKDAY TOOLKIT — BẢN THỬ DÙNG CHUNG v0.2
-Đây là bản mẫu CÁ NHÂN do AI hỗ trợ biên soạn. Không phải phần mềm chính thức
-của tổ chức nào; không có dữ liệu công ty, lịch thật hoặc token trong gói.
+WORKDAY TOOLKIT — BẢN THỬ DÙNG CHUNG v0.3
+Đây là bản mẫu cá nhân do AI hỗ trợ biên soạn, dùng dữ liệu giả lập.
 
-MỤC ĐÍCH
-Một gói để đánh giá khả năng chạy tại môi trường được phép: Monitor task,
-logic bản tin Ngày mới và tài liệu Agile/Dashboard. Gói không tự kết nối dịch vụ.
-Bản này thay thế các ZIP cũ cho vòng đánh giá dùng chung; giữ gói cũ riêng trong
-Drive cá nhân làm lịch sử, không cần mang các gói cũ sang máy mới.
+MỤC ĐÍCH VÀ CÁCH GIẢI NÉN
+Monitor task, logic bản tin Ngày mới và tài liệu Agile/Dashboard.
+Giải nén TOÀN BỘ repo; giữ workday-toolkit/, company-agent-kit/ và knowledge/
+cùng cấp. Không copy riêng workday-toolkit/ làm gói chạy độc lập.
+Monitor chuẩn: company-agent-kit/tools/monitor/monitor.py; kiến thức: knowledge/.
+Các đường dẫn lệnh bên dưới tính từ workday-toolkit/.
 
 TRÊN WINDOWS
-1. Chỉ chạy ở môi trường tổ chức cho phép. Giải nén vào thư mục local.
-2. Kiểm tra Python: py -3 --version (cần Python 3.9 trở lên).
-3. Tại thư mục gói, chạy: py -3 -X utf8 preflight.py
-4. Đọc preflight-report.json. Chỉ trên Windows thật mới có windows_native_tested=true.
-   all_checks_passed=true xác nhận test lõi, không chứng minh giao diện TUI đã tốt.
-5. Xem Monitor: py -3 -X utf8 monitor\monitor.py status
+1. Kiểm tra Python: py -3 --version (cần Python 3.9 trở lên).
+2. Chạy: py -3 -X utf8 preflight.py
+3. Đọc preflight-report.json. Chỉ Windows thật mới có windows_native_tested=true.
+   all_checks_passed=true xác nhận test lõi, không chứng minh TUI đã tốt.
+4. Xem Monitor: py -3 -X utf8 monitor\monitor.py status
    Thử giao diện: py -3 -X utf8 monitor\monitor.py watch
-   Nếu thiếu curses, dùng status/show/history/log; không tự cài gói khi chưa được phép.
-6. Đọc kiến thức: mở knowledge/index.html trong trình duyệt, không cần server.
+   Thiếu curses thì dùng status/show/history/log.
+5. Mở ../knowledge/index.html trong trình duyệt; không cần Python/server.
 
-Mac/Linux dùng python3 thay py -3. Test tạo dữ liệu tạm, không đụng công việc thật.
-Monitor thật dùng thư mục local riêng qua WORKDAY_MONITOR_HOME; không để DB đang
-chạy trong thư mục cloud sync. Biến cấu hình bản thử này có tiền tố WORKDAY_;
-không dùng chung DB với bản cài máy nhà. Đây là instance độc lập để đánh giá.
+Mac/Linux dùng python3 thay py -3. Các launcher cũ vẫn dùng wrapper; wrapper
+không đổi cwd. Demo và test Monitor chỉ nằm tại ../company-agent-kit/tools/monitor/.
+Preflight chạy Monitor core, CLI/worker, tích hợp entrypoint và morning reference.
+Dữ liệu kiểm thử nằm trong thư mục tạm, không tạo DB trong repo gốc.
+
+DB DÙNG CHUNG
+Mặc định cả hai entrypoint dùng:
+../company-agent-kit/tools/monitor/monitor-data/jobs.sqlite3
+Company Desk chọn workspace company-agent-kit/ đọc chính DB mặc định này.
+WORKDAY_MONITOR_HOME vẫn áp dụng cho Monitor CLI nếu cần DB riêng; Desk không theo
+biến này, chỉ đọc DB mặc định trong workspace được chọn. Không để DB đang chạy
+trong thư mục cloud sync. Không tự migrate/hợp nhất DB cũ tại Workday; nếu đã có
+DB cũ, giữ backup và chọn rõ nguồn, không coi v0.3 đã chuyển dữ liệu.
 
 GIỚI HẠN ĐÃ BIẾT
-Chưa chạy Windows thật tại thời điểm đóng gói. Monitor chưa phát hiện worker
-bị kill trên Windows. TUI phụ thuộc curses/terminal. Lõi JSON/SQLite có test,
-nhưng phải chạy preflight trên máy đích mới xác nhận được môi trường đó.
-Mole không kèm trong gói; bản cài Mac không dùng lại trên Windows. Cầu nối Gemini/
-Codex chạy ở máy nhà, không có trong gói và không được cài thành remote access.
+Native Windows: NOT RUN. Monitor chưa phát hiện worker bị kill trên Windows.
+TUI phụ thuộc curses/terminal; phải kiểm riêng trên máy đích. Không có connector
+mail/lịch, Mole hoặc cầu nối Gemini/Codex trong repo này.
 
-GEMINI
-Nạp GEMINI-BOOTSTRAP.txt và PROGRESS.json để làm việc từng bước. Đường dẫn file
-Ngày mới nằm dưới morning/. Executor đọc EXECUTOR-HANDOFF.txt; các lệnh trong
-file đó cần chạy ở thư mục morning/ hoặc thêm tiền tố morning/.
+GEMINI / EXECUTOR
+Nạp GEMINI-BOOTSTRAP.txt và PROGRESS.json. Đường dẫn Ngày mới nằm dưới morning/.
+Executor đọc EXECUTOR-HANDOFF.txt; lệnh đã ghi tiền tố morning/ để chạy từ Workday.
+Tài liệu/skill kiến thức nằm tại ../knowledge/, chỉ có một bản trong repo.
 
-NGUỒN GỐC VÀ RÀ NỘI DUNG
-Đã loại bối cảnh dự án/công ty cũ và cấu hình cá nhân không phục vụ mục đích dùng
-chung. Không mã hóa hay che giấu mã nguồn. Đây không phải chứng nhận IT chấp thuận;
-người dùng vẫn cần kênh và môi trường được tổ chức cho phép. Xem CONTENT-REVIEW.txt.
+KIỂM FILE
+SHA256.json chỉ liệt kê file bàn giao dưới Workday. Không liệt kê chính manifest,
+validation/, report runtime, cache/log/file tạm hoặc DB local; cũng không bao phủ
+../knowledge/ và Monitor chuẩn ở ../company-agent-kit/. Xem README.md/VALIDATION.txt.

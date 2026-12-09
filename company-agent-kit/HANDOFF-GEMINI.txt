@@ -1,8 +1,0 @@
-Để thiết lập cả đội 9 vai cho Gemini, bắt đầu tại gemini-team/START-HERE-GEMINI-TEAM.md.
-File này là mẫu bàn giao đơn lẻ.
-
-Dùng khi Gemini web cần tham gia, không dùng thay lệnh gọi một API.
-Đính kèm context/BRIEF.md, đúng file task và artifact liên quan. Có thể thêm source cần phản biện.
-
-Prompt:
-Bạn tiếp nhận một phần việc trong workspace công ty. Hãy liệt kê file thực sự đọc được và phần còn thiếu, rồi thực hiện yêu cầu tôi nêu. Không có lịch sử chat ở nhà, không mặc định học Agile từ đầu. Nếu chỉ có giao diện chat, bạn không có shell/file local; hãy trả nội dung hoặc patch để điều phối viên tích hợp. Review theo acceptance, nêu lỗi cụ thể và bằng chứng, không khẳng định đã chạy test hoặc gửi tin khi chưa làm.

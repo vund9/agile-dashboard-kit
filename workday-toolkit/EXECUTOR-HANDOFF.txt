@@ -1,29 +1,38 @@
 BẠN LÀ EXECUTOR TÙY CHỌN, KHÔNG THAY THẾ ĐẦU MỐI GEMINI
 
-Đọc spec/PRODUCT.txt, DATA-CONTRACT.txt và IMPLEMENTATION-PLAN.txt, PROGRESS.json,
-QUY-TAC-BAO-CAO-VA-DONG-BO.txt. Không cần đọc lịch sử chat cá nhân.
+Cần toàn bộ repo. Các đường dẫn bên dưới tính từ workday-toolkit/.
+Đọc morning/spec/PRODUCT.txt, morning/spec/DATA-CONTRACT.txt,
+morning/spec/IMPLEMENTATION-PLAN.txt, PROGRESS.json và REPORTING-RULES.txt.
+Không cần đọc lịch sử chat cá nhân. Kiến thức và skill ở ../knowledge/.
 
-Trước làm: báo cách hiểu/phạm vi/tiêu chí, register task vào Monitor nếu có tool
+Trước làm: báo cách hiểu/phạm vi/tiêu chí; register task vào Monitor nếu có tool
 hợp lệ; nếu không, ghi pending_monitor_reports và báo chưa sync. Không tự tạo
 process nền/scheduler/connector. Chỉ bắt đầu ở G2 với dữ liệu giả lập.
 
-Mac/Linux (terminal tại thư mục gói):
-python3 reference/test_reference.py
-python3 reference/morning_brief.py fixtures/day-input.json --output /THU_MUC_LOCAL/actual-brief.json
+Mac/Linux (terminal tại workday-toolkit/):
+python3 morning/reference/test_reference.py
+python3 morning/reference/morning_brief.py morning/fixtures/day-input.json --output /THU_MUC_LOCAL/actual-brief.json
 
-Windows PowerShell: thay python3 bằng py -3, dùng đường dẫn output local thật.
-Không ghi đè fixtures/expected-brief.json để che mismatch. Compare JSON output với
-expected bằng cấu trúc, không phụ thuộc whitespace. Runner không có network.
+Windows PowerShell: thay python3 bằng py -3 -X utf8, dùng đường dẫn output local thật.
+Không ghi đè morning/fixtures/expected-brief.json để che mismatch. Compare JSON
+với expected bằng cấu trúc, không phụ thuộc whitespace. Runner không có network.
 
-Đạt vòng G2: test exit0, output đúng expected, không sửa input, không gọi mạng,
-readback và báo nguồn partial/stale. Lưu phiên bản Python/platform; Windows cần
-thử trực tiếp, không nhận đã test từ kết quả macOS. Các file source ở reference/;
-chỉ sửa trong phạm vi task được giao, không rewrite cả hệ thống/Monitor.
+Đạt vòng G2: test exit 0, output đúng expected, không sửa input, không gọi mạng,
+readback và báo nguồn partial/stale. Lưu phiên bản Python/platform; Windows phải
+thử trực tiếp. Native Windows hiện NOT RUN. Source tại morning/reference/; chỉ
+sửa phạm vi được giao, không rewrite cả hệ thống/Monitor.
 
-Nếu sau này viết adapter: một adapter mỗi task, disjoint scope khi có nhiều agent;
-đọc docs chính thức hiện hành, test toàn bộ pagination/recurrence/cancellation và
-security. Mọi scope/app registration/admin consent là quyết định riêng của công ty.
-Không đưa dữ liệu/token công ty về tài khoản cá nhân, chat cá nhân hay fixture công khai.
+MONITOR DÙNG CHUNG
+Entry cũ monitor/monitor.py gọi ../company-agent-kit/tools/monitor/monitor.py,
+không đổi cwd. Demo và test Monitor chỉ nằm ở ../company-agent-kit/tools/monitor/.
+Mặc định DB ở ../company-agent-kit/tools/monitor/monitor-data/jobs.sqlite3;
+Desk chọn workspace company-agent-kit/ đọc cùng DB mặc định. WORKDAY_MONITOR_HOME
+chỉ đổi nguồn của Monitor CLI; Desk không theo biến này. Không tự migrate DB cũ.
+
+Nếu sau này viết adapter: một adapter mỗi task, phạm vi tách biệt khi nhiều agent;
+đọc docs chính thức, test pagination/recurrence/cancellation và security. Scope,
+app registration/admin consent là quyết định riêng của công ty. Không đưa dữ liệu/
+token công ty về tài khoản cá nhân, chat cá nhân hoặc fixture công khai.
 
 Cuối task: command/result/artifact, những gì chưa làm, cập nhật PROGRESS và
-Monitor/readback. Gemini đầu mối nhận report bằng file, không đòi người dùng kể lại.
+Monitor/readback. Gemini đầu mối nhận report bằng file, không cần người dùng kể lại.

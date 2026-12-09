@@ -22,9 +22,14 @@ CÁC CHẾ ĐỘ
     .\Start-CompanyDesk.ps1 -Action Demo
     .\Start-CompanyDesk.ps1 -Demo -Once
     .\Start-CompanyDesk.ps1 -Action Launcher
+    .\Start-CompanyDesk.ps1 -Action Ops
+    .\Start-CompanyDesk.ps1 -Action Ops -Demo -AsOf 2026-12-08 -Limit 15
 
 Status hoặc Once: in một snapshot rồi thoát; không chờ bấm phím. Khi input/output
 bị redirect hoặc host không hỗ trợ console tương tác, Desk cũng chỉ in một lần.
+Ops: snapshot setup + sổ PM, không chờ phím; -AsOf chọn ngày UTC+7, mặc định hôm nay.
+-Limit 1..1000 giới hạn mỗi hàng đợi, không giới hạn số đếm; PowerShell hiện tối đa
+15 ngoại lệ để xử lý trong ngày. -AsOf chỉ dùng với Ops hoặc menu O trong Desk.
 Doctor: kiểm tra chỉ đọc và nói rõ phần còn thiếu, không tự sửa máy.
 Demo: dữ liệu mẫu có nhãn DEMO rõ ràng; không ghi mẫu vào công việc thật.
 Launcher: gọi claude-launcher đang có sẵn trong đúng phiên PowerShell đó, tại
@@ -37,6 +42,7 @@ R  Đọc lại snapshot; không tự chạy agent hoặc refresh nguồn cloud.
 L  Mở claude-launcher. Thoát launcher để quay lại Desk.
 T  Mở thư mục task files (tasks) bằng ứng dụng mặc định.
 B  Mở context\BRIEF.md bằng ứng dụng mặc định.
+O  Xem setup và hàng đợi ngoại lệ PM (chỉ đọc), rồi Enter để về Desk.
 S  Mở .claude\skills\company-orchestrator\SKILL.md của kit. Chỉ đọc cùng nguồn
    skill đã có, không tạo bản sao. Có hỗ trợ đường dẫn .github\skills tương ứng
    và skills portable; nếu nhiều skill chưa định danh, mở thư mục skills.
@@ -54,6 +60,7 @@ với Claude hay heartbeat của agent. RUNNING là nhãn trong dữ liệu đã
 đã cũ; xem nguồn, cutoff và cảnh báo. Không có cutoff thì ghi là chưa có cutoff.
 Không có task thì hiển thị 0; không dùng mẫu DEMO để làm đầy màn hình LIVE.
 
+JOBS / TASK FILES là ledger Monitor hoặc Markdown cũ, tách khỏi PM ITEMS.
 Các thanh là tỷ lệ số lượng task theo trạng thái, không phải phần trăm hoàn thành,
 hiệu suất cá nhân, token còn lại hay quota. Bảng chỉ hiện tối đa 15 task/job.
 Task BLOCKED hoặc REVIEW có owner và detail/blocker thì hiện thêm ngay dưới dòng;
@@ -101,3 +108,83 @@ Chưa có PowerShell/Windows trong môi trường tạo gói nên chưa chạy t
 Windows PowerShell 5.1 hay PowerShell 7. Cần smoke test tại máy được phép: Doctor,
 Demo -Once, LIVE -Once, mở T/B/S và launcher thật. Việc launcher thành công chỉ
 kiểm chứng khởi chạy, không xác nhận mọi tính năng của runtime.
+
+
+PM OPS — SETUP VÀ SỔ VIỆC CHỈ ĐỌC
+
+    py -3 tools\desk\company_desk.py ops --root . --format toon
+    py -3 tools\desk\company_desk.py ops --root . --as-of 2026-12-08 --format json --limit 1000
+    py -3 tools\desk\company_desk.py ops --root . --demo --as-of 2026-12-08 --limit 15
+
+Không cần đặt lịch hay kết nối tài khoản để xem snapshot. Backend không HTTP,
+không đọc API/tài khoản, không gửi mail/Teams, không tạo Calendar/automation,
+không ghi DB, không tự tạo CSV hoặc setup-state. Lỗi flag/ngày CLI trả 2;
+nguồn hỏng trả 1 với thông báo có cấu trúc, không đổi nguồn để che lỗi.
+
+SETUP-CATALOG.json liệt kê vai trò, integration và routine dự kiến. Có sẵn file
+role/Skill chỉ là chuẩn bị tài liệu. Không có pm-operations/setup-state.local.json
+thì tất cả PLANNED, 0 VERIFIED. Muốn ghi tiến độ, người vận hành tự sao chép
+SETUP-STATE-TEMPLATE.json thành setup-state.local.json trong cùng thư mục,
+rồi ghi các mục đã làm theo acceptance của catalog tại môi trường công ty.
+
+PLANNED: chưa cấu hình; CONFIGURED: đã cấu hình theo biên bản nhưng chưa nghiệm thu;
+VERIFIED: đã nghiệm thu theo biên bản; BLOCKED: còn vướng mắc. VERIFIED bắt buộc
+có evidence không rỗng, verified_by và verified_at là ngày/timestamp ISO hợp lệ.
+Nhãn này là khai báo của người kiểm, không phải bằng chứng mật mã hay tự probe
+Gems/Microsoft 365. Cả DEMO cũng không tự nâng setup lên VERIFIED. Tổng bắt buộc
+(required_total/required_verified) tách khỏi vai trò mentor tùy chọn; không phải
+phần trăm tiến độ học hay hiệu suất. ID lạ/trùng, trạng thái/schema sai hoặc
+biên bản thiếu sẽ báo lỗi. Workspace cũ thiếu catalog báo unavailable, không
+làm hỏng chế độ status/doctor cũ.
+
+PM thật chỉ đọc pm-operations/tasks.local.csv. Chưa có file này thì báo chưa có
+dữ liệu thật, không tự đọc fixture. --demo chỉ đọc pm-operations/demo/tasks.csv
+và gắn DEMO rõ ràng. Catalog setup vẫn là catalog/state hiện có, không phải
+setup giả lập. Bản mẫu CSV nằm ở pm-operations/TASK-REGISTER-TEMPLATE.csv.
+Giữ đúng 16 cột theo thứ tự:
+
+id,title,status,priority,owner,planned_start,started_at,due_date,done_at,estimate_h,actual_h,blocked_reason,waiting_on,dependency_ids,source_ref,updated_at
+
+ID duy nhất, title không rỗng. Status: PLANNED, DOING, BLOCKED, REVIEW, DONE,
+CANCELED. planned_start/due_date dùng YYYY-MM-DD; started_at/done_at/updated_at
+nhận ngày hoặc timestamp ISO (không có offset thì hiểu UTC+7). updated_at bắt
+buộc; ngày cập nhật sau --as-of bị từ chối để tránh dùng bản ghi tương lai cho
+snapshot lịch sử. --as-of là ngày đánh giá hạn của bản CSV đã nạp, không tự khôi
+phục trạng thái lịch sử. estimate_h/actual_h để trống hoặc là số hữu hạn không âm.
+CSV thiếu/thừa cột, ngày sai, ID trùng, số NaN/Infinity/âm đều báo lỗi. UTF-8 có
+hoặc không BOM đều đọc được. Các trường không có dữ liệu giữ nguyên là thiếu.
+
+WIP = DOING + BLOCKED + REVIEW. Việc mở bỏ DONE/CANCELED. overdue là việc mở có
+hạn trước as-of; due_today là việc mở đến hạn hôm đó; next_7_calendar_days là từ
+ngày mai đến hết ngày thứ 7. missing_owner/missing_due chỉ xét việc mở. Hàng đợi
+ngoại lệ ưu tiên blocker rồi quá hạn, kèm owner/hạn/lý do; hàng đợi blocker và
+waiting riêng vẫn có tổng đầy đủ trong JSON/TOON. Đổi --limit không đổi số đếm
+cho nguồn 20, 40 hay 80 việc. DONE không suy ra phần trăm hoàn thành.
+
+Cutoff là MAX(updated_at) do CSV khai báo theo thời điểm, không phải lần kiểm tra
+cloud và không chứng minh dữ liệu Outlook/Teams/nguồn chung đã mới. Tổng giờ chỉ
+cộng những ô đã ghi và có reported/missing/total để thấy độ phủ. Không dùng số
+ô trống như 0 actual, không suy effort còn lại hay ETA từ tổng giờ.
+
+Đọc thêm pm-operations/START-HERE-PM.md và PM-CADENCE.md cho Outlook, Microsoft 365
+Calendar, Teams và nhịp Sprint 2 tuần. Chưa có connector hay nguồn task chung đã
+được xác nhận chỉ từ việc các mục đã xuất hiện trong catalog.
+
+Kiểm chứng bản mở rộng: 35 test Python chạy được, gồm 14 test Desk gốc và kiểm
+tra 20/40/80 việc, nguồn lỗi, không tự fallback demo, biên bản setup, symlink,
+UTF-8, số tổng khi truncate và không thay đổi nguồn. Chưa có pwsh trong môi
+trường tạo gói: phần PowerShell mới cần smoke test native tại máy được phép với
+-Action Ops (không dữ liệu thật), -Action Ops -Demo -AsOf 2026-12-08 và menu O.
+
+Company Desk 1.4.0: CLI ops mặc định --limit 10, status vẫn mặc định 100. TOON
+hiện số tổng và hàng đợi ngoại lệ chính; JSON giữ catalog và các hàng đợi chi tiết.
+Giao diện PowerShell dùng -Limit mặc định 100 để nhận chi tiết nội bộ nhưng vẫn
+chỉ hiển thị tối đa 15 ngoại lệ. Có thể chọn -Limit 10 để rút gọn nguồn nhận.
+waiting_on là người/nhóm/phụ thuộc đang chờ, không mặc định là một quyết định
+đang chờ duyệt. Bản này chưa tính aging/cycle time hoặc dự báo dòng việc.
+
+Ngày started_at/done_at thực tế sau ngày --as-of hoặc sau ngày updated_at của bản
+ghi bị từ chối (so sánh ngày UTC+7). done_at trước started_at cũng bị từ chối;
+chỉ so giờ khi cả hai có timestamp, không giả định thứ tự giờ nếu một mốc chỉ
+có ngày. planned_start/due_date được phép trong tương lai. Ngày thực tế thiếu
+vẫn là chưa biết; không ép DONE phải có ngày khi chưa có quy ước nguồn đó.

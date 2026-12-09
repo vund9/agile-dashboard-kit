@@ -1,5 +1,22 @@
-Review kit v0.2, 25/11/2026.
-PASS UTF-8/SQLite smoke và cả 3 suite: Monitor core, Monitor CLI/worker, morning reference (19 tests).
-Thực thi trên macOS/Python 3.9; chưa có Windows runtime, Windows TUI chưa thử.
-Không có dữ liệu vận hành thật hoặc ứng dụng bridge trong ZIP.
-Đã rà toàn bộ file text trong bản review cho tên/bối cảnh cũ, email và đường dẫn máy đã xác định; không có kết quả khớp. Rà từ khóa không thay thế review bảo mật.
+Workday Toolkit v0.3 — kiểm chứng ngày 08/12/2026.
+
+PASS trên macOS/Python 3.9: smoke UTF-8/SQLite, Monitor core, Monitor CLI/worker,
+Monitor entrypoint tích hợp (3 test) và morning reference (19 test).
+Bằng chứng: validation/macos-report.json; có thể tái chạy preflight.py.
+Preflight dùng Monitor/test/demo chuẩn tại ../company-agent-kit/tools/monitor/;
+không còn suite hoặc demo sao chép dưới Workday.
+
+Test tích hợp COPY repo vào thư mục tạm có dấu/khoảng trắng rồi xác nhận:
+- Record qua Workday đọc được bằng canonical show và Company Desk, cùng DB mặc định.
+- Không có DB tại Workday; worker giữ cwd, log Unicode và exit code 0/7.
+- WORKDAY_MONITOR_HOME dùng chung cho hai CLI, Desk vẫn chỉ đọc DB mặc định.
+Các test không tạo DB vận hành trong repo gốc, không migrate DB cũ.
+Monitor implementation/test/demo chuẩn được giữ nguyên; chỉ thêm test tích hợp.
+
+Native Windows: NOT RUN. Windows TUI: NOT RUN. Import curses trên macOS không
+chứng minh chất lượng TUI hoặc khả năng chạy Windows. Không có connector nguồn thật.
+
+SHA256.json là map phẳng của file bàn giao trong workday-toolkit/. Không bao phủ
+chính nó, validation/, preflight-report.json, cache/log/tạm hoặc DB local/sidecar.
+Kiến thức ../knowledge/ và Monitor chuẩn ../company-agent-kit/ ngoài phạm vi manifest
+Workday; không nhận đã kiểm hash các file đó bằng SHA256.json này.

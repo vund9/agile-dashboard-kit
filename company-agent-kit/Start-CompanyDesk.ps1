@@ -10,14 +10,18 @@ Company Desk: giao diện PowerShell cho snapshot công việc trong workspace.
 .\Start-CompanyDesk.ps1 -Action Demo
 .EXAMPLE
 .\Start-CompanyDesk.ps1 -Action Doctor
+.EXAMPLE
+.\Start-CompanyDesk.ps1 -Action Ops -Demo -AsOf 2026-12-08
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('Desk', 'Status', 'Doctor', 'Launcher', 'Demo')]
+    [ValidateSet('Desk', 'Status', 'Doctor', 'Launcher', 'Demo', 'Ops')]
     [string]$Action = 'Desk',
     [string]$Workspace = $PSScriptRoot,
     [switch]$Once,
-    [switch]$Demo
+    [switch]$Demo,
+    [string]$AsOf = '',
+    [ValidateRange(1, 1000)][int]$Limit = 100
 )
 
 Set-StrictMode -Version 2.0
@@ -58,7 +62,7 @@ function Write-DeskError {
 }
 
 function Test-InteractiveDesk {
-    if ($Once -or $Action -eq 'Status' -or $Action -eq 'Doctor') { return $false }
+    if ($Once -or $Action -eq 'Status' -or $Action -eq 'Doctor' -or $Action -eq 'Ops') { return $false }
     if (-not [Environment]::UserInteractive -or $Host.Name -ne 'ConsoleHost') { return $false }
     try {
         return (-not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected)
@@ -83,9 +87,11 @@ function Get-PythonCommand {
 }
 
 function Invoke-DeskBackend {
-    param([ValidateSet('status', 'doctor')][string]$Command)
+    param([ValidateSet('status', 'doctor', 'ops')][string]$Command)
     $arguments = @($script:Python.Prefix) + @($script:Backend, $Command, '--root', $script:DeskRoot, '--format', 'json')
-    if ($script:UseDemo -and $Command -eq 'status') { $arguments += '--demo' }
+    if ($script:UseDemo -and $Command -in @('status', 'ops')) { $arguments += '--demo' }
+    if ($Command -in @('status', 'ops')) { $arguments += @('--limit', [string]$Limit) }
+    if ($Command -eq 'ops' -and -not [string]::IsNullOrWhiteSpace($AsOf)) { $arguments += @('--as-of', $AsOf) }
 
     $oldOutputEncoding = $OutputEncoding
     $oldConsoleEncoding = $null
@@ -133,7 +139,8 @@ function Invoke-DeskBackend {
         return $null
     }
     if (($Command -eq 'status' -and ($null -eq (Get-Field $result 'source') -or $null -eq (Get-Field $result 'counts'))) -or
-        ($Command -eq 'doctor' -and $null -eq $result.PSObject.Properties['checks'])) {
+        ($Command -eq 'doctor' -and $null -eq $result.PSObject.Properties['checks']) -or
+        ($Command -eq 'ops' -and ($null -eq (Get-Field $result 'setup') -or $null -eq (Get-Field $result 'pm_items')))) {
         Write-DeskError 'JSON backend không đúng schema Company Desk.' 'Dùng Start-CompanyDesk.ps1 và tools/desk/company_desk.py từ cùng một bản kit.'
         $script:LastBackendExit = 1
         return $null
@@ -182,7 +189,7 @@ function Show-DeskSnapshot {
     $counts = Get-Field $Snapshot 'counts'
     $total = Get-SafeCount $counts 'total'
     Write-Host ''
-    Write-Host ('  TASKS  ' + $total + ' tổng') -ForegroundColor Cyan
+    Write-Host ('  JOBS / TASK FILES  ' + $total + ' tổng — ledger riêng với PM ITEMS') -ForegroundColor Cyan
     $rows = @(
         @('running', 'RUNNING', 'Cyan'), @('review', 'REVIEW', 'Yellow'),
         @('blocked', 'BLOCKED', 'Red'), @('done', 'DONE', 'Green'),
@@ -241,10 +248,60 @@ function Show-DeskSnapshot {
         Write-Host '  CẦN CHÚ Ý' -ForegroundColor Yellow
         foreach ($warning in $warnings) { Write-Host ('  ! ' + (ConvertTo-SafeText $warning ($width - 6))) -ForegroundColor Yellow }
     }
+    $operations = Get-Field $Snapshot 'operations'
+    if ($null -ne $operations) { Show-OpsSummary $operations }
     $capabilities = Get-Field $Snapshot 'capabilities'
     Write-Host ''
     Write-Host ('  Launcher capability: ' + (ConvertTo-SafeText (Get-Field $capabilities 'launcher' 'unverified') 100)) -ForegroundColor Gray
     Write-Host '  Không suy ra quyền công cụ, model hay quota từ tên launcher.' -ForegroundColor DarkGray
+}
+
+function Show-OpsSummary {
+    param([object]$Report)
+    $setup = Get-Field $Report 'setup'
+    $setupCounts = Get-Field $setup 'counts'
+    $pm = Get-Field $Report 'pm_items'
+    $counts = Get-Field $pm 'counts'
+    $source = Get-Field $pm 'source'
+    Write-Host ''
+    Write-Host ('  SETUP  ' + (Get-SafeCount $setupCounts 'verified') + '/' + (Get-SafeCount $setupCounts 'total') + ' đã xác minh theo biên bản') -ForegroundColor Cyan
+    Write-Host ('  Bắt buộc: ' + (Get-SafeCount $setupCounts 'required_verified') + '/' + (Get-SafeCount $setupCounts 'required_total') + '; chưa tự probe Gems/M365. File có sẵn không phải đã cài.') -ForegroundColor Yellow
+    if (-not (Get-Field $setup 'available' $false)) { Write-Host ('  ' + (ConvertTo-SafeText (Get-Field $setup 'label') 170)) -ForegroundColor Yellow }
+    $prefix = 'PM ITEMS'
+    if (Get-Field $pm 'demo' $false) { $prefix = 'PM ITEMS [DEMO]' }
+    Write-Host ('  ' + $prefix + ': ' + (Get-SafeCount $counts 'total') + ' tổng; WIP ' + (Get-SafeCount $counts 'wip') + '; quá hạn ' + (Get-SafeCount $counts 'overdue') + '; blocked ' + (Get-SafeCount $counts 'blocked') + '; chờ ' + (Get-SafeCount $counts 'waiting')) -ForegroundColor Cyan
+    Write-Host ('  Nguồn PM: ' + (ConvertTo-SafeText (Get-Field $source 'label') 160)) -ForegroundColor Gray
+    Write-Host ('  Cutoff PM: ' + (ConvertTo-SafeText (Get-Field $source 'cutoff' 'Chưa có updated_at')) + ' — MAX(updated_at) khai báo; chưa xác nhận cloud freshness.') -ForegroundColor Gray
+}
+
+function Show-DeskOps {
+    param([object]$Report)
+    $pm = Get-Field $Report 'pm_items'
+    $subtitle = 'OPS / SNAPSHOT LOCAL CHỈ ĐỌC'
+    if (Get-Field $pm 'demo' $false) { $subtitle = 'OPS / DEMO — DỮ LIỆU GIẢ LẬP' }
+    Write-DeskHeader $subtitle
+    Show-OpsSummary $Report
+    Write-Host ('  As-of: ' + (ConvertTo-SafeText (Get-Field $pm 'as_of') 30) + ' UTC+7; không tạo lịch nhắc hoặc đọc tài khoản.') -ForegroundColor Gray
+    $counts = Get-Field $pm 'counts'
+    Write-Host ('  Hạn hôm nay: ' + (Get-SafeCount $counts 'open_due_today') + '; 7 ngày tới (không gồm hôm nay): ' + (Get-SafeCount $counts 'next_7_calendar_days') + '; thiếu owner: ' + (Get-SafeCount $counts 'missing_owner') + '; thiếu hạn: ' + (Get-SafeCount $counts 'missing_due')) -ForegroundColor Yellow
+    $exceptions = @(Get-Field $pm 'exceptions' @())
+    if ($exceptions.Count -eq 1 -and $null -eq $exceptions[0]) { $exceptions = @() }
+    $visible = @($exceptions | Select-Object -First 15)
+    Write-Host ''
+    Write-Host ('  HÀNG ĐỢI NGOẠI LỆ: ' + $visible.Count + ' hiển thị / ' + (Get-Field $pm 'exceptions_total' 0) + ' tổng; số đếm luôn tính toàn bộ nguồn.') -ForegroundColor Cyan
+    if ($visible.Count -eq 0) { Write-Host '  Không có ngoại lệ trong nguồn đang chọn; xem nhãn nguồn để phân biệt chưa có dữ liệu.' -ForegroundColor Gray }
+    foreach ($item in $visible) {
+        Write-Host ('  [' + (ConvertTo-SafeText (Get-Field $item 'id') 16) + '] ' + (ConvertTo-SafeText (Get-Field $item 'title') 72)) -ForegroundColor White
+        Write-Host ('    Owner: ' + (ConvertTo-SafeText (Get-Field $item 'owner' '(thiếu)') 40) + '; Due: ' + (ConvertTo-SafeText (Get-Field $item 'due_date' '(thiếu)') 20)) -ForegroundColor Gray
+        Write-Host ('    ' + (ConvertTo-SafeText (Get-Field $item 'reason') 160)) -ForegroundColor Yellow
+    }
+    $effort = Get-Field $pm 'effort'
+    foreach ($name in @('estimate_h', 'actual_h')) {
+        $coverage = Get-Field $effort $name
+        Write-Host ('  ' + $name + ': tổng ' + (Get-Field $coverage 'sum' 0) + ' h; đã ghi ' + (Get-Field $coverage 'reported' 0) + '/' + (Get-Field $coverage 'total' 0) + '; thiếu ' + (Get-Field $coverage 'missing' 0)) -ForegroundColor Gray
+    }
+    Write-Host '  Giờ chỉ là tổng đã ghi; DONE không phải % tiến độ và không có forecast effort/ETA.' -ForegroundColor DarkGray
+    Write-Host '  JSON/TOON đầy đủ: company_desk.py ops --root <workspace> --format json --limit 1000' -ForegroundColor DarkGray
 }
 
 function Show-DeskDoctor {
@@ -356,6 +413,18 @@ try {
     exit 2
 }
 
+if (-not [string]::IsNullOrWhiteSpace($AsOf)) {
+    if ($Action -notin @('Desk', 'Ops')) {
+        Write-DeskError '-AsOf chỉ dùng với -Action Ops hoặc menu O của Desk.' 'Dùng -Action Ops -AsOf YYYY-MM-DD để chọn ngày snapshot PM.'
+        exit 2
+    }
+    $parsedAsOf = [datetime]::MinValue
+    if (-not [datetime]::TryParseExact($AsOf, 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$parsedAsOf)) {
+        Write-DeskError '-AsOf phải là ngày hợp lệ YYYY-MM-DD.' 'Ví dụ: -Action Ops -AsOf 2026-12-08'
+        exit 2
+    }
+}
+
 if ($Action -eq 'Launcher') { Invoke-DeskLauncher; exit $script:LauncherExit }
 
 try {
@@ -373,6 +442,13 @@ if ($Action -eq 'Doctor') {
     exit 0
 }
 
+if ($Action -eq 'Ops') {
+    $report = Invoke-DeskBackend 'ops'
+    if ($null -eq $report) { exit 1 }
+    Show-DeskOps $report
+    exit 0
+}
+
 $interactive = Test-InteractiveDesk
 do {
     $snapshot = Invoke-DeskBackend 'status'
@@ -382,18 +458,19 @@ do {
     if (-not $interactive) { break }
     Write-Host ''
     Write-Host '  [R] Refresh  [L] Launcher  [T] Task files  [B] Brief  [S] Skill' -ForegroundColor Cyan
-    Write-Host '  [D] Demo / live          [Q] Quit' -ForegroundColor Yellow
+    Write-Host '  [O] PM Ops  [D] Demo / live          [Q] Quit' -ForegroundColor Yellow
     try { $choice = (Read-Host '  Chọn').Trim().ToUpperInvariant() } catch { break }
     switch ($choice) {
         'Q' { exit 0 }
         'R' { }
         '' { }
+        'O' { $report = Invoke-DeskBackend 'ops'; if ($null -ne $report) { Show-DeskOps $report }; $null = Read-Host 'Nhấn Enter để về Desk' }
         'D' { $script:UseDemo = -not $script:UseDemo }
         'L' { Invoke-DeskLauncher; $null = Read-Host 'Nhấn Enter để về Desk' }
         'T' { try { Open-DeskItem 'tasks' } catch { Write-DeskError $_.Exception.Message 'Kiểm tra thư mục tasks trong workspace.'; $null = Read-Host 'Nhấn Enter để về Desk' } }
         'B' { try { Open-DeskItem 'context/BRIEF.md' } catch { Write-DeskError $_.Exception.Message 'Kiểm tra context/BRIEF.md trong workspace.'; $null = Read-Host 'Nhấn Enter để về Desk' } }
         'S' { try { Open-DeskSkill } catch { Write-DeskError $_.Exception.Message 'Kiểm tra .claude/skills/company-orchestrator/SKILL.md trong workspace.'; $null = Read-Host 'Nhấn Enter để về Desk' } }
-        default { Write-Host 'Chọn R, L, T, B, S, D hoặc Q.' -ForegroundColor Yellow; $null = Read-Host 'Nhấn Enter để về Desk' }
+        default { Write-Host 'Chọn R, L, T, B, S, O, D hoặc Q.' -ForegroundColor Yellow; $null = Read-Host 'Nhấn Enter để về Desk' }
     }
 } while ($interactive)
 exit 0

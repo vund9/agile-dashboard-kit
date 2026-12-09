@@ -1,28 +1,28 @@
-KHẢ NĂNG CHẠY TRÊN WINDOWS — CHƯA XÁC NHẬN BẰNG WINDOWS THẬT
+KHẢ NĂNG CHẠY TRÊN WINDOWS — NATIVE WINDOWS: NOT RUN
 
-1. Gemini web: dùng trình duyệt; quyền tài khoản và nguồn kết nối là điều kiện riêng.
-Không cần cài Monitor/Mole để đọc tài liệu hoặc trao đổi.
-2. knowledge/index.html: HTML offline, không cần Python hay server.
-3. Reference Ngày mới: Python stdlib/JSON; 19 test qua trên macOS, cần chạy lại trên
-Windows. Chưa có Teams/Outlook/Google/Slack connector.
-4. Monitor: lõi Python/SQLite có test; đã đặt UTF-8 cho stdout/stderr và worker.
-TUI cần curses; thiếu thì dùng status/show/history/log. Trên Windows worker bị
-kill chưa tự thành interrupted. Chưa kiểm thử TUI Windows thật.
-5. Cầu nối Gemini/Codex: chạy ở Mac cá nhân, dùng AppleScript/caffeinate/fcntl;
-KHÔNG phải ứng dụng Windows, không nằm trong ZIP này. Người dùng mở đúng chat đã
-cấu hình trong môi trường được phép.
-6. Mole: không cần cho bộ Ngày mới hay Monitor. Bản macOS không copy sang Windows.
-Dự án có nhánh Windows CLI riêng; tài liệu upstream ghi Windows10/11 + PowerShell
-5.1, script cài cần Git và có thể cần Go khi build khác release. Bộ này không tự
-cài/chạy cleanup/optimize hay yêu cầu admin trên máy công ty.
+Cần giải nén toàn bộ repo: workday-toolkit/, company-agent-kit/, knowledge/ cùng cấp.
+Các lệnh bên dưới chạy từ workday-toolkit/.
 
-Nguồn chính thức đã đọc:
-https://github.com/tw93/Mole/tree/windows#readme
-https://github.com/tw93/Mole#readme
-Điều kiện phần mềm có thể đổi; đọc lại nguồn trước triển khai thực.
+1. Gemini web dùng trình duyệt; khả năng tài khoản/nguồn kết nối là điều kiện riêng.
+2. ../knowledge/index.html là HTML offline, không cần Python hay server.
+3. Reference Ngày mới dùng Python stdlib/JSON; 19 test qua trên macOS. Cần chạy lại
+trên Windows. Chưa có Teams/Outlook/Google/Slack connector.
+4. Workday monitor/monitor.py là wrapper chạy Monitor chuẩn tại
+../company-agent-kit/tools/monitor/monitor.py. Launcher open-monitor.cmd còn hợp lệ.
+DB mặc định ở ../company-agent-kit/tools/monitor/monitor-data/jobs.sqlite3; Desk chọn
+workspace company-agent-kit/ đọc DB này. WORKDAY_MONITOR_HOME đổi DB cho Monitor CLI,
+không đổi nguồn mặc định của Desk. Không tự chuyển DB cũ từ Workday.
+5. Lõi Monitor có test UTF-8/SQLite, CLI/worker và tích hợp hai entrypoint + Desk.
+Test worker giữ cwd, tên đường dẫn có dấu/khoảng trắng và mã thoát 0/7. Các test chạy
+trong thư mục tạm; kết quả macOS không xác nhận khả năng chạy native Windows.
+TUI cần curses; thiếu thì dùng status/show/history/log. Worker bị kill trên Windows
+chưa tự thành interrupted; Windows TUI chưa thử.
+6. Cầu nối Gemini/Codex ở máy nhà không nằm trong repo. Mole cũng không kèm; bản
+macOS không copy sang Windows. Không cần Mole để đọc tài liệu hay chạy Ngày mới.
 
 THỬ TRÊN MÁY ĐÍCH
 py -3 -X utf8 preflight.py
 Đọc report mới: platform phải là Windows, all_checks_passed=true,
-windows_native_tested=true. Thử TUI thủ công riêng nếu được phép/có curses.
-Không dùng kết quả macOS làm bằng chứng Windows đã đạt.
+windows_native_tested=true. Preflight gọi test Monitor chuẩn tại
+../company-agent-kit/tools/monitor/ và test Ngày mới tại morning/reference/.
+Thử TUI thủ công riêng nếu có curses. Không dùng report macOS thay test Windows.

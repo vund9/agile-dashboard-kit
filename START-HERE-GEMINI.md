@@ -4,7 +4,9 @@ Cập nhật 01/12/2026. Bản này chuyển hướng dẫn bàn giao đã cập
 
 ## Chọn đúng nhu cầu trước
 
-- **Tạo đội trợ lý Gemini ở công ty:** bắt đầu tại [Gemini Team 9 vai](company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md). Dùng [file đọc trước](company-agent-kit/gemini-team/GEMINI-TEAM-READ-FIRST.txt) để Gemini hiểu đúng mục tiêu setup đội; không bắt đầu khóa Agile khi đang cần tạo trợ lý.
+- **Điều hành dự án hằng ngày:** [PM/SM Operations](company-agent-kit/pm-operations/START-HERE-PM.md) là nơi chốt nguồn, nhịp làm việc và kiểm cấu hình. Outlook/Calendar/Teams, Sprint 2 tuần; chưa kết nối nguồn thật.
+
+- **Tạo đội trợ lý Gemini ở công ty:** bắt đầu tại [Gemini Team 11 vai](company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md). Dùng [file đọc trước](company-agent-kit/gemini-team/GEMINI-TEAM-READ-FIRST.txt) để Gemini hiểu đúng mục tiêu setup đội; không bắt đầu khóa Agile khi đang cần tạo trợ lý.
 - **Monitor/PowerShell và adapter CLI:** xem [Company Agent Kit](company-agent-kit/README.md).
 - **Học Agile và thiết kế dashboard:** tiếp tục hướng dẫn bên dưới. Prompt trong file này chỉ dành cho bộ kiến thức đó.
 - **Bản tin Ngày mới và preflight:** xem [Workday Toolkit](workday-toolkit/START-HERE.txt).

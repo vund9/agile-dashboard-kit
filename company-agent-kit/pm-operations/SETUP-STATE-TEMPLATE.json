@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "role-coordinator",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-pm",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-ba",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-technical",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-reviewer",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-english",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-japanese",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-pmp",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-claude",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-mail-report",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "role-meeting-calendar",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "integration-mail",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "integration-calendar",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "integration-teams",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "integration-task-source",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "integration-decision-store",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "routine-morning",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "routine-eod",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "routine-weekly",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "routine-sprint",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "routine-monthly",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    },
+    {
+      "id": "routine-reminder",
+      "status": "PLANNED",
+      "evidence": "",
+      "verified_at": "",
+      "verified_by": "",
+      "next_action": "Cấu hình tại môi trường công ty, chạy acceptance trong catalog rồi ghi biên bản."
+    }
+  ]
+}

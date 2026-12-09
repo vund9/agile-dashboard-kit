@@ -11,8 +11,8 @@ record('python_3_9_or_later',sys.version_info>=(3,9),sys.version.split()[0])
 with tempfile.TemporaryDirectory() as d:
  p=Path(d)/'unicode.txt';p.write_text('Báo cáo tiến độ tiếng Việt',encoding='utf-8');record('utf8_file_readback',p.read_text(encoding='utf-8')=='Báo cáo tiến độ tiếng Việt','Temporary directory only')
  c=sqlite3.connect(Path(d)/'temp.sqlite3');c.execute('create table demo(id text)');c.execute('insert into demo values (?)',('kiểm thử',));c.commit();record('sqlite_readback',c.execute('select id from demo').fetchone()[0]=='kiểm thử',sqlite3.sqlite_version);c.close()
-env={**os.environ,'PYTHONUTF8':'1','PYTHONIOENCODING':'utf-8'}
-for path in ['monitor/test_monitor.py','monitor/test_handoff.py','morning/reference/test_reference.py']:
+env={**os.environ,'PYTHONUTF8':'1','PYTHONIOENCODING':'utf-8','PYTHONDONTWRITEBYTECODE':'1'}
+for path in ['../company-agent-kit/tools/monitor/test_monitor.py','../company-agent-kit/tools/monitor/test_handoff.py','../company-agent-kit/tools/monitor/test_shared_entrypoint.py','morning/reference/test_reference.py']:
  try:
   r=subprocess.run([sys.executable,'-X','utf8',str(ROOT/path)],cwd=ROOT,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=60)
   record(path,r.returncode==0,(r.stdout+r.stderr)[-2500:])

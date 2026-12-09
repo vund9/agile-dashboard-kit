@@ -1,62 +1,96 @@
 {
-  "team_version": "1.0",
+  "team_version": "1.2",
   "date": "2026-12-08",
   "roles": [
     {
       "label": "Điều phối",
       "role_file": "roles/01-dieu-phoi.md",
       "skill_file": "skills/coordinate-work-and-study/SKILL.md",
-      "sha256": "76e3315d629898ab59b2c106bf231f54e38198664b68ae24812070e83c2c412f"
+      "skill_name": "coordinate-work-and-study",
+      "description": "Chọn vai trò, chia phần việc và tích hợp output khi cần phối hợp công việc hoặc học tập; xử lý trực tiếp việc nhỏ.",
+      "group": "work"
     },
     {
       "label": "PM",
       "role_file": "roles/02-pm.md",
       "skill_file": "skills/plan-project-work/SKILL.md",
-      "sha256": "364ae8cb766d1a6bc57f248851ebb4a5b53d0ec560e42e73f7db4d256cc9188a"
+      "skill_name": "plan-project-work",
+      "description": "Lập kế hoạch dự án, capacity, effort, rủi ro và quyết định quản lý; dùng khi cần tính tải hoặc đánh giá phương án delivery.",
+      "group": "work"
     },
     {
       "label": "BA",
       "role_file": "roles/03-ba.md",
       "skill_file": "skills/analyze-business-requirements/SKILL.md",
-      "sha256": "88c8490cf10a8c6a051667b5df75369ad98665f8f148ad70fc8f3b11b5499e8c"
+      "skill_name": "analyze-business-requirements",
+      "description": "Phân tích yêu cầu nghiệp vụ, quy tắc, ngoại lệ, câu hỏi xác nhận và acceptance cho một chức năng hoặc thay đổi.",
+      "group": "work"
     },
     {
       "label": "Kỹ thuật",
       "role_file": "roles/04-ky-thuat.md",
       "skill_file": "skills/develop-technical-solutions/SKILL.md",
-      "sha256": "06de0eac4c8953d3cf218238028defc372ba8e5c1f339e66e5358422568ba329"
+      "skill_name": "develop-technical-solutions",
+      "description": "Phân tích code, thiết kế giải pháp và đề xuất phép kiểm kỹ thuật cho bài toán được giao; không nhận đã chạy công cụ khi chưa thực thi.",
+      "group": "work"
     },
     {
       "label": "Reviewer",
       "role_file": "roles/05-reviewer.md",
       "skill_file": "skills/review-delivery-evidence/SKILL.md",
-      "sha256": "6e189aedcd8f91a22d93bba7b1d47671add19e384f47b2e44ed9334760092dd8"
+      "skill_name": "review-delivery-evidence",
+      "description": "Đọc chéo artifact theo acceptance, kiểm dữ kiện, phép tính và bằng chứng hoàn tất khi người dùng cần review đầu ra.",
+      "group": "work"
+    },
+    {
+      "label": "Mail & Reporting",
+      "group": "work",
+      "role_file": "roles/10-mail-report.md",
+      "skill_file": "skills/triage-mail-and-report-work/SKILL.md",
+      "skill_name": "triage-mail-and-report-work",
+      "description": "Phân loại email Outlook được cung cấp hoặc được phép đọc, trích hành động và soạn báo cáo công việc cho PM/SM; phân biệt bản nháp với thư đã gửi, không tự kết nối hoặc gửi thay người dùng."
+    },
+    {
+      "label": "Meetings & Calendar",
+      "group": "work",
+      "role_file": "roles/11-meeting-calendar.md",
+      "skill_file": "skills/summarize-meetings-and-plan-calendar/SKILL.md",
+      "skill_name": "summarize-meetings-and-plan-calendar",
+      "description": "Chuẩn bị họp, tổng hợp ghi chú Teams và đề xuất lịch Sprint hoặc lịch cá nhân từ thông tin được phép dùng; kiểm owner, thời hạn và xung đột, không nhận đã đặt lịch hay tạo nhắc khi chưa thực hiện."
     },
     {
       "label": "Mentor Anh",
       "role_file": "roles/06-mentor-anh.md",
       "skill_file": "skills/coach-workplace-english/SKILL.md",
-      "sha256": "396c6e51f99fbb7d32b1e60a57fbebe1f838d3466995140cf98f0e1c514d5639"
+      "skill_name": "coach-workplace-english",
+      "description": "Luyện tiếng Anh công việc, chữa ngữ pháp và câu cú từ bài viết thực; dùng cho email, daily, họp hoặc buổi học tiếng Anh.",
+      "group": "learning"
     },
     {
       "label": "Mentor Nhật",
       "role_file": "roles/07-mentor-nhat.md",
       "skill_file": "skills/coach-workplace-japanese/SKILL.md",
-      "sha256": "37254159899c0dd8bfb83a6c0355d0b8555255cb30cab3695134ced948717bb5"
+      "skill_name": "coach-workplace-japanese",
+      "description": "Luyện tiếng Nhật công việc, sắc thái và mẫu câu theo tình huống; sửa bài có giải thích và thực hành theo trình độ có bằng chứng.",
+      "group": "learning"
     },
     {
       "label": "Mentor PMP",
       "role_file": "roles/08-mentor-pmp.md",
       "skill_file": "skills/learn-project-management/SKILL.md",
-      "sha256": "0b2c9cdecd5881bb4714572f8dace0ca9c34afd805484a03382590fbe25d9dc4"
+      "skill_name": "learn-project-management",
+      "description": "Dạy kiến thức quản lý dự án từ nền tảng bằng tình huống; dùng khi người học muốn hiểu và thực hành, chưa mặc định luyện thi PMP.",
+      "group": "learning"
     },
     {
       "label": "Mentor Claude",
       "role_file": "roles/09-mentor-claude.md",
       "skill_file": "skills/learn-claude-agent-design/SKILL.md",
-      "sha256": "9911a80a61f1533d6abe496e7a3c6a7dbd586d110bdb0b1d9f62b78871095a67"
+      "skill_name": "learn-claude-agent-design",
+      "description": "Dạy kiến trúc và phát triển agent với Claude, lab và câu hỏi tự soạn; kiểm nguồn chính thức khi liên quan chứng chỉ hoặc API hiện hành.",
+      "group": "learning"
     }
   ],
-  "canonical_source": "roles/*.md; skills are generated adapters",
+  "canonical_source": "ROLE-CATALOG.json metadata; roles/*.md, TEAM-KNOWLEDGE.txt and HANDOFF-PACKET.txt content; pm-operations/SETUP-CATALOG.json static setup definition; optional pm-operations/START-HERE-PM.md and PM-CADENCE.md; exports are generated adapters",
   "native_account_setup": "NOT RUN"
 }

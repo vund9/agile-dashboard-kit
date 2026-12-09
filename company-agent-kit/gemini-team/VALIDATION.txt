@@ -1,26 +1,14 @@
-GEMINI TEAM v1.0 — KIỂM TRA 08/12/2026
+GEMINI TEAM v1.2 — KIỂM TRA 08/12/2026
 
-ĐÃ KIỂM LOCAL
-- 9 role instructions và9 adapter SKILL.md; frontmatter/name/description qua quick_validate.
-- Adapter khớp bản role nguồn; tài liệu dùng chung và link tương đối có trong gói.
-- Trang đọc offline chạy với network tắt, đủ9 vai, text copy khớp nguồn, nút copy hoạt
-  động trong clipboard giả lập của browser riêng; không có lỗi JavaScript.
-- Forward test trên agent local: vai PM tính capacity 97h từ fixture, nhận ra effort 16h
-  chưa đủ căn cứ tính bill; mentor Anh sửa câu đúng và giao bài tự làm, không gán CEFR.
-- Reviewer khác agent viết đã rà guide/9role/9 Skill: không thấy lỗi chặn bàn giao.
-- Kiểm ZIP/hash/readback và scan thông tin riêng trước khi phát hành.
+11 role instructions là nguồn;11 adapter SKILL.md, HTML và TXT tổng hợp được sinh từ
+role/catalog. Chỉ dẫn chung, PM/SM playbook/cadence và setupcatalog tĩnh nằm trong
+Read-first. Generator check phát hiện drift; không xuất setupstate/task local của công ty.
 
-GIỚI HẠN
-- Forward test bằng agent Codex cùng một phiên, không phải Gemini/Gems thật.
-- Chưa tạo9 Gem/Skill trong tài khoản công ty; chưa kiểm native importer, quyền account,
-  Knowledge retrieval, activation, ghi nhớ qua chat hoặc chất lượng đủ9 vai trên Gemini.
-- Chưa có bài nộp/tiến độ cá nhân trong bộ. Bài kiểm giả lập không ghi thành người dùng
-  đã học/đã đúng. Không khôi phục bot, lịch hoặc nguồn của dự án cũ.
-- Web Skills có importer theo tài liệu Google; YAML name/description đối chiếu thêm từ
-  tài liệu Gemini CLI. Kiểm cấu trúc local không bảo đảm tài khoản cụ thể đã hỗ trợ.
-- Chưa xác minh Gems tự gọi nhau; Skills kết hợp chỉ dẫn chưa chứng minh9agent độc lập.
-- Monitor và PowerShell Desk chưa tự nhận trạng thái từ chat Gemini.
+Đã kiểm frontmatter/name, source→adapter, reader offline/copy và relative links.
+Forward test PM/Anh ở bản role trước dùng agent local: capacity 97h, effort 16h chưa đủ
+căn cứ bill; chữa câu Anh và bài tự làm. Đây không phải kiểm native Gemini. Các vai
+PM/coordinator hiện bổ sung điều hành 20–80 items và nguồn M365 chưa xác minh.
 
-KIỂM NGUỒN
-Google official, ngày 08/12/2026; xem SOURCES.md. Tài khoản có rollout khác nhau. Nhãn
-Pro và việc dùng tại công ty chưa tự xác định là Workspace. Dùng đúng menu thực tế.
+Chưa tạo/cài trên tài khoản Gemini công ty; chưa kiểm importer/activation/Knowledge
+retrieval, native autodelegation hoặc chia sẻ ký ức. Bài giả lập không là bằng chứng
+người dùng đã học. Hồ sơ cá nhân không nằm trong repo. Xem SOURCES.md và PM playbook.

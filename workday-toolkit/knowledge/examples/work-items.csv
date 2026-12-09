@@ -1,9 +1,0 @@
-id,parent_id,type,title,state,started_at,finished_at,canceled_at,blocked_since,assignee_role,evidence
-DEMO-01,,feature,Tra cứu yêu cầu,Done,2026-01-02T00:00:00Z,2026-01-04T00:00:00Z,,,demo-team,synthetic-check-passed
-DEMO-02,,feature,Hiển thị bước chờ,Done,2026-01-03T00:00:00Z,2026-01-06T00:00:00Z,,,demo-team,synthetic-check-passed
-DEMO-03,,feature,Bộ lọc trạng thái,Done,2026-01-05T00:00:00Z,2026-01-07T00:00:00Z,,,demo-team,synthetic-check-passed
-DEMO-04,,feature,Nội dung lỗi dễ hiểu,Done,2026-01-04T00:00:00Z,2026-01-08T00:00:00Z,,,demo-team,synthetic-check-passed
-DEMO-05,,feature,Phân quyền thao tác,Review,2026-01-06T00:00:00Z,,,,demo-team,
-DEMO-06,,feature,Hướng dẫn đầu vào,Doing,2026-01-08T00:00:00Z,,,2026-01-09T00:00:00Z,demo-team,
-DEMO-07,,feature,Thông báo xác nhận,Ready,,,,,demo-team,
-DEMO-08,,experiment,Thử cách trình bày cũ,Canceled,2026-01-03T00:00:00Z,,2026-01-05T00:00:00Z,,demo-team,

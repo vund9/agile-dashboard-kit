@@ -1,28 +1,61 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "date": "2026-12-08",
-  "backend_and_monitor": "previous PASS; exact code unchanged",
-  "skill_validation": "company-orchestrator and nine Gemini adapters PASS",
-  "gemini_team": {
-    "company_kit_version": "1.4",
-    "gemini_team_version": "1.0",
-    "date": "2026-12-08",
-    "kit_files": 67,
-    "gemini_files": 31,
-    "roles": 9,
-    "skill_adapters": 9,
-    "skill_structure": "PASS",
-    "privacy": "PASS",
-    "relative_links": "PASS",
-    "zip_crc_hash_readback": "PASS",
-    "offline_reader": "PASS in isolated Chromium with network offline and clipboard stub",
-    "role_forward_test": "PM and English PASS on local agent; no native Gemini test",
-    "native_gemini_setup": "NOT RUN",
-    "personal_learning_progress": "not included; empty templates only",
-    "standalone_zip_bytes": 97406,
-    "standalone_zip_sha256": "a4c1a732ec6e727c17c3125ad7a9e2f0fad88b9f7b1936a06ee41e6361038a71"
+  "scope": "source validation, not an archive hash or deployment attestation",
+  "manifest_entries": 81,
+  "manifest_excludes": [
+    "SOURCE-MANIFEST.json",
+    "VERIFICATION.json",
+    "private/runtime files"
+  ],
+  "tests": {
+    "export_tests": 19,
+    "desk_ops_tests": 35,
+    "shared_monitor_integration_cases": 3,
+    "morning_reference_tests": 19,
+    "preflight_checks": 7
   },
-  "windows_powershell_native": "NOT RUN",
-  "native_gemini_setup": "NOT RUN",
-  "personal_data": "templates only; no personal progress/accounts/real project data"
+  "checks": {
+    "export_drift": "0 across17exports",
+    "relative_doc_links": "PASS",
+    "skill_frontmatters": "13 PASS",
+    "offline_browser": "11role/copy;8knowledgechapters/search;dashboardJSONpayload;PMentry PASS",
+    "privacy": "PASS",
+    "exact_duplicate_file_groups": 0
+  },
+  "setup": {
+    "declared": 22,
+    "required": 18,
+    "verified_in_current_local_ledger": 0,
+    "note": "No local attestation present; this does not inspect the company machine."
+  },
+  "pm_demo": {
+    "as_of": "2026-12-08",
+    "items": 80,
+    "wip": 40,
+    "blocked": 13,
+    "overdue": 20,
+    "data": "synthetic only"
+  },
+  "unverified": [
+    "nativeWindows/PowerShell/TUI",
+    "GeminiGems/Skills company account setup andactivation",
+    "Microsoft365license/tenant/connector",
+    "mail/calendar/Teams real source",
+    "scheduledreminder/report delivery"
+  ],
+  "dedupe": {
+    "removed_files": 21,
+    "before_exact_groups": 14,
+    "after_exact_groups": 0,
+    "canonical_knowledge": "../knowledge",
+    "canonical_monitor": "tools/monitor",
+    "intentional_exports": "Gems/Skills native adapters, offline HTML, AI TXT and JSON/JS file:// bridge retained"
+  },
+  "usage_guide_update": {
+    "date": "2026-12-09",
+    "scope": "Post-extraction setup, role selection, manual Gems handoff, combined Skills and separate local Desk",
+    "checks": "Canonical guide exported to offline HTML and read-first TXT; source/link/archive verification",
+    "deployment": "NOT RUN on company account or Windows machine"
+  }
 }

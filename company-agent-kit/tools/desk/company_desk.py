@@ -3,7 +3,7 @@
 
 import sys
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 
 # Keep the common version probe ahead of the command graph and file access.
 if __name__ == "__main__" and len(sys.argv) == 2 and sys.argv[1] in ("--version", "-v", "-V"):
@@ -20,6 +20,12 @@ import sqlite3
 import unicodedata
 from pathlib import Path
 
+# Importing a delivered helper must not create __pycache__ in a read-only kit.
+sys.dont_write_bytecode = True
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pm_ops
+
 
 STATES = ("running", "review", "blocked", "done", "planned", "failed", "other")
 STATE_MAP = {
@@ -33,8 +39,8 @@ CAPABILITIES = {
 }
 ANSI = re.compile(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-?]*[ -/]*[@-~]|\x1b[@-_]")
 HELP = (
-    "company_desk.py [status|doctor] --root <workspace> --format toon|json; "
-    "status: --demo, --limit 1..1000 (mặc định 100); "
+    "company_desk.py [status|doctor|ops] --root <workspace> --format toon|json; "
+    "status/ops: --demo, --limit 1..1000 (status mặc định 100, ops 10); ops: --as-of YYYY-MM-DD; "
     "--help; --version/-v/-V."
 )
 
@@ -221,7 +227,11 @@ def status(root, demo=False, limit=100):
         warnings.append("Chỉ hiển thị %d/%d task; counts vẫn tính toàn bộ. Dùng --limit %d để xem thêm (tối đa 1000)." % (limit, len(tasks), min(1000, len(tasks))))
         if len(tasks) > 1000:
             warnings.append("CLI chỉ hiển thị tối đa 1000 task; đọc nguồn local bằng công cụ được phép để kiểm tra phần còn lại.")
-    return {"version": VERSION, "source": source, "counts": counts, "tasks": tasks[:limit], "warnings": warnings, "capabilities": dict(CAPABILITIES)}
+    result = {"version": VERSION, "source": source, "counts": counts, "tasks": tasks[:limit], "warnings": warnings, "capabilities": dict(CAPABILITIES)}
+    # Legacy workspaces need no new catalog. A present but broken source fails loud.
+    if safe_path(root, "pm-operations/SETUP-CATALOG.json").exists():
+        result["operations"] = pm_ops.operations(root, demo, limit=limit)
+    return result
 
 
 def doctor(root):
@@ -266,7 +276,9 @@ def to_toon(data):
     if executable.startswith(home + "/"):
         executable = "~" + executable[len(home):]
     lines = ["bin: " + scalar(clean(executable)), "description: " + scalar("Đọc snapshot công việc local; không chạy hay điều phối agent."), "version: " + scalar(data["version"])]
-    if "checks" in data:
+    if "setup" in data:
+        lines.extend(ops_toon(data))
+    elif "checks" in data:
         checks = data["checks"]
         lines.append("checks[%d]{name,state,detail}:" % len(checks))
         lines.extend("  " + ",".join(scalar(row[field]) for field in ("name", "state", "detail")) for row in checks)
@@ -284,9 +296,36 @@ def to_toon(data):
         lines.extend("  - " + scalar(value) for value in warnings)
         if tasks:
             lines.extend(["help[1]:", "  - " + scalar("Dùng --format json với cùng --root/--demo/--limit để đọc detail của task.")])
-    lines.append("capabilities:")
-    lines.extend("  " + key + ": " + scalar(value) for key, value in data["capabilities"].items())
+    if "operations" in data:
+        lines.append("operations:")
+        lines.extend("  " + line for line in ops_toon(data["operations"]))
+    if "capabilities" in data:
+        lines.append("capabilities:")
+        lines.extend("  " + key + ": " + scalar(value) for key, value in data["capabilities"].items())
     return "\n".join(lines)
+
+
+def ops_toon(data):
+    setup, pm = data["setup"], data["pm_items"]
+    lines = ["setup:", "  available: " + scalar(setup["available"]), "  label: " + scalar(setup["label"]), "  attestation: " + scalar(setup["attestation"]), "  counts:"]
+    lines.extend("    " + key + ": " + str(value) for key, value in setup["counts"].items())
+    lines.extend(["pm_items:", "  as_of: " + scalar(pm["as_of"]), "  demo: " + scalar(pm["demo"]), "  source:"])
+    lines.extend("    " + key + ": " + scalar(value) for key, value in pm["source"].items())
+    lines.append("  counts:")
+    lines.extend("    " + key + ": " + str(value) for key, value in pm["counts"].items())
+    lines.append("  effort:")
+    for key, coverage in pm["effort"].items():
+        lines.append("    " + key + ":")
+        lines.extend("      " + field + ": " + str(value) for field, value in coverage.items())
+    for queue, fields in (("exceptions", ("id", "title", "owner", "due_date", "reason")),):
+        rows = pm[queue]
+        lines.append("  " + queue + "_total: " + str(pm[queue + "_total"]))
+        lines.append("  %s[%d]{%s}:" % (queue, len(rows), ",".join(fields)))
+        lines.extend("    " + ",".join(scalar(row[key]) for key in fields) for row in rows)
+    lines.append("  warnings[%d]:" % len(pm["warnings"]))
+    lines.extend("    - " + scalar(value) for value in pm["warnings"])
+    lines.extend(["help[1]:", "  - " + scalar("company_desk.py ops --root <workspace> --format json --limit 1000; thêm --demo chỉ khi muốn xem nguồn giả lập. Setup VERIFIED vẫn cần biên bản thật.")])
+    return lines
 
 
 def make_parser():
@@ -295,11 +334,12 @@ def make_parser():
         description="Đọc trạng thái local chỉ đọc; không chạy launcher, không đồng bộ hay tự sửa nguồn.",
         epilog="Ví dụ: company_desk.py status --demo; company_desk.py --root <workspace> --format json; company_desk.py doctor --root <workspace>",
     )
-    parser.add_argument("command", nargs="?", choices=("status", "doctor"), default="status", help="status (mặc định) hoặc doctor")
+    parser.add_argument("command", nargs="?", choices=("status", "doctor", "ops"), default="status", help="status (mặc định), doctor hoặc ops (setup và sổ PM riêng)")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[2]), metavar="WORKSPACE", help="workspace; mặc định root của bộ đã giải nén")
     parser.add_argument("--format", choices=("toon", "json"), default="toon", help="định dạng stdout (mặc định toon)")
-    parser.add_argument("--demo", action="store_true", help="status: chỉ đọc fixture demo")
-    parser.add_argument("--limit", type=int, help="status: số dòng 1..1000 (mặc định 100); counts luôn đầy đủ")
+    parser.add_argument("--demo", action="store_true", help="status/ops: chỉ đọc fixture demo; không giả VERIFIED setup")
+    parser.add_argument("--limit", type=int, help="status/ops: số dòng 1..1000 (status mặc định 100, ops 10); counts luôn đầy đủ")
+    parser.add_argument("--as-of", metavar="YYYY-MM-DD", help="ops: ngày snapshot; mặc định ngày UTC+7 hiện tại")
     parser.add_argument("--help", "-h", action="store_true", help="xem trợ giúp")
     parser.add_argument("--version", "-v", "-V", action="store_true", help="in phiên bản rồi thoát")
     return parser
@@ -318,16 +358,29 @@ def main(argv=None):
             return 0
         if args.command == "doctor" and (args.demo or args.limit is not None):
             raise DeskError("doctor không dùng --demo hoặc --limit.", "company_desk.py doctor --root <workspace> --format toon|json", 2)
+        if args.as_of is not None:
+            if args.command != "ops":
+                raise DeskError("--as-of chỉ dùng với ops.", HELP, 2)
+            try:
+                pm_ops.iso_day(args.as_of, "--as-of")
+            except pm_ops.OpsError as exc:
+                raise DeskError(str(exc), HELP, 2)
         if args.version:
             print(VERSION)
             return 0
         root = checked_root(args.root)
-        data = doctor(root) if args.command == "doctor" else status(root, args.demo, args.limit or 100)
+        if args.command == "ops":
+            data = {"version": VERSION, **pm_ops.operations(root, args.demo, args.as_of, args.limit or 10)}
+        else:
+            data = doctor(root) if args.command == "doctor" else status(root, args.demo, args.limit or 100)
         print(json.dumps(data, ensure_ascii=False, separators=(",", ":")) if args.format == "json" else to_toon(data))
         return 0
     except DeskError as exc:
         print(json.dumps({"error": clean(exc), "help": clean(exc.help_text)}, ensure_ascii=False))
         return exc.code
+    except pm_ops.OpsError as exc:
+        print(json.dumps({"error": clean(exc), "help": clean(exc.help_text)}, ensure_ascii=False))
+        return 1
     except Exception:
         print(json.dumps({"error": "Không đọc được trạng thái an toàn.", "help": "Kiểm tra workspace/quyền đọc và Python >= 3.9; Company Desk không sửa nguồn. Chạy doctor để kiểm tra bộ file."}, ensure_ascii=False))
         return 1
