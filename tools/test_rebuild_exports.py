@@ -2,6 +2,7 @@
 """Integration tests for deterministic exports, using isolated temporary copies."""
 
 import importlib.util
+import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -69,13 +70,23 @@ class RebuildExportsTests(unittest.TestCase):
         for name in ("observed-architecture.json", "custom-modes.example.json"):
             shutil.copy2(REPO / visual_base / name, self.root / visual_base / name)
         (self.root / "tools").mkdir()
-        for name in ("rebuild_exports.py", "roo_visuals.py"):
+        for name in ("rebuild_exports.py", "roo_visuals.py", "gemini_packets.py"):
             shutil.copy2(REPO / "tools" / name, self.root / "tools" / name)
         (self.root / "dashboard").mkdir()
         for name in ("data.json", "demo-data.js"):
             shutil.copy2(REPO / "dashboard" / name, self.root / "dashboard" / name)
+        packet_meta = Path("gemini-input/PACKET-CATALOG.json")
+        (self.root / packet_meta).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO / packet_meta, self.root / packet_meta)
+        self.packets = json.loads((self.root / packet_meta).read_text(encoding="utf-8"))
+        for relative in {entry["path"] for packet in self.packets["packets"] for entry in packet["sources"]}:
+            destination = self.root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(REPO / relative, destination)
+        pdf = Path(self.packets["existing_roo"]["pdf"])
+        shutil.copy2(REPO / pdf, self.root / pdf)
         self.catalog = json.loads((self.root / GEMINI / "ROLE-CATALOG.json").read_text(encoding="utf-8"))
-        self.expected_exports = len(self.catalog["roles"]) + 9
+        self.expected_exports = len(self.catalog["roles"]) + 20
         self.invoke("--write", expect=0)
 
     def invoke(self, *args, expect=0):
@@ -110,6 +121,7 @@ class RebuildExportsTests(unittest.TestCase):
             (GEMINI / role["skill_file"]).as_posix(),
             (GEMINI / "index.html").as_posix(),
             (GEMINI / "GEMINI-TEAM-READ-FIRST.txt").as_posix(),
+            "gemini-input/03-TEAM-BOOTSTRAPPING.txt",
         })
         self.assertEqual(self.snapshot(), before)
 
@@ -117,7 +129,7 @@ class RebuildExportsTests(unittest.TestCase):
         for index, entry in enumerate(self.catalog["roles"]):
             self.append(GEMINI / entry["role_file"], '\nRole edit %d: <script> & </textarea> "quoted".\n' % index)
         report = self.invoke("--write")
-        self.assertEqual(report["changed"], len(self.catalog["roles"]) + 2)
+        self.assertEqual(report["changed"], len(self.catalog["roles"]) + 7)
         parser = Textareas()
         parser.feed((self.root / GEMINI / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(len(parser.roles), len(self.catalog["roles"]))
@@ -163,7 +175,7 @@ class RebuildExportsTests(unittest.TestCase):
                         '[Source][reference]\n'
                         '[reference]: ../../pm-operations/SOURCES.md#official\n'
                         '[Site](https://example.test/a?b=1#c) [Anchor](#local) [Root](/root/page)\n')
-        self.assertEqual(self.invoke("--write")["changed"], 4)
+        self.assertEqual(self.invoke("--write")["changed"], 5)
         for filename in ("roles/10-mail-report.md", "roles/11-meeting-calendar.md"):
             entry = next(role for role in self.catalog["roles"] if role["role_file"] == filename)
             source = (self.root / GEMINI / filename).read_text(encoding="utf-8")
@@ -190,12 +202,12 @@ class RebuildExportsTests(unittest.TestCase):
         guide_path.write_text(guide, encoding="utf-8")
         before = self.snapshot()
         report = self.invoke("--check", expect=1)
-        self.assertEqual(report["changed"], 2)
+        self.assertEqual(report["changed"], 3)
         self.assertEqual({item["path"] for item in report["files"]}, {
-            (GEMINI / "index.html").as_posix(), (GEMINI / "GEMINI-TEAM-READ-FIRST.txt").as_posix(),
+            (GEMINI / "index.html").as_posix(), (GEMINI / "GEMINI-TEAM-READ-FIRST.txt").as_posix(), "gemini-input/03-TEAM-BOOTSTRAPPING.txt",
         })
         self.assertEqual(self.snapshot(), before)
-        self.assertEqual(self.invoke("--write")["changed"], 2)
+        self.assertEqual(self.invoke("--write")["changed"], 3)
         page = (self.root / GEMINI / "index.html").read_text(encoding="utf-8")
         combined = (self.root / GEMINI / "GEMINI-TEAM-READ-FIRST.txt").read_text(encoding="utf-8")
         source_section = guide.split(title + "\n", 1)[1].split("\n## ", 1)[0].strip()
@@ -222,7 +234,7 @@ class RebuildExportsTests(unittest.TestCase):
         path = self.root / GEMINI / "ROLE-CATALOG.json"
         path.write_text(json.dumps(self.catalog, ensure_ascii=False), encoding="utf-8")
         report = self.invoke("--write")
-        self.assertEqual(report["changed"], 3)
+        self.assertEqual(report["changed"], 4)
         for name in ("index.html", "GEMINI-TEAM-READ-FIRST.txt"):
             content = (self.root / GEMINI / name).read_text(encoding="utf-8")
             self.assertIn("2.7", content)
@@ -234,7 +246,7 @@ class RebuildExportsTests(unittest.TestCase):
         for name in ("TEAM-KNOWLEDGE.txt", "HANDOFF-PACKET.txt"):
             self.append(GEMINI / name, "\nUpdated canonical " + name + "\n")
         report = self.invoke("--write")
-        self.assertEqual(report["changed"], 1)
+        self.assertEqual(report["changed"], 8)
         combined = (self.root / GEMINI / "GEMINI-TEAM-READ-FIRST.txt").read_text(encoding="utf-8")
         self.assertIn("Updated canonical TEAM-KNOWLEDGE.txt", combined)
         self.assertIn("Updated canonical HANDOFF-PACKET.txt", combined)
@@ -249,9 +261,11 @@ class RebuildExportsTests(unittest.TestCase):
         self.catalog["roles"].append(extra)
         (self.root / GEMINI / extra["role_file"]).write_text("# Extra operations\nCanonical extra body.\n", encoding="utf-8")
         (self.root / GEMINI / "ROLE-CATALOG.json").write_text(json.dumps(self.catalog, ensure_ascii=False), encoding="utf-8")
+        self.packets["packets"][2]["sources"].append({"path": (GEMINI / extra["role_file"]).as_posix()})
+        (self.root / "gemini-input/PACKET-CATALOG.json").write_text(json.dumps(self.packets, ensure_ascii=False), encoding="utf-8")
         report = self.invoke("--write")
         self.assertEqual(report["checked"], self.expected_exports + 1)
-        self.assertEqual(report["changed"], 3)
+        self.assertEqual(report["changed"], 5)
         total = len(self.catalog["roles"])
         work = sum(role["group"] == "work" for role in self.catalog["roles"])
         learning = sum(role["group"] == "learning" for role in self.catalog["roles"])
@@ -399,7 +413,7 @@ class RebuildExportsTests(unittest.TestCase):
         self.assertEqual(self.invoke("--check", expect=1)["mode"], "check")
         self.assertEqual(self.snapshot(), before)
         report = self.invoke("--write")
-        self.assertTrue(1 <= report["changed"] <= 2)
+        self.assertEqual(report["changed"], 3)
         combined = (self.root / GEMINI / "GEMINI-TEAM-READ-FIRST.txt").read_text(encoding="utf-8")
         page = (self.root / GEMINI / "index.html").read_text(encoding="utf-8")
         for name in names:
@@ -446,23 +460,21 @@ class RebuildExportsTests(unittest.TestCase):
         catalog["items"].append(extra)
         catalog_path.write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
         report = self.invoke("--check", expect=1)
-        self.assertEqual(report["changed"], 1)
-        self.assertEqual(report["files"][0]["path"], (GEMINI / "GEMINI-TEAM-READ-FIRST.txt").as_posix())
-        self.assertEqual(self.invoke("--write")["changed"], 1)
+        self.assertEqual(report["changed"], 3)
+        self.assertIn((GEMINI / "GEMINI-TEAM-READ-FIRST.txt").as_posix(), {row["path"] for row in report["files"]})
+        self.assertEqual(self.invoke("--write")["changed"], 3)
         refreshed = (self.root / GEMINI / "GEMINI-TEAM-READ-FIRST.txt").read_text(encoding="utf-8")
         self.assertIn("%d mục khai báo; %d mục thiết yếu" % (len(catalog["items"]), required), refreshed)
         self.assertNotIn("PRIVATE-FIXTURE-NEVER-EXPORT", refreshed)
         self.assertEqual(self.invoke("--check")["changed"], 0)
 
-    def test_optional_operations_documents_may_be_absent(self):
-        for name in ("START-HERE-PM.md", "PM-CADENCE.md"):
-            path = self.root / "company-agent-kit/pm-operations" / name
-            if path.exists():
-                path.unlink()
-        self.invoke("--write")
-        page = (self.root / GEMINI / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn('<li><a href="../pm-operations/START-HERE-PM.md">BẮT ĐẦU VẬN HÀNH PM/SM</a></li>', page)
-        self.assertEqual(self.invoke("--check")["changed"], 0)
+    def test_packets_require_their_declared_operations_documents(self):
+        path = self.root / "company-agent-kit/pm-operations/START-HERE-PM.md"
+        path.unlink()
+        before = self.snapshot()
+        report = self.invoke("--write", expect=1)
+        self.assertIn("START-HERE-PM.md", report["error"])
+        self.assertEqual(self.snapshot(), before)
 
     def test_catalog_rejects_unknown_role_groups(self):
         self.catalog["roles"][0]["group"] = "unsupported"
@@ -476,7 +488,7 @@ class RebuildExportsTests(unittest.TestCase):
             relative = Path("company-agent-kit/.claude/agents") / (name + ".md")
             self.append(relative, "\nNew canonical role body " + name + ".\n")
         report = self.invoke("--write")
-        self.assertEqual(report["changed"], 3)
+        self.assertEqual(report["changed"], 4)
         for name in ("implementer", "planner", "reviewer"):
             source = (self.root / "company-agent-kit/.claude/agents" / (name + ".md")).read_text(encoding="utf-8")
             target = (self.root / "company-agent-kit/.github/agents" / (name + ".agent.md")).read_text(encoding="utf-8")
@@ -485,6 +497,99 @@ class RebuildExportsTests(unittest.TestCase):
             self.assertEqual(source_body, target_body)
             self.assertNotIn("model:", target_header)
             self.assertEqual({line.split(":", 1)[0] for line in target_header.splitlines()[1:]}, {"name", "description"})
+
+    def test_all_topic_packets_include_declared_sources_hashes_and_resolved_links(self):
+        self.assertEqual(len(self.packets["packets"]), 10)
+        for packet in self.packets["packets"]:
+            text = (self.root / "gemini-input" / packet["file"]).read_text(encoding="utf-8")
+            self.assertIn(packet["scope"], text)
+            self.assertIn(packet["source_cutoff"], text)
+            self.assertIn("không phải ngày xác minh lại nguồn", text)
+            self.assertNotRegex(text, r"\]\((?!https?://|mailto:)[^)]+\)")
+            self.assertNotRegex(text, r"/Users/|/home/|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+            for number, entry in enumerate(packet["sources"], 1):
+                marker = "S" + str(number).zfill(2)
+                raw = (self.root / entry["path"]).read_bytes()
+                self.assertIn("<<< FILE " + marker + ": " + entry["path"] + " >>>", text)
+                self.assertIn("<<< END FILE " + marker + " >>>", text)
+                self.assertIn(entry["path"] + " | sha256=" + hashlib.sha256(raw).hexdigest(), text)
+        index = (self.root / "GEMINI-ONE-FILE-CATALOG.md").read_text(encoding="utf-8")
+        for href in re.findall(r"\]\(([^)]+)\)", index):
+            self.assertFalse(urlsplit(href).scheme)
+            self.assertTrue((self.root / href).is_file(), href)
+        self.assertIn(self.packets["existing_roo"]["text"], index)
+        self.assertFalse(any("roo" in p.name.lower() for p in (self.root / "gemini-input").glob("*.txt")))
+
+    def test_packets_keep_role_selection_and_mentor_case_boundaries(self):
+        team = (self.root / "gemini-input/03-TEAM-BOOTSTRAPPING.txt").read_text(encoding="utf-8")
+        self.assertIn("THƯ VIỆN đủ 11 vai", team)
+        self.assertIn("REFERENCE ONLY", team)
+        self.assertIn("Bản TXT đang đọc đã nhúng cấu trúc đội", team)
+        self.assertNotRegex(team, r"dùng \*\*GEMINI-TEAM-READ-FIRST\.txt\*\* trong thư mục này")
+        infra = (self.root / "gemini-input/04-WINDOWS-VSCODE-ORCHESTRATION.txt").read_text(encoding="utf-8")
+        self.assertNotIn("Gemini web đọc gemini-team/START-HERE-GEMINI-TEAM.md", infra)
+        self.assertNotIn("Gemini web dùng gemini-team/START-HERE-GEMINI-TEAM.md", infra)
+        self.assertIn("tùy chọn ngoài phạm vi đọc packet Windows này", infra)
+        for entry in self.catalog["roles"]:
+            self.assertIn("<<< FILE ", team)
+            self.assertIn((GEMINI / entry["role_file"]).as_posix() + " >>>", team)
+        for packet in self.packets["packets"]:
+            if packet["mode"] != "mentor":
+                continue
+            text = (self.root / "gemini-input" / packet["file"]).read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r"(?m)^([0-9]{2}) MENTOR [^\n]+$", text), [packet["id"]])
+            self.assertNotIn("01 ĐIỀU PHỐI", text)
+            self.assertIn("HỒ SƠ HỌC", text)
+            self.assertIn("NHẬT KÝ LỖI / CÂU SAI — MẪU TRỐNG", text)
+            self.assertIn("không phải giáo trình trọn bộ", text)
+        japanese = (self.root / "gemini-input/07-JAPANESE-MENTOR.txt").read_text(encoding="utf-8")
+        self.assertNotIn("Yesterday I discuss", japanese)
+        pricing = (self.root / "gemini-input/10-AI-TM-PRICING.txt").read_text(encoding="utf-8")
+        self.assertIn("TXT tĩnh, không có calculator tương tác/JavaScript", pricing)
+        self.assertNotIn("calculator đầy đủ", pricing.split("DANH MỤC NGUỒN ĐÃ NHÚNG", 1)[0])
+        for name in ("Mau-goi-viec.csv", "Mau-timesheet.csv", "Mau-blocker.csv", "Mau-chi-phi-thang.csv"):
+            self.assertIn(name, pricing)
+
+    def test_workday_packet_uses_embedded_input_and_states_runtime_boundary(self):
+        text = (self.root / "gemini-input/05-MONITOR-WORKDAY.txt").read_text(encoding="utf-8")
+        fixture = (self.root / "workday-toolkit/morning/fixtures/day-input.json").read_text(encoding="utf-8").strip()
+        self.assertIn(fixture, text)
+        self.assertIn("source_id", text)
+        self.assertIn("evidence_id", text)
+        self.assertNotIn("xin đúng morning/spec/PRODUCT.txt", text)
+        self.assertNotIn("PROGRESS.json", text)
+        self.assertNotIn("Cần toàn bộ repo.", text)
+        self.assertIn("code, DB và process không nằm trong packet", text)
+        self.assertIn("Không có active job/nhắc nền được bật", text)
+
+    def test_topic_source_drift_updates_only_its_packet_and_is_read_only(self):
+        path = self.root / "knowledge/examples/work-items.csv"
+        self.append(path.relative_to(self.root), "\n# source-drift-fixture\n")
+        before = self.snapshot()
+        result = self.invoke("--check", expect=1)
+        self.assertEqual([item["path"] for item in result["files"]], ["gemini-input/01-AGILE-DASHBOARD.txt"])
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(self.invoke("--write")["changed"], 1)
+        text = (self.root / "gemini-input/01-AGILE-DASHBOARD.txt").read_text(encoding="utf-8")
+        self.assertIn("source-drift-fixture", text)
+        self.assertEqual(self.invoke("--write")["changed"], 0)
+
+    def test_packet_allowlist_rejects_private_and_escaping_paths_before_read(self):
+        private = self.root / "company-agent-kit/pm-operations/setup-state.local.json"
+        private.write_text("PRIVATE-PACKET-FIXTURE-NEVER-READ", encoding="utf-8")
+        meta = self.root / "gemini-input/PACKET-CATALOG.json"
+        catalog = json.loads(meta.read_text(encoding="utf-8"))
+        catalog["packets"][0]["sources"].append({"path": private.relative_to(self.root).as_posix()})
+        meta.write_text(json.dumps(catalog), encoding="utf-8")
+        before = self.snapshot()
+        result = self.invoke("--write", expect=1)
+        self.assertIn("not an allowed public", result["error"])
+        self.assertEqual(self.snapshot(), before)
+        catalog["packets"][0]["sources"][-1]["path"] = "../outside.json"
+        meta.write_text(json.dumps(catalog), encoding="utf-8")
+        before = self.snapshot()
+        self.assertIn("Unsafe packet path", self.invoke("--write", expect=1)["error"])
+        self.assertEqual(self.snapshot(), before)
 
     def test_dashboard_payload_is_the_same_json_value(self):
         path = self.root / "dashboard/data.json"
@@ -526,7 +631,7 @@ class RebuildExportsTests(unittest.TestCase):
             shutil.copy2(self.root / "tools/rebuild_exports.py", script)
             for flag in ("--version", "-v", "-V"):
                 result = subprocess.run([sys.executable, str(script), flag], capture_output=True, text=True, check=False)
-                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "1.0.0\n", ""))
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "1.1.0\n", ""))
 
     def test_toon_and_json_report_the_same_counts(self):
         result = subprocess.run([sys.executable, str(self.root / "tools/rebuild_exports.py")],

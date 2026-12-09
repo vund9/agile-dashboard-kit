@@ -9,14 +9,14 @@
     "private/runtime files"
   ],
   "tests": {
-    "export_tests": 24,
+    "export_tests": 29,
     "desk_ops_tests": 35,
     "shared_monitor_integration_cases": 3,
     "morning_reference_tests": 19,
     "preflight_checks": 7
   },
   "checks": {
-    "export_drift": "0 across17exports",
+    "export_drift": "0 across31 declared outputs",
     "relative_doc_links": "PASS",
     "skill_frontmatters": "13 PASS",
     "offline_browser": "11role/copy;8knowledgechapters/search;dashboardJSONpayload;PMentry PASS",
@@ -89,5 +89,19 @@
     "pdf_source_reading": "Rendered and inspected every page; embedded fonts and text extraction verified",
     "use": "Upload exactly one file to Gemini; folder traversal not required",
     "native_gemini_upload": "NOT TESTED on company account"
+  },
+  "gemini_topic_packets": {
+    "version": "1.0",
+    "date": "2026-12-09",
+    "compiler_version": "1.1.0",
+    "topic_count": 10,
+    "embedded_source_blocks": 120,
+    "existing_roo": "Reused original Roo-only TXT/PDF, not duplicated",
+    "tests": 29,
+    "declared_outputs": 31,
+    "semantic_review": "PASS after navigation/calculator/PROGRESS fixes",
+    "scope": "Knowledge inputs; not native Skill import, runtime installation, connectors or real learner/project progress",
+    "source_cutoffs": "Preserved in each packet; packaging does not reverify all sources",
+    "master_index": "../GEMINI-ONE-FILE-CATALOG.md"
   }
 }

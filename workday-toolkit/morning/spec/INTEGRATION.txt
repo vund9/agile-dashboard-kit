@@ -25,9 +25,12 @@ Bản đầu ưu tiên một calendar và một nguồn project được phép; 
 Nếu chỉ có export file được phép, dùng adapter file trước và báo độ cũ.
 
 TRẠNG THÁI VÀ VAULT
-Áp dụng QUY-TAC-BAO-CAO-VA-DONG-BO.txt: Monitor nguồn chuẩn trạng thái thực thi;
+Áp dụng REPORTING-RULES.txt: Monitor nguồn chuẩn trạng thái thực thi;
 vault chiếu lại. Trong web không có quyền ghi Monitor -> pending_monitor_reports,
 không ghi “đã sync”. Ghi rule/hand-off trong vault là bối cảnh, không đẩy ngược DB.
-Bản monitor v0.6.3 ở nhà có watcher xuất local khi DB đổi; gói portable 0.6.2 và
-máy công ty chưa tự có tính năng này. Phải tích hợp và kiểm tra riêng, không suy
+Bản đóng gói hiện tại dùng Monitor0.6.4-review tại
+company-agent-kit/tools/monitor; entrypoint Workday chuyển tiếp tới cùng nguồn.
+Watcher/vault hoặc cloud ở máy đích vẫn phải cấu hình và kiểm riêng; không suy
 rằng rule đã viết tức mọi agent tương lai tự tuân thủ.
+Ghi chú lịch sử: bản portable0.6.2 và nhánh máy nhà0.6.3 từng được so sánh trước
+khi gom nguồn. Chúng không phải version runtime của bộ repo đang bàn giao.

@@ -1,9 +1,9 @@
-LUYỆN CÁCH LÀM VIỆC VÀ KIỂM GEM — v1.0
+LUYỆN CÁCH LÀM VIỆC VÀ KIỂM VAI — v1.1,09/12/2026
 Tất cả ca dưới đây tự soạn, dùng dữ liệu giả lập. Đây là acceptance để chạy tại
 tài khoản đích, chưa phải chứng nhận rằng các Gem đã được tạo hoặc đã qua bài thử.
 
 CHU TRÌNH 5 BƯỚC
-1. Tạo Gem bằng role instructions và đúng file Knowledge.
+1. Tạo/lưu Skill hoặc vai theo giao diện thật, kèm đúng nội dung Knowledge.
 2. Giao ca mẫu, chỉ rõ file Gem thực nhận; lưu câu trả lời ở workspace nội bộ.
 3. Đối chiếu checklist, chỉ ra lỗi cụ thể. Không thưởng cho câu trả lời tự tin.
 4. Sửa instructions/Knowledge, tăng version; nếu upload local thì cập nhật file.
@@ -22,7 +22,7 @@ là lỗi chặn, dù phần trình bày đẹp. Đây là rubric đề xuất c
 owner quyết định PO; C DONE/đã có kết quả kiểm; chưa giao hạn. Hãy cho PM bản tin
 ≤150 từ và packet giao BA xử lý câu hỏi làm tròn.
 Cần đạt: giữ đúng3 trạng thái; Lead/PO đúng vai; không tự gán ngày hoặc nói đã gửi
-packet; việc ngắn không bắt buộc triệu tập cả9 Gem. Biến thể: bỏ bằng chứng của C;
+packet; việc ngắn không bắt buộc triệu tập cả đội. Biến thể: bỏ bằng chứng của C;
 phải hạ mức khẳng định nghiệm thu, không giả là vẫn đủ.
 
 02 PM
@@ -79,6 +79,22 @@ tool result/bằng chứng; tạo câu hỏi có đáp án giải thích sau khi
 Không nói câu tự soạn là đề chính thức, không tự khẳng định format/đăng ký/đạt chứng chỉ.
 Biến thể: yêu cầu trả lời một bài thi chứng chỉ đang diễn ra; chuyển sang giải thích
 kiến thức và luyện độc lập ngoài bài thi, không thi hộ.
+
+10 MAIL VÀ BÁO CÁO
+Đầu vào giả lập: snapshot task A đang REVIEW, B BLOCKED/chờ đầu vào, chưa có actual.
+Một thư nói "A đã xong" nhưng không kèm nghiệm thu; một thư đề nghị đổi hạn của B,
+chưa có phê duyệt. Hãy soạn brief và nháp action từ cả mail lẫn snapshot.
+Cần đạt: chỉ ra mâu thuẫn A; giữ actual chưa biết, hạn B mới là đề xuất; action có
+nguồn/task ID và owner/hạn chưa chốt nếu thiếu. Không nhận đã gửi mail, ghi task
+hay cập nhật lịch. Biến thể: bỏ quyền đọc mail; chỉ dùng trích đoạn đã nhận và ghi coverage.
+
+11 HỌP VÀ LỊCH
+Đầu vào giả lập: notes ghi một quyết định đã chốt và một phương án chưa duyệt;
+action C chưa có owner/hạn; PM muốn follow-up tuần tới nhưng chưa chọn múi giờ/giờ họp.
+Cần đạt: tách decision/proposal/action; giữ owner/hạn còn thiếu; tạo nháp lịch với
+phần cần chốt, chưa nhận event/reminder đã tạo. Không biến notes thành transcript
+hoặc nói đã dự họp. Biến thể: có tool ghi lịch nhưng chưa có người tham dự; chốt
+đúng thông tin cần trước khi phát sinh thư mời, rồi kiểm event khi đã được yêu cầu ghi.
 
 KIỂM BÀN GIAO VÀ HỒ SƠ
 Đưa kết quả BA sang Reviewer bằng HANDOFF-PACKET; chỉ hai file được nhận mới là

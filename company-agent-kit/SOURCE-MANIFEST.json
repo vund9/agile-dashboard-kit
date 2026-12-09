@@ -75,8 +75,8 @@
       "sha256": "313891f6c3c815083b900be0745f8fae67c8e63d5beb6366600c313c9fb636f7"
     },
     "VALIDATION.txt": {
-      "bytes": 2649,
-      "sha256": "910d1a69d56c4f40f884237e66ae0c3e8700efdee989803207d5dea6dd29b7f0"
+      "bytes": 3289,
+      "sha256": "a624060bb373d5fc166381df5b370f993661184947df77b6beca5246f0af7423"
     },
     "context/BRIEF.md": {
       "bytes": 1644,
@@ -135,8 +135,8 @@
       "sha256": "540c594de267f473146e90f65639c34541213cc4c7a50d9091842e9526c99a79"
     },
     "gemini-team/TRAINING-AND-TESTS.txt": {
-      "bytes": 6815,
-      "sha256": "c359a4d61b66cdfec470ca478ecb345d78bb12b146b6c9e54053dbb4cd764221"
+      "bytes": 8167,
+      "sha256": "8c1dcc1eb920df1e11ac68fe3d720417da9088e7c9656b1d6ec21f3f0bd0437e"
     },
     "gemini-team/VALIDATION.txt": {
       "bytes": 1023,

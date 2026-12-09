@@ -2,13 +2,30 @@
 
 Bộ công cụ và kiến thức portable cho công việc, học tập và thiết kế dashboard. Toàn bộ dữ liệu đi kèm là giả lập.
 
+## Đưa kiến thức cho Gemini bằng một file
+
+Chọn đúng chủ đề, tải **một TXT** rồi đưa vào chat/Knowledge. Không gửi folder, ZIP hoặc chỉ gửi mục lục để mong Gemini tự đọc các file bên trong. [Bảng chọn đủ các file](GEMINI-ONE-FILE-CATALOG.md) dành cho người chọn tài liệu.
+
+| Nhu cầu | File tự chứa |
+|---|---|
+| Agile, Scrum/Kanban, metric và Dashboard | [01 · Agile/Dashboard](gemini-input/01-AGILE-DASHBOARD.txt) |
+| Lịch và công việc PM/SM hằng ngày | [02 · PM/SM Operations](gemini-input/02-PM-SM-OPERATIONS.txt) |
+| Khởi tạo ngữ cảnh đội 11 vai | [03 · Đội trợ lý](gemini-input/03-TEAM-BOOTSTRAPPING.txt) |
+| Windows, VS Code và điều phối | [04 · Cài đặt/điều phối](gemini-input/04-WINDOWS-VSCODE-ORCHESTRATION.txt) |
+| Monitor và bản tin Ngày mới | [05 · Monitor/Workday](gemini-input/05-MONITOR-WORKDAY.txt) |
+| Mentor theo môn | [Anh](gemini-input/06-ENGLISH-MENTOR.txt) · [Nhật](gemini-input/07-JAPANESE-MENTOR.txt) · [PMP](gemini-input/08-PMP-MENTOR.txt) · [Claude](gemini-input/09-CLAUDE-MENTOR.txt) |
+| T&M và hiệu quả delivery có AI | [10 · AI/T&M](gemini-input/10-AI-TM-PRICING.txt) |
+| Kiến trúc Roo riêng | [TXT Roo](roo-architecture/ROO-READ-FIRST-GEMINI.txt) · [PDF Roo](roo-architecture/Roo-Architecture-for-Gemini.pdf) |
+
+File mentor chứa vai trò/phương pháp học và mẫu trống, chưa phải giáo trình đầy đủ hoặc hồ sơ tiến độ cá nhân. File kiến thức không tự cài Skill/agent, kết nối tài khoản hay mang theo executable. Ngày đóng gói không thay ngày kiểm chứng nguồn ghi trong từng file.
+
 ## Chọn đúng phần cần dùng
 
 | Nhu cầu | Bắt đầu tại |
 |---|---|
 | Vận hành PM/SM: 20–80 item, Outlook/Calendar/Teams, Sprint 2 tuần | [Bắt đầu PM Operations](company-agent-kit/pm-operations/START-HERE-PM.md) |
 | Setup đội Gemini: 7 vai công việc và 4 mentor | [Gemini Team — 11 vai trò](company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md) |
-| Đưa một file cho Gemini đọc cấu trúc đội | [GEMINI-TEAM-READ-FIRST.txt](company-agent-kit/gemini-team/GEMINI-TEAM-READ-FIRST.txt) |
+| Đưa một file cho Gemini đọc cấu trúc đội | [Đội trợ lý tự chứa](gemini-input/03-TEAM-BOOTSTRAPPING.txt) |
 | PowerShell Desk, Monitor và adapter Claude/Copilot | [Company Agent Kit](company-agent-kit/README.md) |
 | Roo modified đang cài: 7 mode, AIShop, bridge, request/event lifecycle | [Kiến trúc chi tiết từ code/cấu hình thực tế](roo-architecture/README.md) |
 | Học Agile và thiết kế dashboard | [Học với Gemini](START-HERE-GEMINI.md), [Knowledge](knowledge/README.md) |

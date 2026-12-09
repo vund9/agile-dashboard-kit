@@ -6,6 +6,8 @@ Repo có các phần khác mục đích. Dọn bản chép giữa các phần; g
 
 | Nội dung | Nguồn biên tập | Bản dùng được giữ |
 |---|---|---|
+| Đầu vào Gemini theo chủ đề | Nguồn gốc được allowlist trong `gemini-input/PACKET-CATALOG.json`; compiler `tools/gemini_packets.py` | 10 TXT và `GEMINI-ONE-FILE-CATALOG.md`; không sửa tay bản sinh |
+| AI/T&M | `knowledge/ai-delivery-economics/KNOWLEDGE.md` | TXT chủ đề10; source v1.1 kiểm02/12, không tự cập nhật dữ liệu thị trường |
 | Kiến thức Agile | `knowledge/skills/agile-dashboard-design/references/` | HTML offline và Markdown tổng hợp cho AI |
 | Monitor | `company-agent-kit/tools/monitor/` | Workday có wrapper chuyển tiếp, không có implementation thứ hai |
 | Quy tắc workspace | `company-agent-kit/AGENTS.md` | CLAUDE/Copilot đọc nguồn này rồi thêm phần host riêng |

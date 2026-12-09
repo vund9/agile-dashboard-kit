@@ -38,7 +38,10 @@ TUI phụ thuộc curses/terminal; phải kiểm riêng trên máy đích. Khôn
 mail/lịch, Mole hoặc cầu nối Gemini/Codex trong repo này.
 
 GEMINI / EXECUTOR
-Nạp GEMINI-BOOTSTRAP.txt và PROGRESS.json. Đường dẫn Ngày mới nằm dưới morning/.
+Khi làm trong repo/runtime thực đã được cấp: nạp GEMINI-BOOTSTRAP.txt và
+PROGRESS.json để nối tiếp biên bản triển khai. Khi chỉ nhận bản kiến thức một file:
+đọc phần bootstrap đã nhúng, không xin PROGRESS.json hoặc folder; chưa có nhật ký
+phiên thực của người dùng để xác nhận. Đường dẫn Ngày mới nằm dưới morning/.
 Executor đọc EXECUTOR-HANDOFF.txt; lệnh đã ghi tiền tố morning/ để chạy từ Workday.
 Tài liệu/skill kiến thức nằm tại ../knowledge/, chỉ có một bản trong repo.
 

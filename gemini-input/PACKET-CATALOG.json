@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "packaging_date": "2026-12-09",
+  "catalog_version": "1.0",
+  "purpose": "Human chọn một file TXT theo việc; mỗi file đọc được riêng, không cần AI tải thư mục.",
+  "packets": [
+    {
+      "id": "01",
+      "title": "Agile và tư duy thiết kế Dashboard",
+      "file": "01-AGILE-DASHBOARD.txt",
+      "version": "1.0",
+      "mode": "knowledge",
+      "scope": "Giá trị Agile, Scrum/Kanban, flow metrics, quyết định dashboard, data model, template và bài tập giả lập.",
+      "source_cutoff": "Nguồn chuyên môn được kiểm 24/11/2026; giữ cutoff và phiên bản ghi trong nguồn.",
+      "sources": [
+        {
+          "path": "knowledge/skills/agile-dashboard-design/SKILL.md",
+          "selection": "skill_body"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/01-operating-model.md"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/02-flow-metrics.md"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/03-dashboard-decisions.md"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/04-data-and-architecture.md"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/05-synthetic-example.md"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/06-templates.md"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/07-provenance-and-lessons.md"
+        },
+        {
+          "path": "knowledge/skills/agile-dashboard-design/references/08-sources.md"
+        },
+        {
+          "path": "knowledge/examples/work-items.csv"
+        },
+        {
+          "path": "knowledge/examples/events.csv"
+        },
+        {
+          "path": "knowledge/examples/snapshot.json"
+        },
+        {
+          "path": "knowledge/examples/snapshot.schema.json"
+        }
+      ],
+      "limitations": [
+        "Không có dữ liệu dự án thật hoặc dashboard đang chạy.",
+        "Quy tắc framework khác gợi ý vận hành của bộ mẫu; số liệu bài tập hoàn toàn giả lập."
+      ],
+      "start_prompt": "Đọc gói này như tài liệu tự chứa. Giúp tôi chọn một câu hỏi quản lý, nối cách vận hành → metric → view → quyết định, rồi thực hành với dữ liệu giả lập đã nhúng.",
+      "useful_links": [
+        {
+          "label": "Skill Agile native",
+          "path": "knowledge/skills/agile-dashboard-design/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Vận hành PM/SM · Sprint hai tuần",
+      "file": "02-PM-SM-OPERATIONS.txt",
+      "version": "1.0",
+      "mode": "pm_ops",
+      "scope": "Quản lý 20–80 tracked items, Sprint hai tuần, nguồn task, Outlook/Calendar/Teams, báo cáo và checklist setup.",
+      "source_cutoff": "Tài liệu vận hành biên soạn/kiểm 08–09/12/2026; theo ngày từng nguồn bên dưới.",
+      "sources": [
+        {
+          "path": "company-agent-kit/pm-operations/START-HERE-PM.md"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/PM-CADENCE.md"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/REPORT-TEMPLATES.md"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/SETUP-CATALOG.json"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/SETUP-STATE-TEMPLATE.json"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/TASK-REGISTER-TEMPLATE.csv"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/SOURCES.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/PROJECT-BRIEF-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/HANDOFF-PACKET.txt"
+        }
+      ],
+      "limitations": [
+        "Catalog chỉ là phạm vi cần cấu hình; không có item nào được packet này xác minh đã cài/kết nối.",
+        "Không có mailbox, lịch, transcript hoặc task thật. Các mẫu đều trống."
+      ],
+      "start_prompt": "Dùng gói này giúp tôi chốt nguồn dữ liệu, Sprint Goal và nhịp PM/SM trước; chọn một bước nhỏ, giữ rõ bản nháp, quyết định cần duyệt và bằng chứng còn thiếu.",
+      "useful_links": []
+    },
+    {
+      "id": "03",
+      "title": "Đội trợ lý · thư viện và chọn đúng vai",
+      "file": "03-TEAM-BOOTSTRAPPING.txt",
+      "version": "1.0",
+      "mode": "role_router",
+      "scope": "Tham chiếu đủ 11 vai, router chọn vai, quy tắc chung, bối cảnh/handoff, mẫu đầu ra và ca thử; không chạy cả đội.",
+      "source_cutoff": "Nguồn đội 08/12/2026, hướng dẫn Skills cập nhật 09/12/2026; đóng gói không xác nhận tài khoản đích.",
+      "sources": [
+        {
+          "path": "company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/ROLE-CATALOG.json"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TEAM-KNOWLEDGE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/01-dieu-phoi.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/02-pm.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/03-ba.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/04-ky-thuat.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/05-reviewer.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/10-mail-report.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/11-meeting-calendar.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/06-mentor-anh.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/07-mentor-nhat.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/08-mentor-pmp.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/roles/09-mentor-claude.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/PROJECT-BRIEF-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/HANDOFF-PACKET.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/OUTPUT-EXAMPLES.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TRAINING-AND-TESTS.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/LEARNING-PROGRESS-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/MISTAKE-LOG-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/SOURCES.md"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/START-HERE-PM.md"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/PM-CADENCE.md"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/REPORT-TEMPLATES.md"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/SETUP-CATALOG.json"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/SETUP-STATE-TEMPLATE.json"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/TASK-REGISTER-TEMPLATE.csv"
+        },
+        {
+          "path": "company-agent-kit/pm-operations/SOURCES.md"
+        }
+      ],
+      "limitations": [
+        "Đây là thư viện vai trò; chỉ áp dụng vai người dùng chọn hoặc vai được thống nhất cho việc hiện tại.",
+        "Không tạo agent/Gem/Skill, tiến trình, kết nối hay bộ nhớ chung chỉ bằng việc đọc file."
+      ],
+      "start_prompt": "Đây là thư viện vai trò. Hãy hiểu việc tôi yêu cầu, chọn một vai phù hợp hoặc Điều phối cho việc nhiều phần; chưa áp dụng các vai còn lại. Dùng đúng mục nguồn đã nhúng, không yêu cầu tôi gửi cả thư mục.",
+      "useful_links": [
+        {
+          "label": "Thư mục native Skills (để người vận hành chọn file tương ứng)",
+          "path": "company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Windows · VS Code · điều phối công việc",
+      "file": "04-WINDOWS-VSCODE-ORCHESTRATION.txt",
+      "version": "1.0",
+      "mode": "runtime_reference",
+      "scope": "Cách kiểm host/runtime, launcher, Copilot/CLI, browser/desktop, capability và quy trình chia việc/handoff/review.",
+      "source_cutoff": "Nguồn nền tảng/host kiểm 08/12/2026; các cập nhật ghi rõ trong nguồn.",
+      "sources": [
+        {
+          "path": "company-agent-kit/README.md"
+        },
+        {
+          "path": "company-agent-kit/AGENTS.md"
+        },
+        {
+          "path": "company-agent-kit/context/BRIEF.md"
+        },
+        {
+          "path": "company-agent-kit/context/CAPABILITIES.md"
+        },
+        {
+          "path": "company-agent-kit/tasks/TEMPLATE.md"
+        },
+        {
+          "path": "company-agent-kit/tasks/DEMO-001.md"
+        },
+        {
+          "path": "company-agent-kit/fixtures/demo-status.csv"
+        },
+        {
+          "path": "company-agent-kit/setup/WINDOWS.txt"
+        },
+        {
+          "path": "company-agent-kit/setup/COMPUTER-USE.txt"
+        },
+        {
+          "path": "company-agent-kit/setup/COMPANY-DESK.txt"
+        },
+        {
+          "path": "company-agent-kit/setup/SOURCES.txt"
+        },
+        {
+          "path": "company-agent-kit/VALIDATION.txt"
+        },
+        {
+          "path": "company-agent-kit/.claude/agents/planner.md"
+        },
+        {
+          "path": "company-agent-kit/.claude/agents/implementer.md"
+        },
+        {
+          "path": "company-agent-kit/.claude/agents/reviewer.md"
+        },
+        {
+          "path": "company-agent-kit/.claude/skills/company-orchestrator/references/OPERATIONS.md"
+        },
+        {
+          "path": "company-agent-kit/.claude/skills/company-orchestrator/SKILL.md",
+          "selection": "skill_body"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/HANDOFF-PACKET.txt"
+        },
+        {
+          "path": "company-agent-kit/tools/monitor/USE.txt"
+        }
+      ],
+      "limitations": [
+        "TXT đủ để hiểu thiết kế và thủ tục, không chứa executable/runtime. Chạy thật cần code project và môi trường được công ty cho phép.",
+        "Không xác nhận máy công ty đã cài, đăng nhập, kết nối API/MCP hoặc chạy native Windows thành công."
+      ],
+      "start_prompt": "Đọc nội dung đã nhúng để giải thích một đường thiết lập phù hợp công cụ tôi thực có. Phân biệt kiến thức trong TXT với các bước chỉ có thể chạy khi có code project/runtime được phép.",
+      "useful_links": []
+    },
+    {
+      "id": "05",
+      "title": "Monitor và Workday · bản tin Ngày mới",
+      "file": "05-MONITOR-WORKDAY.txt",
+      "version": "1.0",
+      "mode": "runtime_reference",
+      "scope": "Monitor ledger, snapshot, cutoff/freshness, mô hình bản tin Ngày mới, hợp đồng dữ liệu và đầy đủ fixture giả lập.",
+      "source_cutoff": "Workday 0.3 và Monitor 0.6.4-review theo tài liệu hiện hành; giữ các ngày/cảnh báo kiểm thử trong nguồn.",
+      "sources": [
+        {
+          "path": "workday-toolkit/START-HERE.txt"
+        },
+        {
+          "path": "workday-toolkit/GEMINI-BOOTSTRAP.txt"
+        },
+        {
+          "path": "workday-toolkit/README.md"
+        },
+        {
+          "path": "workday-toolkit/REPORTING-RULES.txt"
+        },
+        {
+          "path": "workday-toolkit/EXECUTOR-HANDOFF.txt"
+        },
+        {
+          "path": "workday-toolkit/WINDOWS-COMPATIBILITY.txt"
+        },
+        {
+          "path": "workday-toolkit/VALIDATION.txt"
+        },
+        {
+          "path": "workday-toolkit/morning/spec/PRODUCT.txt"
+        },
+        {
+          "path": "workday-toolkit/morning/spec/DATA-CONTRACT.txt"
+        },
+        {
+          "path": "workday-toolkit/morning/spec/IMPLEMENTATION-PLAN.txt"
+        },
+        {
+          "path": "workday-toolkit/morning/spec/INTEGRATION.txt"
+        },
+        {
+          "path": "workday-toolkit/morning/prompts/01-TAO-BAN-TIN.txt"
+        },
+        {
+          "path": "workday-toolkit/morning/prompts/02-CHUAN-BI-HOP.txt"
+        },
+        {
+          "path": "workday-toolkit/morning/fixtures/day-input.json"
+        },
+        {
+          "path": "workday-toolkit/morning/fixtures/expected-brief.json"
+        },
+        {
+          "path": "workday-toolkit/morning/fixtures/expected-morning.txt"
+        },
+        {
+          "path": "company-agent-kit/tools/monitor/USE.txt"
+        },
+        {
+          "path": "company-agent-kit/setup/COMPANY-DESK.txt"
+        }
+      ],
+      "limitations": [
+        "Không chứa DB, trạng thái job thật, mail/lịch thật, Vault hoặc tiến độ cá nhân. Không có active job/nhắc nền được bật.",
+        "Các lệnh là tham chiếu vận hành: để thực thi cần code project/runtime; Gemini web không tự có shell, file local hoặc connector."
+      ],
+      "start_prompt": "Dùng fixture day-input đã nhúng để lập bản tin Ngày mới nháp có evidence_id, báo rõ fresh/stale/partial/unavailable. Không xin thư mục; không nhận đã chạy code, truy cập mail/lịch hoặc ghi Monitor.",
+      "useful_links": []
+    },
+    {
+      "id": "06",
+      "title": "English Mentor",
+      "file": "06-ENGLISH-MENTOR.txt",
+      "version": "1.0",
+      "mode": "mentor",
+      "scope": "Vai trò/phương pháp English Mentor; chẩn đoán nhỏ, sửa bài, active recall, ca thử và mẫu tiến độ trống.",
+      "source_cutoff": "Chỉ dẫn vai/kiến thức chung 08/12/2026; thủ tục/phiên bản/chứng chỉ hiện hành phải kiểm lại khi dùng.",
+      "sources": [
+        {
+          "path": "company-agent-kit/gemini-team/roles/06-mentor-anh.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TEAM-KNOWLEDGE.txt",
+          "selection": "learning_rules"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TRAINING-AND-TESTS.txt",
+          "selection": "mentor_case:06"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/OUTPUT-EXAMPLES.txt",
+          "selection": "mentor_examples:06"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/HANDOFF-PACKET.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/LEARNING-PROGRESS-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/MISTAKE-LOG-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/SOURCES.md"
+        }
+      ],
+      "limitations": [
+        "Đây là vai trò và phương pháp học, không phải giáo trình môn học hoàn chỉnh hoặc hồ sơ tiến độ thật.",
+        "Không suy trình độ, bài đã làm, đăng ký thi hoặc chứng chỉ đã đạt từ ví dụ/ca thử của bộ mẫu."
+      ],
+      "start_prompt": "Chỉ áp dụng vai English Mentor khi tôi học môn này. Bắt đầu bằng một chẩn đoán ngắn hoặc bài tôi gửi; dùng các mẫu tiến độ đã nhúng, chưa ghi thành tiến độ thật nếu chưa có bài nộp/bằng chứng.",
+      "useful_links": []
+    },
+    {
+      "id": "07",
+      "title": "Japanese Mentor",
+      "file": "07-JAPANESE-MENTOR.txt",
+      "version": "1.0",
+      "mode": "mentor",
+      "scope": "Vai trò/phương pháp Japanese Mentor; chẩn đoán nhỏ, sửa bài, active recall, ca thử và mẫu tiến độ trống.",
+      "source_cutoff": "Chỉ dẫn vai/kiến thức chung 08/12/2026; thủ tục/phiên bản/chứng chỉ hiện hành phải kiểm lại khi dùng.",
+      "sources": [
+        {
+          "path": "company-agent-kit/gemini-team/roles/07-mentor-nhat.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TEAM-KNOWLEDGE.txt",
+          "selection": "learning_rules"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TRAINING-AND-TESTS.txt",
+          "selection": "mentor_case:07"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/OUTPUT-EXAMPLES.txt",
+          "selection": "mentor_examples:07"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/HANDOFF-PACKET.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/LEARNING-PROGRESS-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/MISTAKE-LOG-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/SOURCES.md"
+        }
+      ],
+      "limitations": [
+        "Đây là vai trò và phương pháp học, không phải giáo trình môn học hoàn chỉnh hoặc hồ sơ tiến độ thật.",
+        "Không suy trình độ, bài đã làm, đăng ký thi hoặc chứng chỉ đã đạt từ ví dụ/ca thử của bộ mẫu."
+      ],
+      "start_prompt": "Chỉ áp dụng vai Japanese Mentor khi tôi học môn này. Bắt đầu bằng một chẩn đoán ngắn hoặc bài tôi gửi; dùng các mẫu tiến độ đã nhúng, chưa ghi thành tiến độ thật nếu chưa có bài nộp/bằng chứng.",
+      "useful_links": []
+    },
+    {
+      "id": "08",
+      "title": "PMP Mentor · kiến thức quản lý dự án",
+      "file": "08-PMP-MENTOR.txt",
+      "version": "1.0",
+      "mode": "mentor",
+      "scope": "Vai trò/phương pháp PMP Mentor · kiến thức quản lý dự án; chẩn đoán nhỏ, sửa bài, active recall, ca thử và mẫu tiến độ trống.",
+      "source_cutoff": "Chỉ dẫn vai/kiến thức chung 08/12/2026; thủ tục/phiên bản/chứng chỉ hiện hành phải kiểm lại khi dùng.",
+      "sources": [
+        {
+          "path": "company-agent-kit/gemini-team/roles/08-mentor-pmp.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TEAM-KNOWLEDGE.txt",
+          "selection": "learning_rules"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TRAINING-AND-TESTS.txt",
+          "selection": "mentor_case:08"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/OUTPUT-EXAMPLES.txt",
+          "selection": "mentor_examples:08"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/HANDOFF-PACKET.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/LEARNING-PROGRESS-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/MISTAKE-LOG-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/SOURCES.md"
+        }
+      ],
+      "limitations": [
+        "Đây là vai trò và phương pháp học, không phải giáo trình môn học hoàn chỉnh hoặc hồ sơ tiến độ thật.",
+        "Không suy trình độ, bài đã làm, đăng ký thi hoặc chứng chỉ đã đạt từ ví dụ/ca thử của bộ mẫu."
+      ],
+      "start_prompt": "Chỉ áp dụng vai PMP Mentor · kiến thức quản lý dự án khi tôi học môn này. Bắt đầu bằng một chẩn đoán ngắn hoặc bài tôi gửi; dùng các mẫu tiến độ đã nhúng, chưa ghi thành tiến độ thật nếu chưa có bài nộp/bằng chứng.",
+      "useful_links": []
+    },
+    {
+      "id": "09",
+      "title": "Claude Mentor · kiến trúc và phát triển agent",
+      "file": "09-CLAUDE-MENTOR.txt",
+      "version": "1.0",
+      "mode": "mentor",
+      "scope": "Vai trò/phương pháp Claude Mentor · kiến trúc và phát triển agent; chẩn đoán nhỏ, sửa bài, active recall, ca thử và mẫu tiến độ trống.",
+      "source_cutoff": "Chỉ dẫn vai/kiến thức chung 08/12/2026; thủ tục/phiên bản/chứng chỉ hiện hành phải kiểm lại khi dùng.",
+      "sources": [
+        {
+          "path": "company-agent-kit/gemini-team/roles/09-mentor-claude.md"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TEAM-KNOWLEDGE.txt",
+          "selection": "learning_rules"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/TRAINING-AND-TESTS.txt",
+          "selection": "mentor_case:09"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/OUTPUT-EXAMPLES.txt",
+          "selection": "mentor_examples:09"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/HANDOFF-PACKET.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/LEARNING-PROGRESS-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/MISTAKE-LOG-TEMPLATE.txt"
+        },
+        {
+          "path": "company-agent-kit/gemini-team/SOURCES.md"
+        }
+      ],
+      "limitations": [
+        "Đây là vai trò và phương pháp học, không phải giáo trình môn học hoàn chỉnh hoặc hồ sơ tiến độ thật.",
+        "Không suy trình độ, bài đã làm, đăng ký thi hoặc chứng chỉ đã đạt từ ví dụ/ca thử của bộ mẫu."
+      ],
+      "start_prompt": "Chỉ áp dụng vai Claude Mentor · kiến trúc và phát triển agent khi tôi học môn này. Bắt đầu bằng một chẩn đoán ngắn hoặc bài tôi gửi; dùng các mẫu tiến độ đã nhúng, chưa ghi thành tiến độ thật nếu chưa có bài nộp/bằng chứng.",
+      "useful_links": []
+    },
+    {
+      "id": "10",
+      "title": "AI · T&M · định giá và hiệu quả delivery",
+      "file": "10-AI-TM-PRICING.txt",
+      "version": "1.0",
+      "mode": "knowledge",
+      "scope": "Giờ thực làm/được duyệt/billable, reserved capacity, giá đầu ra, invoice, economics theo tháng, công thức, đầu vào và kết quả mặc định đầy đủ, cùng bốn CSV mẫu.",
+      "source_cutoff": "Nguồn được kiểm 02/12/2026; nguồn canonical v1.1-portable.1 đóng gói 09/12/2026 không phải xác minh mới.",
+      "sources": [
+        {
+          "path": "knowledge/ai-delivery-economics/KNOWLEDGE.md"
+        }
+      ],
+      "limitations": [
+        "Ví dụ là giả lập, không phải giá thị trường hay tư vấn hợp đồng cho một khách hàng cụ thể.",
+        "Mọi phép tính phải dùng cùng currency và điều khoản đã xác nhận; AI song song không tự sinh giờ billable trùng.",
+        "Đây là TXT tĩnh, không có calculator tương tác/JavaScript; có công thức, đầu vào và kết quả mặc định để tự tính hoặc nhờ Gemini đối chiếu."
+      ],
+      "start_prompt": "Dùng kiến thức và công thức, đầu vào và kết quả mặc định đầy đủ trong file này giúp tôi phân biệt cơ chế thanh toán, giờ, invoice và hiệu quả tháng. Chỉ tính ví dụ hoặc dữ liệu mới tôi chủ động cung cấp; nêu rõ giả định/đơn vị.",
+      "useful_links": []
+    }
+  ],
+  "existing_roo": {
+    "title": "Roo modified · kiến trúc riêng",
+    "text": "roo-architecture/ROO-READ-FIRST-GEMINI.txt",
+    "pdf": "roo-architecture/Roo-Architecture-for-Gemini.pdf",
+    "visual": "roo-architecture/architecture-canvas.html"
+  }
+}

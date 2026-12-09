@@ -2,12 +2,12 @@
 """Rebuild the fixed portable adapters (Python 3.9+, standard library only).
 
 Only Gemini Skills/HTML/read-first TXT, Copilot role adapters, demo-data.js
-and the Roo reference HTML/SVG visuals are generated here. Guides, knowledge HTML and manifests have separate owners.
+the Roo reference HTML/SVG visuals and topic reading packets are generated here. Guides, knowledge HTML and manifests have separate owners.
 """
 
 import sys
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # A bare version probe performs no source reads and loads no command graph.
 if __name__ == "__main__" and len(sys.argv) == 2 and sys.argv[1] in ("--version", "-v", "-V"):
@@ -26,6 +26,7 @@ import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, urlunsplit
 from roo_visuals import BASE as ROO_VISUAL_BASE, build_visual_exports
+from gemini_packets import build_packet_exports
 
 ROOT = Path(__file__).resolve().parents[1]
 GEMINI = "company-agent-kit/gemini-team"
@@ -433,6 +434,7 @@ def build_exports(root):
         + json.dumps(data, ensure_ascii=False, allow_nan=False) + ";\n"
     )
     exports.update(build_visual_exports(root))
+    exports.update(build_packet_exports(root))
     return {path: content.encode("utf-8") for path, content in sorted(exports.items())}
 
 

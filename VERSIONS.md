@@ -1,9 +1,11 @@
 # Danh mục phiên bản
 
-Cập nhật repo: **09/12/2026 — ưu tiên Skills và audit kiến trúc bản Roo modified đã cài**; thu gọn nguồn trùng ngày 08/12. Mỗi bộ có mục đích/phiên bản riêng; ngày đóng gói không tự là ngày kiểm lại mọi nguồn.
+Cập nhật repo: **09/12/2026 — đầu vào Gemini tự chứa theo chủ đề và kiến trúc Roo riêng**; thu gọn nguồn trùng ngày 08/12. Mỗi bộ có mục đích/phiên bản riêng; ngày đóng gói không tự là ngày kiểm lại mọi nguồn.
 
 | Bộ | Phiên bản và phạm vi | Điểm vào |
 |---|---|---|
+| Gemini một file theo chủ đề | v1.0;10 TXT tự chứa, chọn theo việc; không cần folder hoặc file phụ để hiểu nội dung | GEMINI-ONE-FILE-CATALOG.md |
+| AI/T&M Delivery Economics | Nguồn v1.1 kiểm02/12, bản portable.1 đóng gói09/12; ví dụ, công thức, calculator defaults và4CSV nhúng | knowledge/ai-delivery-economics/KNOWLEDGE.md |
 | Company Agent Kit | 1.5; một README, Monitor canonical, Desk/backend1.4.0 và adapter CLI | company-agent-kit/README.md |
 | Gemini Team | 1.2; 11 role (7 công việc + 4 mentor), Skill/HTML/TXT từ nguồn; hồ sơ học mẫu | company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md |
 | PM/SM Operations | 1.0; Outlook/Calendar/Teams, Sprint 2 tuần; catalog 22 mục/18 thiết yếu, chưa xác minh kết nối | company-agent-kit/pm-operations/START-HERE-PM.md |
