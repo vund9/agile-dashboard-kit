@@ -289,5 +289,141 @@
     "updated": "2026-11-12T09:30:06.382Z",
     "prompt_result_workspace_ids": "EXCLUDED",
     "not_a_heartbeat": true
-  }
+  },
+  "core_module_map": [
+    {
+      "id": "activation",
+      "label": "VS Code activation",
+      "module": "src/extension.ts",
+      "symbol": "iKs",
+      "bundle_line": 5478
+    },
+    {
+      "id": "context",
+      "label": "ContextProxy",
+      "module": "src/core/config/ContextProxy.ts",
+      "symbol": "H2",
+      "bundle_line": 3391
+    },
+    {
+      "id": "host",
+      "label": "ClineProvider",
+      "module": "src/core/webview/ClineProvider.ts",
+      "symbol": "op",
+      "bundle_line": 5402
+    },
+    {
+      "id": "webview",
+      "label": "Host xử lý message webview",
+      "module": "src/core/webview/webviewMessageHandler.ts",
+      "symbol": "RNi",
+      "bundle_line": 5402
+    },
+    {
+      "id": "modes",
+      "label": "CustomModesManager / resolver",
+      "module": "src/core/config/CustomModesManager.ts",
+      "symbol": "Gje",
+      "bundle_line": 4290
+    },
+    {
+      "id": "prompt",
+      "label": "System prompt builder",
+      "module": "src/core/prompts/system.ts",
+      "symbol": "RQs / UJe",
+      "bundle_line": [
+        4536,
+        4559
+      ]
+    },
+    {
+      "id": "task",
+      "label": "Task engine",
+      "module": "src/core/task/Task.ts",
+      "symbol": "J1e",
+      "bundle_line": 5379
+    },
+    {
+      "id": "filter",
+      "label": "Mode-aware tool filter",
+      "module": "src/core/prompts/tools/filter-tools-for-mode.ts",
+      "symbol": "uVt",
+      "bundle_line": 2729
+    },
+    {
+      "id": "execute",
+      "label": "Assistant tool execution",
+      "module": "src/core/assistant-message/presentAssistantMessage.ts",
+      "symbol": "Jw",
+      "bundle_line": [
+        5070,
+        5080
+      ]
+    },
+    {
+      "id": "history",
+      "label": "TaskHistoryStore",
+      "module": "src/core/task-persistence/TaskHistoryStore.ts",
+      "symbol": "M1e",
+      "bundle_line": 5244
+    },
+    {
+      "id": "checkpoint",
+      "label": "Per-task Git checkpoints",
+      "module": "src/core/checkpoints/RepoPerTaskCheckpointService.ts",
+      "symbol": "H1e",
+      "bundle_line": 5308
+    }
+  ],
+  "mode_resolution": {
+    "precedence": [
+      "project .roomodes",
+      "global custom_modes.yaml",
+      "built-in"
+    ],
+    "key": "slug",
+    "watcher": true,
+    "cache_ttl_seconds": 10,
+    "schema_fields": [
+      "slug",
+      "name",
+      "roleDefinition",
+      "whenToUse",
+      "description",
+      "customInstructions",
+      "groups",
+      "source"
+    ],
+    "model_provider_in_mode_schema": false,
+    "custom_mode_uses": "custom roleDefinition/customInstructions",
+    "builtin_mode_uses": "default or customModePrompts overrides",
+    "project_config_current_workspace": "NOT INSPECTED in this audit"
+  },
+  "mode_profile_mapping": {
+    "supported_in_code": true,
+    "module": "ClineProvider.handleModeSwitch",
+    "bundle_line": 5459,
+    "profile_lookup": "providerSettingsManager.getModeConfigId(mode)",
+    "lock_flag": "lockApiConfigAcrossModes",
+    "when_locked": "keep current API profile",
+    "mapping_exists": "activate mapped API profile",
+    "mapping_missing": "may associate current profile with mode",
+    "actual_per_mode_mapping": "NOT READ"
+  },
+  "task_persistence": {
+    "conversation_file": "api_conversation_history.json",
+    "ui_file": "ui_messages.json",
+    "history_file": "tasks/<id>/history_item.json",
+    "history_index": "_index.json",
+    "history_store": "cache/write lock/watcher/reconciliation",
+    "config_state": "ContextProxy wraps VS Code global state and secret storage",
+    "checkpoint": "Git shadow repository per task",
+    "runtime_success_today": "NOT TESTED"
+  },
+  "architecture_scope": "Roo core first. External receiver audit retained as optional integration evidence, not a core module.",
+  "frontend_modules": [
+    "webview-ui/src/components/chat/ChatView.tsx",
+    "webview-ui/src/context/ExtensionStateContext.tsx",
+    "webview-ui/src/utils/vscode.ts"
+  ]
 }

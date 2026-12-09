@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild the fixed portable adapters (Python 3.9+, standard library only).
 
-Only Gemini Skills/HTML/read-first TXT, Copilot role adapters and demo-data.js
-are generated here. Guides, knowledge HTML and manifests have separate owners.
+Only Gemini Skills/HTML/read-first TXT, Copilot role adapters, demo-data.js
+and the Roo reference HTML/SVG visuals are generated here. Guides, knowledge HTML and manifests have separate owners.
 """
 
 import sys
@@ -14,6 +14,9 @@ if __name__ == "__main__" and len(sys.argv) == 2 and sys.argv[1] in ("--version"
     print(VERSION)
     raise SystemExit(0)
 
+# Check mode must not create helper-module bytecode caches.
+sys.dont_write_bytecode = True
+
 import argparse
 import datetime
 import html
@@ -22,6 +25,7 @@ import posixpath
 import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, urlunsplit
+from roo_visuals import BASE as ROO_VISUAL_BASE, build_visual_exports
 
 ROOT = Path(__file__).resolve().parents[1]
 GEMINI = "company-agent-kit/gemini-team"
@@ -30,7 +34,7 @@ SETUP_CATALOG = "company-agent-kit/pm-operations/SETUP-CATALOG.json"
 REFERENCE_SOURCES = (
     ("BẮT ĐẦU VẬN HÀNH PM/SM", "company-agent-kit/pm-operations/START-HERE-PM.md"),
     ("NHỊP LÀM VIỆC PM/SM", "company-agent-kit/pm-operations/PM-CADENCE.md"),
-    ("ROO TRONG VS CODE: KIẾN TRÚC VÀ TRIỂN KHAI", "company-agent-kit/setup/ROO-VSCODE.md"),
+    ("ROO TRONG VS CODE: KIẾN TRÚC VÀ TRIỂN KHAI", "roo-architecture/README.md"),
 )
 HELP = (
     "rebuild_exports.py [--check | --write] [--format toon|json]; "
@@ -385,6 +389,8 @@ def build_exports(root):
             href = posixpath.relpath(relative, GEMINI)
             reference_links.append('<li><a href="' + html.escape(href, quote=True) + '">'
                                    + html.escape(title) + "</a></li>")
+    canvas_href = posixpath.relpath(ROO_VISUAL_BASE + "/architecture-canvas.html", GEMINI)
+    reference_links.append('<li><a href="' + canvas_href + '">CANVAS ROO OFFLINE — tải ZIP rồi mở HTML</a></li>')
     combined.append(render_setup_catalog(root))
     for index, entry in enumerate(catalog["roles"]):
         role = read_text(inside(gemini, entry["role_file"]))
@@ -426,6 +432,7 @@ def build_exports(root):
         "// Dữ liệu được tạo giả lập hoàn toàn. Không tải qua mạng.\nwindow.DEMO_DATA = "
         + json.dumps(data, ensure_ascii=False, allow_nan=False) + ";\n"
     )
+    exports.update(build_visual_exports(root))
     return {path: content.encode("utf-8") for path, content in sorted(exports.items())}
 
 

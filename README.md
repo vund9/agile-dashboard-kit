@@ -10,7 +10,7 @@ Bộ công cụ và kiến thức portable cho công việc, học tập và thi
 | Setup đội Gemini: 7 vai công việc và 4 mentor | [Gemini Team — 11 vai trò](company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md) |
 | Đưa một file cho Gemini đọc cấu trúc đội | [GEMINI-TEAM-READ-FIRST.txt](company-agent-kit/gemini-team/GEMINI-TEAM-READ-FIRST.txt) |
 | PowerShell Desk, Monitor và adapter Claude/Copilot | [Company Agent Kit](company-agent-kit/README.md) |
-| Roo modified đang cài: 7 mode, AIShop, bridge, request/event lifecycle | [Kiến trúc chi tiết từ code/cấu hình thực tế](company-agent-kit/setup/ROO-VSCODE.md) |
+| Roo modified đang cài: 7 mode, AIShop, bridge, request/event lifecycle | [Kiến trúc chi tiết từ code/cấu hình thực tế](roo-architecture/README.md) |
 | Học Agile và thiết kế dashboard | [Học với Gemini](START-HERE-GEMINI.md), [Knowledge](knowledge/README.md) |
 | Dùng dashboard web giả lập | [Hướng dẫn demo](dashboard/HUONG-DAN.txt) |
 | Bản tin Ngày mới và kiểm môi trường | [Workday Toolkit](workday-toolkit/README.md) |
@@ -20,6 +20,8 @@ Bộ công cụ và kiến thức portable cho công việc, học tập và thi
 Chọn **Code → Download ZIP**, giải nén **toàn bộ repo**. GitHub hiển thị source HTML; mở `dashboard/index.html`, `knowledge/index.html` hoặc `company-agent-kit/gemini-team/index.html` trong trình duyệt local để xem giao diện.
 
 HTML chạy offline, không cần server hay thư viện. Monitor/Desk cần Python3.9+; PowerShell dùng cách chạy được tổ chức cho phép. Với Gemini Skills, giải nén rồi import từng `SKILL.md`, không import nguyên ZIP toàn repo như một Skill.
+
+Xem Roo bằng hình: [sơ đồ khối](roo-architecture/architecture-overview.svg) và [canvas HTML offline](roo-architecture/architecture-canvas.html).
 
 Muốn bắt đầu đội trợ lý ngay: xem [sau khi tải ZIP và cách chọn vai](company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md#sau-khi-tải-zip-cài-một-lần-chọn-vai-khi-dùng). Cài/lưu các vai một lần trong Gemini; mỗi lượt chọn vai theo việc, không chạy tuần tự cả đội. Desk là công cụ theo dõi local riêng.
 

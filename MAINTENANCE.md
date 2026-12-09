@@ -13,6 +13,7 @@ Repo có các phần khác mục đích. Dọn bản chép giữa các phần; g
 | Vai Gemini | `company-agent-kit/gemini-team/roles/` và `ROLE-CATALOG.json` | Skill native, HTML có nút copy và TXT một file |
 | Demo dashboard | `dashboard/data.json` | `demo-data.js` để mở bằng file://, không dùng fetch |
 | PM/SM Operations | `company-agent-kit/pm-operations/` | Playbook, cadence, mẫu report, catalog và fixture giả lập |
+| Visual kiến trúc Roo | Evidence/mode JSON tại `roo-architecture/`; bố cục tại `tools/roo_visuals.py` | Canvas HTML offline, SVG và TXT một file cho Gemini được generator sinh; PDF được xuất/kiểm riêng; audit nguồn trong `roo-architecture/README.md` |
 
 Không sửa tay các adapter/export rồi để role nguồn khác nội dung. Từ root repo:
 

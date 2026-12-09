@@ -349,55 +349,62 @@ PM xác nhận ngày bắt đầu Sprint, ngày nghỉ, múi giờ, người tha
 === ROO TRONG VS CODE: KIẾN TRÚC VÀ TRIỂN KHAI ===
 # Kiến trúc bản Roo modified đang cài trong VS Code
 
+**Bộ kiến trúc v1.0 — tài liệu và hình độc lập về Roo.**
+
+**Đưa cho Gemini bằng một file:** dùng [ROO-READ-FIRST-GEMINI.txt](ROO-READ-FIRST-GEMINI.txt). File đã gộp toàn bộ nội dung core, hai custom mode và evidence cần đọc; không yêu cầu Gemini mở folder hoặc lần theo link. [Bản PDF có sơ đồ, 11 trang](Roo-Architecture-for-Gemini.pdf) cũng tự chứa để đọc/upload. Chỉ chọn một trong hai file cho Gemini.
+
 **Kiểm tra trực tiếp ngày 09/12/2026, giờ Việt Nam.** Nguồn là extension đã cài, source map, hai mode tùy chỉnh, cấu hình được phép đọc và code cầu nối. Không gửi request model, không giao task mới và không thay cấu hình máy trong lần kiểm tra này.
 
-Bản thực tế gồm **Roo Code 3.55.1 + provider AIShop có trong bundle + 2 custom modes + extension Qwen to Roo Handoff 0.1.2**. Roo có **5 mode có sẵn + 2 mode riêng = 7 mode**; cầu nối chỉ nhận **5 trong số đó**. Đây là một host Roo dùng nhiều chế độ làm việc, chưa phải bảy model hay bảy tiến trình độc lập.
+Bản được kiểm là **Roo Code 3.55.1**, có provider AIShop trong bundle và **5 mode có sẵn + 2 global custom mode đã đọc = 7 định nghĩa mode**. Cấu hình riêng của từng workspace chưa được quét trong lần này. Một mode thay đổi vai trò/chỉ dẫn và nhóm công cụ trong cùng host Roo; chưa phải bảy model hay bảy tiến trình độc lập. Extension Qwen handoff là tích hợp ngoài Roo, được tách vào [phụ lục](handoff-reference.md).
 
-Tài liệu này thay phần mô tả tổng quát trước đây tại cùng URL. [Snapshot cấu hình đã lọc và fingerprint](roo-reference/observed-architecture.json) · [Hai mode tham chiếu](roo-reference/custom-modes.example.json).
+Bộ này mô tả riêng Roo; luồng PM, Gemini và Monitor không phải thành phần core của nó. [Snapshot cấu hình đã lọc và fingerprint](observed-architecture.json) · [Hai mode tham chiếu](custom-modes.example.json).
 
-## 1. Các lớp tạo nên hệ thống
+![Sơ đồ khối nội bộ Roo: UI, mode, task engine, provider/model và công cụ](architecture-overview.svg)
+
+**Xem trực quan:** [Canvas HTML tương tác](architecture-canvas.html). Tải ZIP repo, giải nén rồi mở `roo-architecture/architecture-canvas.html`; bấm vào khối để xem chi tiết. Có bốn góc nhìn: nội bộ Roo, 7 mode, vòng công cụ và task cha/con. GitHub hiển thị source HTML; hình khối phía trên xem được trực tiếp trong tài liệu.
+
+Thư mục `roo-architecture` tự chứa tài liệu, dữ liệu tham chiếu và hình; có thể giữ riêng sau khi giải nén repo. Đọc/mở canvas không cần Python, PowerShell hoặc API key và không khởi chạy Roo. Các hình mô tả code/cấu hình kiểm ngày 09/12, không phải màn hình giám sát realtime.
+
+## 1. Bên trong Roo có những lớp nào?
 
 ```mermaid
 flowchart TD
-    U[Người dùng / bên chuẩn bị việc] --> B[Bionic hoặc Qwen — tùy đường giao việc]
-    U --> UI[Chat Roo trong VS Code]
-    B -. Sender chưa xác minh trong lần rà .-> Q[File ready trong thư mục handoff]
-    Q --> H[Qwen to Roo Handoff 0.1.2]
-    H --> A[API extension Roo]
-    UI --> R[Roo Task + mode + bối cảnh + approval]
-    A --> R
-    R --> P[Provider AIShop / OpenAI-compatible adapter]
-    P --> G[Gateway và model đã cấu hình]
-    G -->|Text / reasoning / tool call / usage| R
-    R --> T[File / terminal / webfetch / MCP nếu có]
-    T --> W[Workspace + test + artifact]
-    W --> R
-    R -->|Events và completion result| H
-    H --> S[File status và result]
-    S -. Phía nhận kết quả cần kiểm riêng .-> B
-    S -. Chưa có adapter tự động .-> M[Desk / Monitor của repo]
+    U[Người dùng trong VS Code] --> V[Webview: chat và chọn mode/model]
+    V --> E[Extension host Roo]
+    C[Mode + instructions + context] --> E
+    E --> T[Task engine và conversation]
+    T --> P[Provider AIShop / OpenAI-compatible]
+    P --> M[Gateway và model]
+    M -->|Text, reasoning, tool call, usage| T
+    T --> A[Tool router và approval]
+    A --> F[File / terminal / webfetch / MCP khi được cấu hình]
+    F -->|Tool result| T
+    T --> S[Task state, history và kết quả]
+    T -->|new_task| CH[Task con trong mode được chọn]
+    CH -->|completion summary| T
 ```
 
-Nếu không render Mermaid: **file ready → bridge → Roo → provider/model → công cụ → artifact → event/result → file status**. Bionic/Qwen là phía giao việc đã bàn trước đây; chưa tìm được sender trong phạm vi source lân cận đã rà, nên nhánh tự ghi/nhận file đó chưa được xác minh hiện tại. Người dùng cũng có thể giao trực tiếp trong chat Roo. Gemini Skills là nhánh phân tích/bàn giao khác, chưa có đường tự gọi Roo trong bộ này.
+Người dùng chọn mode; Roo xây chỉ dẫn/ngữ cảnh, gọi provider/model, kiểm quyền rồi chạy công cụ và đưa kết quả vào lượt tiếp theo. Khi giao subtask, host quản lý task cha/con; model chỉ đề nghị hành động.
 
-| Lớp | Trách nhiệm thực tế | Không được suy thêm |
+| Lớp | Vai trò | Cần phân biệt |
 |---|---|---|
-| VS Code | Chạy extension host, cung cấp workspace và trạng thái trust | Có VS Code chưa là Roo/bridge đã activate |
-| Roo Code | Ghép prompt/mode/context, gọi model, quản lý tool approval và task/subtask | Mode không tự là model hay container riêng |
-| Provider AIShop | Nối cấu hình model với API tương thích Chat Completions | Không tự bảo đảm mọi model/giao thức đều tương thích |
-| Gateway/model | Trả suy luận, yêu cầu gọi công cụ và usage theo dịch vụ | Không trực tiếp chạy lệnh trên máy chỉ từ một tool call |
-| Bridge | Nhận file yêu cầu, kiểm điều kiện, gọi API Roo, ghi trạng thái | Không tự gọi gateway, không phải bộ nhớ hay scheduler bền vững |
-| Workspace/artifact | Chứa đầu vào, thay đổi, test và kết quả | Có file đầu ra chưa tự đạt nghiệm thu |
-| Desk/Monitor | Công cụ local riêng của repo để theo dõi ledger/snapshot | Chưa subscribe event hay tự đếm chat/task Roo |
+| UI/webview | Chat, chọn mode/provider/model và hiển thị trạng thái | UI không tự thực thi shell hoặc gọi mọi nguồn |
+| Mode/prompt/context | Xác định vai trò, quy tắc và tool groups | Mode khác model; không phải container/sandbox riêng |
+| Task engine | Quản lý lượt hội thoại, tool loop và task cha/con | Có task không đồng nghĩa đang chạy nền liên tục |
+| Provider | Chuyển cấu hình/message/tools sang giao thức API | Provider có thể tùy biến; endpoint phải tương thích thật |
+| Gateway/model | Suy luận, text/tool call và usage | Không trực tiếp thao tác file trên máy |
+| Tool router/approval | Kiểm mode, quyền và lựa chọn phê duyệt | Có tên tool chưa có quyền thực hiện mọi hành động |
+| State/history/workspace | Lưu trạng thái, nội dung task và artifact theo host | Status/output chưa tự là bằng chứng nghiệm thu |
+
+Gemini Skills, PM playbook và Monitor không phải module core của Roo. [Phụ lục handoff](handoff-reference.md) chỉ giải thích một extension ngoài đang tích hợp vào Roo.
 
 ## 2. Bản modified được cấu thành và đóng gói ra sao?
 
-Hai extension được VS Code ghi nhận nguồn cài là **VSIX**:
+Roo được VS Code ghi nhận nguồn cài là **VSIX**:
 
 | Extension | ID | Phiên bản | Entrypoint |
 |---|---|---|---|
 | Roo Code | `RooVeterinaryInc.roo-cline` | `3.55.1` | `dist/extension.js` |
-| Qwen to Roo Handoff | `vu-local.qwen-roo-handoff` | `0.1.2` | `extension.js` |
 
 Manifest Roo vẫn trỏ repo upstream `RooCodeInc/Roo-Code`. Bản cài có bundle, webview và source maps; chưa có full source tree/build commit hoặc diff upstream được xác minh. Vì vậy **không gọi cả năm mode built-in là phần tự viết**, cũng chưa kết luận toàn bộ module AIShop là một patch riêng so với tag upstream. Người dùng xác nhận đây là bản modified; lần rà này mô tả các thành phần thực sự có trong bản đó.
 
@@ -409,7 +416,6 @@ flowchart LR
     F --> K
     K --> I[Cài vào VS Code]
     C[Custom mode config riêng của người dùng] --> I
-    H[Bridge extension riêng] --> I
 ```
 
 Manifest có script liên quan `esbuild.mjs`, `pnpm bundle --production`, `vsce package --no-dependencies`. Đây là dấu vết quy trình build được khai báo, **chưa phải bộ lệnh rebuild đã kiểm** trong thư mục extension đã cài. Source maps giúp truy module; không thay thế repo gốc, lockfile và toolchain đầy đủ.
@@ -420,32 +426,51 @@ Dấu vết module quan trọng:
 - Source map có `shared/tools.ts`: nhóm công cụ và công cụ dùng chung.
 - Source map có `packages/types/src/providers/aishop.ts` và UI `Aishop.tsx`.
 - Bundle có handler AIShop, router `case "aishop"` và OpenAI-compatible base class.
-- Bridge là extension độc lập, không phải một mode hoặc một model mới trong Roo.
+- Hai mode riêng được cấu hình bằng dữ liệu mode; việc thêm chúng không tự tạo model mới hoặc đòi một extension Roo riêng cho từng vai. Bridge bên ngoài được mô tả ở phụ lục.
 
-## 3. Bảy mode và vì sao cầu nối chỉ hiện năm lựa chọn
+## 3. Bảy mode: phần có sẵn và phần đã tùy chỉnh
 
-| Mode / slug | Nguồn | Nhóm công cụ trong định nghĩa | Bridge nhận? |
+| Mode / slug | Nguồn | Nhóm công cụ trong định nghĩa | Mục đích |
 |---|---|---|---|
-| Architect / `architect` | Built-in | `read`, sửa file `.md`, `mcp` | Có |
-| Code / `code` | Built-in | `read`, `edit`, `command`, `mcp` | Có |
-| Ask / `ask` | Built-in | `read`, `mcp` | Không |
-| Debug / `debug` | Built-in | `read`, `edit`, `command`, `mcp` | Có |
-| Orchestrator / `orchestrator` | Built-in | `groups: []`; vẫn có công cụ chung | Không |
-| Team Operations / `vu-team-ops` | Custom | `read` | Có |
-| Engineering Reviewer / `vu-reviewer` | Custom | `read` | Có |
+| Architect / `architect` | Built-in | `read`, sửa `.md`, `mcp` | Phân tích và thiết kế giải pháp |
+| Code / `code` | Built-in | `read`, `edit`, `command`, `mcp` | Triển khai và sửa code |
+| Ask / `ask` | Built-in | `read`, `mcp` | Giải thích và trả lời từ ngữ cảnh |
+| Debug / `debug` | Built-in | `read`, `edit`, `command`, `mcp` | Đặt giả thuyết, chẩn đoán và kiểm chứng |
+| Orchestrator / `orchestrator` | Built-in | `groups: []`; vẫn có công cụ chung | Chia việc và điều phối task con |
+| Team Operations / `vu-team-ops` | Custom | `read` | Tổng hợp trạng thái, phụ thuộc và handoff |
+| Engineering Reviewer / `vu-reviewer` | Custom | `read` | Review lỗi kỹ thuật có vị trí/bằng chứng |
 
 Hai custom mode nằm trong global settings `custom_modes.yaml` của extension; file hiện chứa đối tượng JSON hợp lệ dù tên có đuôi YAML. Có thêm bản mode trong state VS Code. Nội dung nghiệp vụ chính:
 
 - **Team Operations:** đọc dữ liệu trước khi tổng hợp trạng thái/phụ thuộc/handoff; không bịa owner, tiến độ hoặc deadline; trả nguồn khi nhận subtask.
 - **Engineering Reviewer:** báo lỗi có thể hành động, vị trí/tác động; phân biệt quan sát/giả định; chú ý coroutine, lifecycle và test khi liên quan.
 
-[File mode tham chiếu](roo-reference/custom-modes.example.json) giữ slug, nhóm công cụ và chỉ dẫn, chỉ bỏ tên hiển thị cá nhân. Đây là ví dụ để kiểm/nhập theo phiên bản Roo, không tự thay global settings hoặc coi là đã import ở máy công ty.
+[File mode tham chiếu](custom-modes.example.json) giữ slug, nhóm công cụ và chỉ dẫn, chỉ bỏ tên hiển thị cá nhân. Đây là ví dụ để kiểm/nhập theo phiên bản Roo, không tự thay global settings hoặc coi là đã import ở máy công ty.
+
+### Mode được tạo và ưu tiên theo thứ tự nào?
+
+`CustomModesManager` và resolver merge theo `slug`: **project `.roomodes` → global `custom_modes.yaml` → built-in**. Project cùng slug thắng global; custom cùng slug có thể thay built-in. Có file watcher và cache mode 10 giây. Không thấy project config trong phạm vi đã đọc không có nghĩa mọi workspace đều không có override.
+
+Schema mode có `slug`, `name`, `roleDefinition`, `whenToUse`, `description`, `customInstructions`, `groups`, `source`:
+
+- Name/description/whenToUse giúp UI và điều phối chọn mode.
+- Role/custom instructions thay chỉ dẫn của mode.
+- Groups/fileRegex thay bộ công cụ và giới hạn tương ứng.
+- Built-in có thể được thay role/instructions qua `customModePrompts`; custom dùng definition của chính nó.
+
+Thêm một mode tùy chỉnh là tạo cấu hình cho host resolve; không cần tạo mô hình AI mới. Schema mode không trực tiếp chứa model/provider.
 
 ### Mode chọn quyền làm việc, không tự chọn model riêng
 
 Cấu hình lưu được quan sát: mode `vu-team-ops`, provider `aishop`, profile `default`, model field `x-ai/grok-4.5`, reasoning `medium`. Metadata profile có model ID ngắn `grok-4.5`; không âm thầm coi mọi lớp metadata là cùng một chuỗi request. Đây là **cấu hình được lưu**, chưa phải capture request đang chạy hôm nay.
 
-Các mode dùng chung host/provider theo cấu hình được chọn; chưa có bằng chứng mỗi mode được gắn một model khác. Muốn routing model riêng phải xác nhận tính năng và mapping thật của bản đang dùng.
+Các mode dùng chung **host Roo**. Mode schema không chứa trường model/provider; tuy nhiên code `ClineProvider.handleModeSwitch()` có lớp mapping **mode → API profile** riêng:
+
+- Nếu `lockApiConfigAcrossModes=true`, giữ profile đang dùng.
+- Nếu có `getModeConfigId(mode)`, kích hoạt profile đã map.
+- Nếu chưa có mapping, có thể gắn profile hiện tại với mode.
+
+Vì vậy đổi mode **không luôn đổi model**, và cũng không thể nói mọi mode luôn chung model. Lần rà này chưa đọc mapping/profile secrets theo từng mode; chỉ xác nhận cơ chế trong code và các trường state công khai nêu trên.
 
 ### Nhóm công cụ và công cụ chung
 
@@ -457,7 +482,7 @@ Các mode dùng chung host/provider theo cấu hình được chọn; chưa có 
 | `mcp` | `use_mcp_tool`, `access_mcp_resource` |
 | Dùng chung | Hỏi, hoàn tất, `switch_mode`, `new_task`, todo, slash command, `skill` |
 
-Do có `switch_mode`/`new_task`, một mode `read` **không phải sandbox chỉ đọc cho toàn quy trình**. Khi đổi/giao việc, mode và approval của công cụ kế tiếp vẫn áp dụng; không được suy chuyển mode tự bỏ qua mọi quyền ghi. Tool `skill` của Roo cũng chưa chứng minh tương thích trực tiếp với file native Skill Gemini.
+Do có `switch_mode`/`new_task`, một mode `read` **không phải sandbox chỉ đọc cho toàn quy trình**. Khi đổi/giao việc, mode và approval của công cụ kế tiếp vẫn áp dụng; không được suy chuyển mode tự bỏ qua mọi quyền ghi. Tool `skill` tuân theo cơ chế/schema của host Roo; không chỉ dựa tên file để kết luận đã nạp được một kỹ năng.
 
 ## 4. Provider AIShop và luồng request/response
 
@@ -519,7 +544,7 @@ sequenceDiagram
 2. Module có known override cho `x-ai/grok-4.5`, gồm context 500K, output 65.536 và reasoning low/medium/high.
 3. Cached custom model info trong state được đọc có context 128.000, `maxTokens: -1`, input/output price `0`.
 
-Các lớp này **không khớp hoàn toàn**. Chưa chạy request trong lần rà nên chưa kết luận metadata nào được resolve cuối cùng cho một phiên. Adapter tính `totalCost` từ metadata đơn giá qua hàm xử lý usage; đây không phải số tiền invoice đã được gateway xác nhận. Giá `0` không chứng minh dùng miễn phí; context override không chứng minh giới hạn thực của gateway. Quota, giá và invoice phải kiểm bằng dịch vụ/tài khoản đúng môi trường. Tên “Carbon” người dùng nhắc ở Gemini chưa có mapping trong cấu hình Roo được kiểm.
+Các lớp này **không khớp hoàn toàn**. Chưa chạy request trong lần rà nên chưa kết luận metadata nào được resolve cuối cùng cho một phiên. Adapter tính `totalCost` từ metadata đơn giá qua hàm xử lý usage; đây không phải số tiền invoice đã được gateway xác nhận. Giá `0` không chứng minh dùng miễn phí; context override không chứng minh giới hạn thực của gateway. Quota, giá và invoice phải kiểm bằng dịch vụ/tài khoản đúng môi trường.
 
 ## 5. Orchestrator và task cha/con thực sự làm gì?
 
@@ -538,7 +563,7 @@ sequenceDiagram
     P->>P: Kiểm/tổng hợp kết quả
 ```
 
-Có cơ chế parent/subtask trong code, nhưng chưa kiểm một phiên delegation mới hôm nay. Không nhận child tự có toàn bộ chat của parent hoặc các sibling; ngữ cảnh phải được truyền. **Gemini chọn nhiều Skills** là kết hợp chỉ dẫn trong chat; **Roo Orchestrator** là host có công cụ tạo task con — hai cơ chế khác nhau.
+Có cơ chế parent/subtask trong code, nhưng chưa kiểm một phiên delegation mới hôm nay. Không nhận child tự có toàn bộ chat của parent hoặc các sibling; ngữ cảnh phải được truyền. Roo Orchestrator dùng công cụ tạo task con của host để điều phối từng phần việc.
 
 ## 6. Approval thực tế được lưu
 
@@ -559,124 +584,72 @@ Trong nhánh `fetchUrl`, code dùng cờ execute theo đường riêng; không l
 
 State còn bật checkpoints và auto-condense; giá trị condense được lưu là 100%. Đây chỉ là cấu hình, chưa đo hiệu quả nén hay tiết kiệm token. Không tự sửa cờ, chi phí cap hoặc quyền trong lần điều tra này.
 
-## 7. Cầu nối Bionic/Qwen → Roo
+## 7. UI, prompt, task engine và nơi lưu dữ liệu
 
-Bridge không chứa API gateway client hay khóa; nó gọi API của extension Roo trong VS Code. Nó activate ở `onStartupFinished`, chưa đăng ký command/menu/settings riêng. Thư mục handoff dùng `os.homedir()` cộng `Library/Application Support/Bionic-Roo`: **đường hiện tại thiên về macOS, chưa phải cấu hình portable Windows**.
+### Activation và đường UI → host
 
-Bridge scan mỗi **5.000 ms**, một lượt xử lý tối đa một request. Nó yêu cầu workspace trusted, đúng một workspace `file`, realpath workspace khớp yêu cầu; mode nằm trong whitelist. Profile phải tên `default` và provider phải `aishop`.
+Manifest có `onLanguage` và `onStartupFinished`, entrypoint `dist/extension.js`, sidebar `roo-cline.SidebarProvider`. `activate()` tạo output channel, lấy `ContextProxy`, tạo `ClineProvider`, đăng ký webview và các command/URI integration.
 
-Claim dùng hardlink độc quyền từ `.ready.json` sang `.claimed.json` rồi xóa ready; có file tạm và rename khi ghi status. Thư mục mới dùng mode 0700, file tạm 0600. Các quyền này của code trên nền tảng hỗ trợ, chưa được kiểm tương đương trên Windows.
+Frontend React được xác định qua `ChatView.tsx`, `ExtensionStateContext.tsx` và `utils/vscode.ts` trong `webview-ui/src/`; `webviewMessageHandler.ts` là handler phía extension host.
 
-### Hợp đồng file yêu cầu
+Webview React dùng `acquireVsCodeApi()`/`postMessage`. `ExtensionStateContext.tsx` nhận message state và gửi `webviewDidLaunch`; `ChatView.tsx` gửi các message như `newTask`, `askResponse`, `cancelTask`, `mode`. Host nhận qua `onDidReceiveMessage → webviewMessageHandler`, trả lại bằng `postMessageToWebview`. UI không trực tiếp gọi model hay thực thi shell.
 
-Ví dụ mô tả protocol, không phải dữ liệu/task thật:
+### Prompt và bộ lọc công cụ
 
-```json
-{
-  "workspace": "<canonical-workspace-realpath>",
-  "mode": "vu-team-ops",
-  "prompt": "<yêu cầu có scope và acceptance>"
-}
-```
+`Task.getSystemPrompt()` lấy mode/customModes/customModePrompts, global instructions, language, rule/ignore options, MCP và model info. Builder ghép role, hướng dẫn công cụ, capabilities/rules, system info, modes, objective/engineering sections, Skills và custom instructions.
 
-Tên file được chấp nhận theo regex `^[a-f0-9-]{36}\.ready\.json$`: 36 ký tự hex thường/dấu gạch, **chưa kiểm UUID đúng cấu trúc**. ID trong nội dung JSON không được đọc/đối chiếu với filename. `workspace` cần bằng realpath; `mode` thuộc whitelist; `prompt` là string không rỗng sau trim. Extra fields bị bỏ qua. Chưa có giới hạn kích thước file/prompt hoặc guard JSON object khác null.
+Mode rules có thư mục `rules-<slug>` và fallback `.roorules-<slug>`/`.clinerules-<slug>` theo logic/options. Đây là cơ chế đọc rule của host; lần rà không quét mọi file rule trong mọi workspace.
 
-Thứ tự đáng chú ý: kiểm trust/workspace và đọc/khớp workspace trước claim; sau claim, lỗi mode/profile/task đang mở có thể chuyển thành `needs_attention`. Một request khác workspace không được coi là task đã dispatch.
+Công cụ được kiểm **hai lớp**: trước request, lọc theo mode/common tools/model customization/disabled tools/feature availability; khi thực thi, kiểm lại mode/disabled tool/fileRegex và approval của handler. Prompt không phải lớp quyền duy nhất.
 
-### API mà bridge gọi
+### Vòng đời task trong host
 
-- Tìm extension `RooVeterinaryInc.roo-cline`, gọi `activate()`.
-- Đăng ký/gỡ listener bằng `on` / `removeListener`.
-- Đọc `getActiveProfile()`, `getProfileEntry(profile)?.apiProvider`.
-- Kiểm `getCurrentTaskStack()`; chỉ nhận trường hợp rỗng hoặc trạng thái own-completed phù hợp trong map RAM.
-- Gọi `startNewTask({text: prompt, configuration: {mode}, newTab: false})`.
-- Không gọi clear/resume/cancel API; không có command riêng cho người dùng để điều khiển lifecycle.
+`initiateTaskLoop → recursivelyMakeClineRequests` xử lý mentions/environment, lưu conversation/UI state, rồi `attemptApiRequest()` chuẩn bị system prompt, quản lý context/token và tool schema. Stream text/reasoning/native tool calls đi qua `presentAssistantMessage`; tool result được đưa vào lượt request tiếp. Code có các đường abort/retry/condense/completion, không có nghĩa mọi đường đã được thử hôm nay.
 
-### State machine của receiver
+`new_task` tạo task con qua host; `attempt_completion` và `reopenParentFromDelegation` đưa summary về task cha. Parent/subtask của Roo khác lifecycle file status của extension receiver ngoài; [phụ lục](handoff-reference.md) giải thích riêng receiver đó.
 
-```mermaid
-stateDiagram-v2
-    [*] --> ready
-    ready --> claimed: Hardlink claim thành công
-    ready --> ready: Lỗi trước claim chưa được quarantine
-    claimed --> needs_attention: Sai mode/profile hoặc task đang mở
-    claimed --> dispatching: Qua điều kiện
-    dispatching --> running: startNewTask trả task ID
-    dispatching --> needs_attention: Dispatch phát sinh lỗi
-    running --> running: completion_result chỉ thêm result
-    running --> completed: taskCompleted
-    running --> aborted: taskAborted
-```
+### Persistence và checkpoint
 
-Status schema thay đổi theo nhánh, không phải mọi file đều đủ cùng cột:
-
-| Nhánh | Trường được ghi |
-|---|---|
-| `dispatching` | `status`, `workspace` |
-| `running` | `taskId`, `status`, `mode`, `workspace`, `updated` ISO |
-| `completion_result` | Thêm `result`, cập nhật `updated`, giữ status |
-| `completed` / `aborted` | Đổi status/cập nhật thời điểm, giữ trường đang có |
-| `needs_attention` | `status`, `detail` |
-
-`updated` chỉ được ghi khi có thao tác/event, **không phải heartbeat**. `jobs` lưu trong RAM, không phải job store bền vững.
-
-### Provenance receiver và phần sender còn thiếu
-
-Đã tìm được VSIX receiver 0.1.2 cũ: **2.822 byte**, SHA256 `bfccb55cdbf32f3c21152891d73e90a068f874f5e732f7715e1dddd3ad0c6ad7`. `extension.js` trong VSIX, source cạnh archive và bản đang cài **giống nguyên byte**. `package.json` bản cài chỉ thêm `__metadata`; manifest VSIX cũng khai báo 0.1.2.
-
-Điều này tái hiện đúng **receiver** đang cài; không chứng minh đã có đầy đủ sender Bionic/Qwen. Tìm có phạm vi trong output gốc và script work lân cận chưa thấy writer tạo `.ready.json`; không kết luận sender không tồn tại ở nơi khác. Lần rà không khởi chạy Bionic, không tạo queue request và không đọc prompt/result riêng.
-
-## 8. Trạng thái, artifact và Monitor
-
-Roo có API/event lifecycle riêng; bridge nghe message, taskCompleted và taskAborted. Message `completion_result` ghi phần result nhưng **không tự đặt completed**; completed phụ thuộc event riêng. Có output nhưng nhãn running chưa đủ kết luận lỗi model.
-
-Trong thư mục handoff được kiểm, có 0 ready, 1 claimed và 1 status; status lưu `running`, có result, cập nhật cuối **12/11/2026 16:30 giờ Việt Nam**. Không đọc nội dung prompt/result hay đưa ID/workspace thật vào repo. Đây là file lịch sử, không xác nhận task đang chạy hôm nay.
-
-Bridge hiện không có adapter Roo → Monitor. Cách dùng tạm là ghi task/acceptance/artifact vào ledger theo quy trình được giao. Một tích hợp sau này cần task ID, parent/child, event timestamp, lưu bền vững, chống trùng và đối soát sau crash; chưa triển khai trong bộ này.
-
-## 9. Giới hạn đã xác định từ code
-
-| Phát hiện | Bằng chứng/mức chắc chắn | Tác động |
+| Dữ liệu | Module/cách lưu được xác định | Không đồng nhất với |
 |---|---|---|
-| Mapping job nằm trong RAM | Quan sát code `jobs` | Restart mất mapping; claimed không được scan lại để phục hồi |
-| Không có heartbeat/timeout/reconciliation | Quan sát receiver | Nhãn running cũ không được tự đối soát |
-| Roo đang bận → needs_attention, không tự retry | Quan sát nhánh task stack | Đây chưa phải hàng đợi chờ được phục hồi tự động |
-| JSON hợp lệ `null` gây truy cập `req.workspace` trước claim/inner catch | Lỗi static thấy trong code, chưa tái hiện runtime | File ready có thể lặp lỗi và chặn các request đứng sau; chưa có quarantine |
-| Event có thể đến trước lúc đăng ký job sau dispatch | Rủi ro từ thứ tự `await startNewTask` rồi `jobs.set` | Có khả năng bỏ sót event sớm; chưa tái hiện runtime |
-| Mode read vẫn có switch/subtask | Quan sát tool chung + approval | Cần xét toàn workflow và công cụ của mode kế tiếp |
-| Metadata model khác nhau giữa các lớp | Quan sát bundle và state | Không dùng cached context/price làm cam kết thật |
-| Queue path/provider/profile cố định | Quan sát receiver | Chưa copy sang công ty/Windows là chạy được |
-| Bộ cài/source maps chưa có full source tree/tag diff | Giới hạn điều tra | Chưa thể tuyên bố rebuild được nguyên binary từ repo bàn giao |
+| Cấu hình/state/secret | `ContextProxy` bọc VS Code global state và secret storage | Model tự học hoặc bộ nhớ chung mọi ứng dụng |
+| Conversation cho API | `api_conversation_history.json` theo task | Toàn bộ UI/chat history |
+| Message UI | `ui_messages.json` theo task | Invoice hay nghiệm thu |
+| Task history | `TaskHistoryStore`: `tasks/<id>/history_item.json`, index `_index.json`, cache/write lock/watcher/reconciliation | File status của bridge ngoài |
+| Checkpoint | Git shadow repository theo task qua `RepoPerTaskCheckpointService` | Chat history, commit người dùng hoặc tiêu chí DONE |
 
-Phần này ghi nhận hiện trạng; chưa sửa bridge hay đổi quyền/model. Không coi rủi ro static đã được chứng minh xảy ra trong mọi phiên.
+Có code lưu checkpoint trước một số thao tác sửa/giao việc; chưa kiểm thành công checkpoint trong phiên mới hôm nay. Lần audit không đọc task history body hoặc secret storage.
 
-## 10. Mang kiến trúc sang máy công ty
+## 8. Tái lập Roo tại môi trường khác
 
-1. **Skills ở Gemini:** import/lưu vai cần dùng; chọn theo task. Chưa có bridge tự gọi Roo từ chat web.
-2. **Roo trong VS Code:** kiểm extension/fork được duyệt, provider/model ID, quyền và giao thức thật. Gói Gemini web không tự cấp API/quota cho Roo.
-3. **Modes:** đối chiếu mode có sẵn và tạo custom modes từ mẫu nếu phù hợp. Giữ các slug bridge cần hoặc sửa mapping có kiểm; chưa import ví dụ trong gói là chưa cài.
-4. **Bridge:** cần source/version phù hợp API Roo, queue path theo nền tảng, profile/provider mapping, lifecycle bền vững. Bản receiver đang cài không phải launcher Windows đã đóng gói trong repo này.
-5. **Bài thử:** đọc fixture → tạo một artifact được phép → test/readback → thử subtask → thử event hoàn tất → thử khởi động lại giữa chừng. Dùng repo giả lập; kiểm token/cost thực nếu gọi dịch vụ.
-6. **Monitor:** chỉ ghi VERIFIED sau khi nhận đúng event/result/acceptance và có bằng chứng. Hiện chưa có event adapter, không tự tăng số agent đang chạy.
+1. Xác nhận đúng VS Code/Roo build được phép dùng, version và nguồn package. Full source tree/build commit của bản modified chưa được xác minh nên chưa nhận có thể rebuild nguyên binary từ bộ này.
+2. Cấu hình provider/model ID và xác thực trong nơi lưu secret của môi trường đích. Có model trong ứng dụng web chưa tự cấp API/quota cho Roo.
+3. Dùng năm mode built-in, rồi kiểm/nhập hai [custom modes tham chiếu](custom-modes.example.json) nếu phù hợp. Xác nhận precedence global/project trước khi đổi.
+4. Thử repo giả lập: đọc fixture → tạo một artifact được phép → chạy test/readback → thử subtask và nhận summary về parent. Chưa làm phép thử thì giữ CHƯA XÁC MINH.
+5. Kiểm tool groups, approval, shell allowlist, MCP server và metadata model bằng công cụ thật của build. Không chép toàn bộ quyền/profile của máy khác.
+6. Muốn nối bên giao việc bên ngoài, xem [phụ lục handoff](handoff-reference.md); đây là bước riêng, không phải điều kiện để dùng Roo trực tiếp trong VS Code.
 
-Bộ public có tài liệu, ví dụ mode và evidence đã lọc. **Không chứa VSIX đã sửa, full provider source, secret profile hay source extension bridge để cài lại nguyên hệ thống.** Tài liệu kiến trúc không thay gói deploy/rebuild; phần nào chưa có được ghi đúng ở trên.
+Bộ này có tài liệu, canvas/sơ đồ, ví dụ mode và evidence đã lọc; không chứa full provider source, VSIX, secret profile hay task thật. Nó mô tả kiến trúc đã kiểm, chưa phải installer tự tái tạo toàn bộ bản modified.
 
-## 11. Nguồn, vị trí mã và cách kiểm lại
+## 9. Nguồn, vị trí mã và cách kiểm lại
 
-Fingerprint chính: Roo bundle SHA256 `dea080222e73cc34752a7d1a19c68ceee0fc6bb396edfb0e9dbceac957f6df73`; bridge source SHA256 `ac84c2b36cc4a8c3726e5acc5cb5a50d7417d465482c7a71c40cf2838568f6a6`. [Evidence đầy đủ đã lọc](roo-reference/observed-architecture.json).
+Fingerprint chính của Roo bundle: SHA256 `dea080222e73cc34752a7d1a19c68ceee0fc6bb396edfb0e9dbceac957f6df73`. Fingerprint extension ngoài nằm trong phụ lục/evidence. [Evidence đầy đủ đã lọc](observed-architecture.json).
 
-| Mã được đọc | Vị trí/symbol trong đúng bản được fingerprint |
-|---|---|
-| Mode built-in | Webview source map: `packages/types/src/mode.ts`, dòng 168–227 |
-| Tool groups/common tools | Source map: `shared/tools.ts`, dòng 307–337 |
-| AIShop handler | `dist/extension.js`, dòng 3853; marker `var hV=class extends yT`; char 13.986.100 |
-| Provider router | Bundle dòng 4287; `case"aishop":return new hV(r)`; char 14.965.848 |
-| OpenAI-compatible base | Bundle dòng 3853; `var yT=class`; char 13.980.743 |
-| New task / switch mode | Bundle dòng 5017 / 5015; `new_task`, `switch_mode` |
-| Approval | Bundle dòng 5378; `JEi`, command checker `jEi` |
-| Parent restore | Bundle dòng 5459; `reopenParentFromDelegation` |
-| Bridge receiver | Extension bridge `extension.js`, dòng 1–88; manifest `package.json` |
-| Custom modes / selected state | Roo settings `custom_modes.yaml` và selected non-secret state fields của VS Code |
+| Khối core | Module gốc trong source map | Symbol / dòng bundle |
+|---|---|---|
+| VS Code activation | `src/extension.ts` | `iKs` / 5478 |
+| ContextProxy | `src/core/config/ContextProxy.ts` | `H2` / 3391 |
+| ClineProvider | `src/core/webview/ClineProvider.ts` | `op` / 5402 |
+| Host xử lý message webview | `src/core/webview/webviewMessageHandler.ts` | `RNi` / 5402 |
+| CustomModesManager / resolver | `src/core/config/CustomModesManager.ts` | `Gje` / 4290 |
+| System prompt builder | `src/core/prompts/system.ts` | `RQs / UJe` / [4536, 4559] |
+| Task engine | `src/core/task/Task.ts` | `J1e` / 5379 |
+| Mode-aware tool filter | `src/core/prompts/tools/filter-tools-for-mode.ts` | `uVt` / 2729 |
+| Assistant tool execution | `src/core/assistant-message/presentAssistantMessage.ts` | `Jw` / [5070, 5080] |
+| TaskHistoryStore | `src/core/task-persistence/TaskHistoryStore.ts` | `M1e` / 5244 |
+| Per-task Git checkpoints | `src/core/checkpoints/RepoPerTaskCheckpointService.ts` | `H1e` / 5308 |
+| Provider AIShop | Handler/router/OpenAI-compatible base | dòng 3853/4287; `hV`, `yT` |
+| Mode/tool definitions | `packages/types/src/mode.ts`, `shared/tools.ts` | dòng source 168–227 / 307–337 |
 
 Các line/offset trên chỉ áp dụng đúng bundle có SHA đó; không dùng để kết luận bản khác giống hệt. Raw state DB, API key, task prompt/result, đường dẫn máy cá nhân và dữ liệu dự án không được phát hành.
 

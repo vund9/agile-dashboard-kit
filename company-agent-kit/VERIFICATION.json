@@ -2,14 +2,14 @@
   "version": "1.5",
   "date": "2026-12-08",
   "scope": "source validation, not an archive hash or deployment attestation",
-  "manifest_entries": 83,
+  "manifest_entries": 81,
   "manifest_excludes": [
     "SOURCE-MANIFEST.json",
     "VERIFICATION.json",
     "private/runtime files"
   ],
   "tests": {
-    "export_tests": 19,
+    "export_tests": 24,
     "desk_ops_tests": 35,
     "shared_monitor_integration_cases": 3,
     "morning_reference_tests": 19,
@@ -71,5 +71,23 @@
     "live_task_dispatch": "NOT RUN",
     "sender": "Not identified in bounded adjacent source search",
     "private_material": "No API secrets, full state, request/result bodies or original machine paths published"
+  },
+  "roo_visuals": {
+    "date": "2026-12-09",
+    "scope": "Offline selectable block diagrams and static SVG",
+    "runtime_status": "Architecture snapshot only; not live monitoring",
+    "standalone_module": "../roo-architecture",
+    "browser_check_receipt": "Recorded in delivery receipt outside repository"
+  },
+  "single_file_roo_handoff": {
+    "date": "2026-12-09",
+    "text": "../roo-architecture/ROO-READ-FIRST-GEMINI.txt",
+    "text_scope": "Core README, custom modes and filtered Roo-only evidence; no relative attachment dependency",
+    "PDF": "../roo-architecture/Roo-Architecture-for-Gemini.pdf",
+    "pdf_pages": 11,
+    "pdf_validation_checks": 17,
+    "pdf_source_reading": "Rendered and inspected every page; embedded fonts and text extraction verified",
+    "use": "Upload exactly one file to Gemini; folder traversal not required",
+    "native_gemini_upload": "NOT TESTED on company account"
   }
 }

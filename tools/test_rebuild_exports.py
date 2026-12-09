@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -59,16 +60,22 @@ class RebuildExportsTests(unittest.TestCase):
                 destination = self.root / "company-agent-kit/pm-operations" / name
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, destination)
-        roo = Path("company-agent-kit/setup/ROO-VSCODE.md")
-        (self.root / roo).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(REPO / roo, self.root / roo)
+        for name in ("README.md", "handoff-reference.md"):
+            roo = Path("roo-architecture") / name
+            (self.root / roo).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(REPO / roo, self.root / roo)
+        visual_base = Path("roo-architecture")
+        (self.root / visual_base).mkdir(parents=True, exist_ok=True)
+        for name in ("observed-architecture.json", "custom-modes.example.json"):
+            shutil.copy2(REPO / visual_base / name, self.root / visual_base / name)
         (self.root / "tools").mkdir()
-        shutil.copy2(REPO / "tools/rebuild_exports.py", self.root / "tools/rebuild_exports.py")
+        for name in ("rebuild_exports.py", "roo_visuals.py"):
+            shutil.copy2(REPO / "tools" / name, self.root / "tools" / name)
         (self.root / "dashboard").mkdir()
         for name in ("data.json", "demo-data.js"):
             shutil.copy2(REPO / "dashboard" / name, self.root / "dashboard" / name)
         self.catalog = json.loads((self.root / GEMINI / "ROLE-CATALOG.json").read_text(encoding="utf-8"))
-        self.expected_exports = len(self.catalog["roles"]) + 6
+        self.expected_exports = len(self.catalog["roles"]) + 9
         self.invoke("--write", expect=0)
 
     def invoke(self, *args, expect=0):
@@ -259,23 +266,126 @@ class RebuildExportsTests(unittest.TestCase):
         self.assertEqual(self.invoke("--check")["changed"], 0)
 
     def test_roo_architecture_is_derived_from_the_canonical_reference(self):
-        path = self.root / "company-agent-kit/setup/ROO-VSCODE.md"
+        path = self.root / "roo-architecture/README.md"
         source = path.read_text(encoding="utf-8")
         combined = (self.root / GEMINI / "GEMINI-TEAM-READ-FIRST.txt").read_text(encoding="utf-8")
         page = (self.root / GEMINI / "index.html").read_text(encoding="utf-8")
         self.assertIn(source, combined)
-        self.assertIn('href="../setup/ROO-VSCODE.md"', page)
-        self.assertIn("Model là bộ máy suy luận; Roo là host cấp và chạy công cụ.", combined)
-        self.append("company-agent-kit/setup/ROO-VSCODE.md", "\nCanonical Roo architecture update fixture.\n")
+        self.assertIn('href="../../roo-architecture/README.md"', page)
+        self.append("roo-architecture/README.md", "\nCanonical Roo architecture update fixture.\n")
         before = self.snapshot()
         report = self.invoke("--check", expect=1)
-        self.assertEqual(report["changed"], 1)
-        self.assertEqual(report["files"][0]["path"], (GEMINI / "GEMINI-TEAM-READ-FIRST.txt").as_posix())
+        self.assertEqual(report["changed"], 2)
+        self.assertEqual({item["path"] for item in report["files"]}, {
+            (GEMINI / "GEMINI-TEAM-READ-FIRST.txt").as_posix(),
+            "roo-architecture/ROO-READ-FIRST-GEMINI.txt",
+        })
         self.assertEqual(self.snapshot(), before)
-        self.assertEqual(self.invoke("--write")["changed"], 1)
+        self.assertEqual(self.invoke("--write")["changed"], 2)
         refreshed = (self.root / GEMINI / "GEMINI-TEAM-READ-FIRST.txt").read_text(encoding="utf-8")
         self.assertIn(path.read_text(encoding="utf-8"), refreshed)
         self.assertEqual(self.invoke("--check")["changed"], 0)
+
+    def test_roo_single_file_is_self_contained_and_roo_only(self):
+        base = self.root / "roo-architecture"
+        text = (base / "ROO-READ-FIRST-GEMINI.txt").read_text(encoding="utf-8")
+        custom = json.loads((base / "custom-modes.example.json").read_text(encoding="utf-8"))
+        observed = json.loads((base / "observed-architecture.json").read_text(encoding="utf-8"))
+        self.assertIn("Không cần đọc repo, folder", text)
+        self.assertIn("Task engine", text)
+        self.assertIn("project `.roomodes`", text)
+        for mode in custom["customModes"]:
+            self.assertIn(mode["customInstructions"], text)
+        for item in observed["core_module_map"]:
+            self.assertIn(item["module"], text)
+        self.assertNotIn('"bridge_static_audit"', text)
+        self.assertNotIn('"recorded_queue_metadata"', text)
+        self.assertNotRegex(text, r'\]\((?!https?://)[^\n)]+\)')
+        self.assertNotIn("Tải ZIP repo, giải nén", text)
+
+    def test_roo_visuals_use_exact_source_facts_and_local_links(self):
+        base = self.root / "roo-architecture"
+        page = (base / "architecture-canvas.html").read_text(encoding="utf-8")
+        data = json.loads(re.search(r'<script id="architecture-data" type="application/json">(.*?)</script>', page, re.S).group(1))
+        observed = json.loads((base / "observed-architecture.json").read_text(encoding="utf-8"))
+        custom = json.loads((base / "custom-modes.example.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["observed"], observed)
+        self.assertEqual(data["custom"], custom)
+        self.assertEqual(data["counts"], {"builtin": len(observed["builtin_modes"]),
+                                          "custom": len(custom["customModes"])})
+        for node in data["nodes"]:
+            for fact in node["facts"]:
+                value = observed
+                for part in fact["path"].split("."):
+                    value = value[int(part)] if isinstance(value, list) else value[part]
+                self.assertEqual(fact["value"], value)
+        nodes = {node["id"]: node for node in data["nodes"]}
+        self.assertEqual(set(nodes), {"extension", "webview", "modes", "context", "roo", "provider", "tools", "workspace", "state"})
+        self.assertTrue(all(node["state"] == "observed" for node in nodes.values()))
+        self.assertEqual(sum(m["kind"] == "builtin" for m in data["modes"]), 5)
+        self.assertEqual(sum(m["kind"] == "custom" for m in data["modes"]), 2)
+        self.assertEqual(data["mode_switch_evidence"]["value"], observed["mode_profile_mapping"])
+        self.assertEqual(data["mode_resolution_evidence"]["value"], observed["mode_resolution"])
+        self.assertNotIn("BRIDGE NHẬN", page)
+        self.assertNotIn("BRIDGE KHÔNG NHẬN", page)
+        self.assertEqual(set(re.findall(r'data-view="([^"]+)"', page)), {"overview", "modes", "loop", "lifecycle"})
+        self.assertNotRegex(page, r'<(?:script|link)[^>]+(?:src|href)=["\']https?://')
+        self.assertNotIn("fetch(", page)
+        for href in re.findall(r'<a href="([^"]+)"', page):
+            self.assertFalse(urlsplit(href).scheme)
+            self.assertTrue((base / unquote(urlsplit(href).path)).is_file(), href)
+        svg = ET.fromstring((base / "architecture-overview.svg").read_text(encoding="utf-8"))
+        svg_nodes = {g.attrib["data-node"]: g for g in svg.iter() if "data-node" in g.attrib}
+        self.assertEqual(set(svg_nodes), set(nodes))
+        self.assertTrue(all(float(t.attrib["font-size"]) >= 15 for t in svg.iter() if "font-size" in t.attrib))
+
+    def test_roo_lifecycle_returns_child_result_to_parent(self):
+        page = (self.root / "roo-architecture/architecture-canvas.html").read_text(encoding="utf-8")
+        data = json.loads(re.search(r'<script id="architecture-data" type="application/json">(.*?)</script>', page, re.S).group(1))
+        ids = {node["id"] for node in data["lifecycle_nodes"]}
+        self.assertEqual(ids, {"parent", "delegate", "paused", "child", "completion", "reopen"})
+        pairs = {tuple(edge[:2]) for edge in data["lifecycle_edges"]}
+        for edge in (("parent", "delegate"), ("delegate", "paused"), ("paused", "child"),
+                     ("child", "completion"), ("completion", "reopen"), ("reopen", "parent")):
+            self.assertIn(edge, pairs)
+        self.assertFalse(ids.intersection({"receiver", "queue", "dispatch", "running", "attention"}))
+        self.assertTrue(any(node["label"] == "new_task" for node in data["lifecycle_nodes"]))
+        self.assertIn('selected:\'reopen\'', page)
+        self.assertEqual((self.root / "roo-architecture/README.md").is_file(), True)
+
+    def test_roo_source_drift_is_read_only_and_rebuilds_all_derived_formats(self):
+        base = self.root / "roo-architecture"
+        path = base / "observed-architecture.json"
+        source = json.loads(path.read_text(encoding="utf-8"))
+        source["settings"]["apiModelId"] = "fixture/source-model"
+        path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
+        before = self.snapshot()
+        report = self.invoke("--check", expect=1)
+        self.assertEqual({Path(item["path"]).name for item in report["files"]}, {
+            "architecture-canvas.html", "architecture-overview.svg", "ROO-READ-FIRST-GEMINI.txt"})
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(self.invoke("--write")["changed"], 3)
+        for name in ("architecture-canvas.html", "architecture-overview.svg", "ROO-READ-FIRST-GEMINI.txt"):
+            self.assertIn("fixture/source-model", (base / name).read_text(encoding="utf-8"))
+        self.assertEqual(self.invoke("--write")["changed"], 0)
+        custom_path = base / "custom-modes.example.json"
+        custom = json.loads(custom_path.read_text(encoding="utf-8"))
+        custom["customModes"][0]["name"] = "Fixture custom mode title"
+        custom_path.write_text(json.dumps(custom, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.invoke("--check", expect=1)["changed"], 2)
+        self.assertEqual(self.invoke("--write")["changed"], 2)
+        self.assertIn("Fixture custom mode title", (base / "architecture-canvas.html").read_text(encoding="utf-8"))
+
+    def test_roo_visual_build_requires_evidence_before_any_write(self):
+        path = self.root / "roo-architecture/observed-architecture.json"
+        source = json.loads(path.read_text(encoding="utf-8"))
+        del source["core_module_map"]
+        path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
+        before = self.snapshot()
+        report = self.invoke("--write", expect=1)
+        self.assertIn("required evidence", report["error"])
+        self.assertIn("core_module_map", report["error"])
+        self.assertEqual(self.snapshot(), before)
 
     def test_pm_operations_canonical_documents_are_included_when_present(self):
         folder = self.root / "company-agent-kit/pm-operations"

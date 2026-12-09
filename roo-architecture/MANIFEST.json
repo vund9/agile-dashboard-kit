@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-09",
+  "scope": "Standalone Roo architecture docs, evidence and offline visual; not a runtime installer",
+  "files": {
+    "README.md": {
+      "bytes": 25046,
+      "sha256": "f4e2c7a87c06b6d5dd38be3c04190e3908fd7afd56434ac58d94512b645aaebf"
+    },
+    "ROO-READ-FIRST-GEMINI.txt": {
+      "bytes": 33210,
+      "sha256": "817ed77b44ddefe5b3b5803b8c73e30159d0198e44543b8196a4d80113891c78"
+    },
+    "Roo-Architecture-for-Gemini.pdf": {
+      "bytes": 202138,
+      "sha256": "067ff638797921e22e958df6a26f2be51e4302e5f1e0e03ac843e411ea3d0cc7"
+    },
+    "architecture-canvas.html": {
+      "bytes": 57922,
+      "sha256": "a91438b9e3200ea5ca3a0d8689f3074999c0c5a4f6d4b684fba873776825dbcc"
+    },
+    "architecture-overview.svg": {
+      "bytes": 4863,
+      "sha256": "cd2cc9c2f38cecf90c18d197c880aed6f83b371875c92875308c6d1e57f9350b"
+    },
+    "custom-modes.example.json": {
+      "bytes": 1705,
+      "sha256": "e74fb8823c0f8ffa8a64071342b70b86ec199eed76561aa955917fa0b789f10b"
+    },
+    "handoff-reference.md": {
+      "bytes": 7317,
+      "sha256": "e66b7380fb352be9d4950165a987e28932a0420badbe7fa03561ac16eeec1006"
+    },
+    "observed-architecture.json": {
+      "bytes": 13855,
+      "sha256": "49efec0fdbf106e6e66a3a759274d6b0b684f951b5e8bedad9d8c19f98fdd088"
+    }
+  }
+}

@@ -7,6 +7,7 @@ Cập nhật repo: **09/12/2026 — ưu tiên Skills và audit kiến trúc bả
 | Company Agent Kit | 1.5; một README, Monitor canonical, Desk/backend1.4.0 và adapter CLI | company-agent-kit/README.md |
 | Gemini Team | 1.2; 11 role (7 công việc + 4 mentor), Skill/HTML/TXT từ nguồn; hồ sơ học mẫu | company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md |
 | PM/SM Operations | 1.0; Outlook/Calendar/Teams, Sprint 2 tuần; catalog 22 mục/18 thiết yếu, chưa xác minh kết nối | company-agent-kit/pm-operations/START-HERE-PM.md |
+| Kiến trúc Roo riêng | Tài liệu v1.0; snapshot Roo3.55.1, 5 built-in +2 custom đã đọc, core/task/provider/mode và canvas offline | roo-architecture/README.md |
 | Monitor | 0.6.4-review; một implementation, Workday chuyển tiếp | company-agent-kit/tools/monitor/USE.txt |
 | Workday Toolkit | 0.3; bản tin Ngày mới/preflight, dùng chung Monitor và Knowledge | workday-toolkit/README.md |
 | Kiến thức Agile/Dashboard | v1 portable; ngày kiểm nguồn giữ trong từng chương | knowledge/README.md |

@@ -1,5 +1,10 @@
 # Thay đổi
 
+## Visual kiến trúc Roo — 09/12/2026
+
+- Thêm sơ đồ khối xem trên GitHub và canvas HTML offline chọn khối để đọc chi tiết; bốn góc nhìn toàn cảnh/mode/tool/lifecycle.
+- Bản xuất được sinh từ evidence đã lọc và mẫu, phân biệt cơ chế đã đọc trong code với sender/adapter chưa xác minh.
+
 ## Audit Roo modified — 09/12/2026
 
 - Thay mô tả Roo tổng quát bằng kiến trúc từ bundle/source map/cấu hình cài thật: 5 built-in + 2 custom modes; bridge nhận 5 mode.

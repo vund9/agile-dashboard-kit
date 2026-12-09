@@ -1,5 +1,15 @@
 COMPANY AGENT KIT v1.5 — KIỂM TRA 08/12/2026
 
+CẬP NHẬT ROO VÀ VISUAL — 09/12/2026
+- Audit static Roo3.55.1, source maps, selected settings và receiver0.1.2; VSIX/source
+  receiver khớp byte. Không gọi model, dispatch task hoặc thay cấu hình đang cài.
+- Generator: 24 tests PASS;20 export không drift, có canvas/SVG từ evidence đã lọc.
+- Canvas offline:16 case kích thước/góc nhìn ở1440/736/375/320px; chọn khối,
+  bàn phím, không tràn ngang; không có HTTPrequest/JSerror. Đã xem ảnh render.
+- Bộ riêng roo-architecture tập trung core Roo, 5 built-in +2 custom mode, thứ tự
+  resolve mode, mode→APIprofile và task cha/con; receiver ngoài nằm trong phụ lục.
+- Đây là visual kiến trúc, chưa là trạng thái runtime hay kết nối Monitor.
+
 ĐÃ KIỂM LOCAL
 - Monitor canonical: core, worker success/failure, evidence guard, lịch sử/Unicode.
 - Shared wrapper: Workday → canonical Monitor → Desk cùng DB mặc định trong bản sao
