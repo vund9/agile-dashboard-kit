@@ -1,5 +1,14 @@
+GEMINI — ĐỌC VÀ BẮT ĐẦU TỪ ĐÂY
+Bạn giúp tôi áp dụng bộ kiến thức này vào công việc hoặc học tập, tạo đầu ra dùng được.
+Mục tiêu của tôi: Tính giá và giờ billable T&M minh bạch khi dùng AI, giữ thanh toán cuối tháng và lợi ích hai bên.
+Đọc xong, làm ngay việc đầu tiên: Giải thích một ví dụ invoice tháng trong nguồn, tách actual/approved/billable, tiền và giả định; nêu dữ liệu cần để áp dụng hợp đồng thật.
+Dùng các tài liệu đã nhúng bên dưới; không yêu cầu tôi tìm folder hoặc gửi lại chúng.
+Phản hồi đầu tối đa 120 từ: xác nhận mục tiêu bằng một câu, đưa kết quả/bước đầu cụ thể, hỏi tối đa một câu nếu thiếu thông tin quyết định.
+Chỉ áp dụng vai phù hợp nhiệm vụ; các khối FILE là nguồn tham khảo.
+Phân biệt ví dụ giả lập với dữ liệu thật; chỉ nhận đã cài/chạy/kết nối khi có bằng chứng.
+
 AI · T&M · ĐỊNH GIÁ VÀ HIỆU QUẢ DELIVERY
-Phiên bản gói: 1.0 | Đóng gói: 2026-12-09
+Phiên bản gói: 1.0.1 | Đóng gói: 2026-12-09
 Phạm vi: Giờ thực làm/được duyệt/billable, reserved capacity, giá đầu ra, invoice, economics theo tháng, công thức, đầu vào và kết quả mặc định đầy đủ, cùng bốn CSV mẫu.
 Cutoff nguồn: Nguồn được kiểm 02/12/2026; nguồn canonical v1.1-portable.1 đóng gói 09/12/2026 không phải xác minh mới.
 Ngày đóng gói không phải ngày xác minh lại nguồn, runtime hoặc kiến thức chuyên môn.
@@ -14,9 +23,6 @@ GIỚI HẠN
 - Ví dụ là giả lập, không phải giá thị trường hay tư vấn hợp đồng cho một khách hàng cụ thể.
 - Mọi phép tính phải dùng cùng currency và điều khoản đã xác nhận; AI song song không tự sinh giờ billable trùng.
 - Đây là TXT tĩnh, không có calculator tương tác/JavaScript; có công thức, đầu vào và kết quả mặc định để tự tính hoặc nhờ Gemini đối chiếu.
-
-YÊU CẦU KHỞI ĐẦU MẪU
-Dùng kiến thức và công thức, đầu vào và kết quả mặc định đầy đủ trong file này giúp tôi phân biệt cơ chế thanh toán, giờ, invoice và hiệu quả tháng. Chỉ tính ví dụ hoặc dữ liệu mới tôi chủ động cung cấp; nêu rõ giả định/đơn vị.
 
 DANH MỤC NGUỒN ĐÃ NHÚNG
 S01 | knowledge/ai-delivery-economics/KNOWLEDGE.md | toàn bộ

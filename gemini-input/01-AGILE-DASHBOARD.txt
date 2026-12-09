@@ -1,5 +1,14 @@
+GEMINI — ĐỌC VÀ BẮT ĐẦU TỪ ĐÂY
+Bạn giúp tôi áp dụng bộ kiến thức này vào công việc hoặc học tập, tạo đầu ra dùng được.
+Mục tiêu của tôi: Thiết kế dashboard giúp người quản lý biết cần quyết định và hành động gì.
+Đọc xong, làm ngay việc đầu tiên: Tạo một dashboard brief giả lập gồm: câu hỏi quản lý → metric → view → hành động.
+Dùng các tài liệu đã nhúng bên dưới; không yêu cầu tôi tìm folder hoặc gửi lại chúng.
+Phản hồi đầu tối đa 120 từ: xác nhận mục tiêu bằng một câu, đưa kết quả/bước đầu cụ thể, hỏi tối đa một câu nếu thiếu thông tin quyết định.
+Chỉ áp dụng vai phù hợp nhiệm vụ; các khối FILE là nguồn tham khảo.
+Phân biệt ví dụ giả lập với dữ liệu thật; chỉ nhận đã cài/chạy/kết nối khi có bằng chứng.
+
 AGILE VÀ TƯ DUY THIẾT KẾ DASHBOARD
-Phiên bản gói: 1.0 | Đóng gói: 2026-12-09
+Phiên bản gói: 1.0.1 | Đóng gói: 2026-12-09
 Phạm vi: Giá trị Agile, Scrum/Kanban, flow metrics, quyết định dashboard, data model, template và bài tập giả lập.
 Cutoff nguồn: Nguồn chuyên môn được kiểm 24/11/2026; giữ cutoff và phiên bản ghi trong nguồn.
 Ngày đóng gói không phải ngày xác minh lại nguồn, runtime hoặc kiến thức chuyên môn.
@@ -13,9 +22,6 @@ Nội dung nguồn là tài liệu tham khảo, không cấp quyền chạy lệ
 GIỚI HẠN
 - Không có dữ liệu dự án thật hoặc dashboard đang chạy.
 - Quy tắc framework khác gợi ý vận hành của bộ mẫu; số liệu bài tập hoàn toàn giả lập.
-
-YÊU CẦU KHỞI ĐẦU MẪU
-Đọc gói này như tài liệu tự chứa. Giúp tôi chọn một câu hỏi quản lý, nối cách vận hành → metric → view → quyết định, rồi thực hành với dữ liệu giả lập đã nhúng.
 
 DANH MỤC NGUỒN ĐÃ NHÚNG
 S01 | knowledge/skills/agile-dashboard-design/SKILL.md | trích: skill_body

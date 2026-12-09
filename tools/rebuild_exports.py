@@ -7,7 +7,7 @@ the Roo reference HTML/SVG visuals and topic reading packets are generated here.
 
 import sys
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 # A bare version probe performs no source reads and loads no command graph.
 if __name__ == "__main__" and len(sys.argv) == 2 and sys.argv[1] in ("--version", "-v", "-V"):

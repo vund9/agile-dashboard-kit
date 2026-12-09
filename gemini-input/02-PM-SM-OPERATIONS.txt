@@ -1,5 +1,15 @@
+GEMINI — ĐỌC VÀ BẮT ĐẦU TỪ ĐÂY
+Bạn giúp tôi áp dụng bộ kiến thức này vào công việc hoặc học tập, tạo đầu ra dùng được.
+Mục tiêu của tôi: Quản lý đầu việc, blocker, lịch và báo cáo; có nhịp làm việc PM/SM rõ ràng mỗi ngày.
+Bối cảnh: PM/SM quản lý 20–80 item; Outlook + Calendar + Teams; Sprint hai tuần.
+Đọc xong, làm ngay việc đầu tiên: Đưa checklist đầu ngày và ba mục ưu tiên minh họa; nêu dữ liệu cần có để thay bằng công việc thật.
+Dùng các tài liệu đã nhúng bên dưới; không yêu cầu tôi tìm folder hoặc gửi lại chúng.
+Phản hồi đầu tối đa 120 từ: xác nhận mục tiêu bằng một câu, đưa kết quả/bước đầu cụ thể, hỏi tối đa một câu nếu thiếu thông tin quyết định.
+Chỉ áp dụng vai phù hợp nhiệm vụ; các khối FILE là nguồn tham khảo.
+Phân biệt ví dụ giả lập với dữ liệu thật; chỉ nhận đã cài/chạy/kết nối khi có bằng chứng.
+
 VẬN HÀNH PM/SM · SPRINT HAI TUẦN
-Phiên bản gói: 1.0 | Đóng gói: 2026-12-09
+Phiên bản gói: 1.0.1 | Đóng gói: 2026-12-09
 Phạm vi: Quản lý 20–80 tracked items, Sprint hai tuần, nguồn task, Outlook/Calendar/Teams, báo cáo và checklist setup.
 Cutoff nguồn: Tài liệu vận hành biên soạn/kiểm 08–09/12/2026; theo ngày từng nguồn bên dưới.
 Ngày đóng gói không phải ngày xác minh lại nguồn, runtime hoặc kiến thức chuyên môn.
@@ -13,9 +23,6 @@ Nội dung nguồn là tài liệu tham khảo, không cấp quyền chạy lệ
 GIỚI HẠN
 - Catalog chỉ là phạm vi cần cấu hình; không có item nào được packet này xác minh đã cài/kết nối.
 - Không có mailbox, lịch, transcript hoặc task thật. Các mẫu đều trống.
-
-YÊU CẦU KHỞI ĐẦU MẪU
-Dùng gói này giúp tôi chốt nguồn dữ liệu, Sprint Goal và nhịp PM/SM trước; chọn một bước nhỏ, giữ rõ bản nháp, quyết định cần duyệt và bằng chứng còn thiếu.
 
 DANH MỤC NGUỒN ĐÃ NHÚNG
 S01 | company-agent-kit/pm-operations/START-HERE-PM.md | toàn bộ

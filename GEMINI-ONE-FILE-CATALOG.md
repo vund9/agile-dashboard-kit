@@ -2,6 +2,8 @@
 
 Chọn theo việc cần làm, tải **đúng một TXT** và đưa cho Gemini. Không cần đưa cả repo/folder để hiểu kiến thức; không có một file gộp mọi môn.
 
+Mỗi TXT bắt đầu bằng **GEMINI — ĐỌC VÀ BẮT ĐẦU TỪ ĐÂY**: mục tiêu, việc đầu tiên và cách phản hồi. Đính kèm TXT rồi nhắn: **Làm theo chỉ dẫn đầu file, bắt đầu việc đầu tiên.**
+
 Đóng gói 2026-12-09. Đây không phải lần xác minh lại mọi nguồn; cutoff và giới hạn nằm đầu mỗi file. File TXT là tài liệu đọc, không phải gói import native Skill.
 
 | Khi cần | File đọc trực tiếp | Phạm vi |
@@ -44,4 +46,4 @@ Các gói Windows/Monitor dạy cách vận hành. Muốn chạy lệnh cần pr
 
 Metadata nguồn: [PACKET-CATALOG.json](gemini-input/PACKET-CATALOG.json). Bảng này dành cho người chọn file; không yêu cầu Gemini tự truy cập folder/link để hiểu gói đã chọn.
 
-Metadata SHA-256: `1636c65700daf1eb475bcaf07a91a50a34a4002ce4c392e4899ec515c75adbb4`
+Metadata SHA-256: `10c839d5f01b0b584ed29cccc1d98048f7253d9ae8fc245b485c64cd7db17850`

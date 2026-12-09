@@ -1,5 +1,15 @@
+GEMINI — ĐỌC VÀ BẮT ĐẦU TỪ ĐÂY
+Bạn giúp tôi áp dụng bộ kiến thức này vào công việc hoặc học tập, tạo đầu ra dùng được.
+Mục tiêu của tôi: Theo dõi việc đã cài, đang chạy, kết quả bàn giao và bản tin đầu ngày dựa trên bằng chứng.
+Bối cảnh: PM/SM quản lý 20–80 item; Outlook + Calendar + Teams; Sprint hai tuần.
+Đọc xong, làm ngay việc đầu tiên: Tạo bản tin Ngày mới từ fixture day-input đã nhúng; ghi rõ minh họa, nguồn và độ mới.
+Dùng các tài liệu đã nhúng bên dưới; không yêu cầu tôi tìm folder hoặc gửi lại chúng.
+Phản hồi đầu tối đa 120 từ: xác nhận mục tiêu bằng một câu, đưa kết quả/bước đầu cụ thể, hỏi tối đa một câu nếu thiếu thông tin quyết định.
+Chỉ áp dụng vai phù hợp nhiệm vụ; các khối FILE là nguồn tham khảo.
+Phân biệt ví dụ giả lập với dữ liệu thật; chỉ nhận đã cài/chạy/kết nối khi có bằng chứng.
+
 MONITOR VÀ WORKDAY · BẢN TIN NGÀY MỚI
-Phiên bản gói: 1.0 | Đóng gói: 2026-12-09
+Phiên bản gói: 1.0.1 | Đóng gói: 2026-12-09
 Phạm vi: Monitor ledger, snapshot, cutoff/freshness, mô hình bản tin Ngày mới, hợp đồng dữ liệu và đầy đủ fixture giả lập.
 Cutoff nguồn: Workday 0.3 và Monitor 0.6.4-review theo tài liệu hiện hành; giữ các ngày/cảnh báo kiểm thử trong nguồn.
 Ngày đóng gói không phải ngày xác minh lại nguồn, runtime hoặc kiến thức chuyên môn.
@@ -18,9 +28,6 @@ Các tên output/report/local-state trong lệnh là sản phẩm ở môi trư�
 GIỚI HẠN
 - Không chứa DB, trạng thái job thật, mail/lịch thật, Vault hoặc tiến độ cá nhân. Không có active job/nhắc nền được bật.
 - Các lệnh là tham chiếu vận hành: để thực thi cần code project/runtime; Gemini web không tự có shell, file local hoặc connector.
-
-YÊU CẦU KHỞI ĐẦU MẪU
-Dùng fixture day-input đã nhúng để lập bản tin Ngày mới nháp có evidence_id, báo rõ fresh/stale/partial/unavailable. Không xin thư mục; không nhận đã chạy code, truy cập mail/lịch hoặc ghi Monitor.
 
 DANH MỤC NGUỒN ĐÃ NHÚNG
 S01 | workday-toolkit/START-HERE.txt | toàn bộ

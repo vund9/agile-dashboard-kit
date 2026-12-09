@@ -2,7 +2,9 @@ COMPANY AGENT KIT v1.5 — KIỂM TRA 08/12/2026
 
 CẬP NHẬT ĐẦU VÀO GEMINI MỘT FILE — 09/12/2026
 - 10 TXT theo chủ đề, nhúng120 khối nguồn được allowlist; có scope/cutoff/hash.
-- Generator1.1.0:29 tests PASS;31 output không drift, ghi lại không đổi.
+- Generator1.1.1:29 tests PASS;31 output không drift, ghi lại không đổi.
+- Packet1.0.1: chỉ dẫn ngay đầu từng TXT gồm mục tiêu, việc đầu tiên và phản hồi
+  đầu tối đa120 từ; mentor có bối cảnh học riêng, không bị ép sang vận hành PM.
 - Peer review đã xử lý điều hướng sang file ngoài, nhật ký triển khai chưa được
   cung cấp và phân biệt công thức/calculator defaults với calculator tương tác.
 - Thư viện11 vai có ranh giới chọn vai; mentor là phương pháp/chỉ dẫn và mẫu

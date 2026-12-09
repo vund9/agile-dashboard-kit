@@ -6,6 +6,8 @@ Bộ công cụ và kiến thức portable cho công việc, học tập và thi
 
 Chọn đúng chủ đề, tải **một TXT** rồi đưa vào chat/Knowledge. Không gửi folder, ZIP hoặc chỉ gửi mục lục để mong Gemini tự đọc các file bên trong. [Bảng chọn đủ các file](GEMINI-ONE-FILE-CATALOG.md) dành cho người chọn tài liệu.
 
+Mỗi TXT đã có chỉ dẫn ngay đầu: mục tiêu, việc đầu tiên và đầu ra cần trả. Đính kèm file rồi nhắn: **“Làm theo chỉ dẫn đầu file, bắt đầu việc đầu tiên.”** Gemini được yêu cầu trả lời đầu tối đa 120 từ và hướng dẫn từng bước.
+
 | Nhu cầu | File tự chứa |
 |---|---|
 | Agile, Scrum/Kanban, metric và Dashboard | [01 · Agile/Dashboard](gemini-input/01-AGILE-DASHBOARD.txt) |

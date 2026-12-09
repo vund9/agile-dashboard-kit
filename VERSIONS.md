@@ -4,7 +4,7 @@ Cập nhật repo: **09/12/2026 — đầu vào Gemini tự chứa theo chủ đ
 
 | Bộ | Phiên bản và phạm vi | Điểm vào |
 |---|---|---|
-| Gemini một file theo chủ đề | v1.0;10 TXT tự chứa, chọn theo việc; không cần folder hoặc file phụ để hiểu nội dung | GEMINI-ONE-FILE-CATALOG.md |
+| Gemini một file theo chủ đề | v1.0.1;10 TXT tự chứa; chỉ dẫn đầu file nêu mục tiêu, việc đầu tiên và phản hồi tối đa120 từ | GEMINI-ONE-FILE-CATALOG.md |
 | AI/T&M Delivery Economics | Nguồn v1.1 kiểm02/12, bản portable.1 đóng gói09/12; ví dụ, công thức, calculator defaults và4CSV nhúng | knowledge/ai-delivery-economics/KNOWLEDGE.md |
 | Company Agent Kit | 1.5; một README, Monitor canonical, Desk/backend1.4.0 và adapter CLI | company-agent-kit/README.md |
 | Gemini Team | 1.2; 11 role (7 công việc + 4 mentor), Skill/HTML/TXT từ nguồn; hồ sơ học mẫu | company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md |

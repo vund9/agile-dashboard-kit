@@ -1,5 +1,14 @@
+GEMINI — ĐỌC VÀ BẮT ĐẦU TỪ ĐÂY
+Bạn giúp tôi áp dụng bộ kiến thức này vào công việc hoặc học tập, tạo đầu ra dùng được.
+Mục tiêu của tôi: Thiết lập công cụ điều phối trên Windows/PowerShell/VS Code theo khả năng thực tế được phép.
+Đọc xong, làm ngay việc đầu tiên: Đề xuất một kiểm tra PowerShell chỉ đọc cho công cụ cần dùng trước, kèm cách hiểu kết quả; chờ kết quả rồi chọn bước cài phù hợp.
+Dùng các tài liệu đã nhúng bên dưới; không yêu cầu tôi tìm folder hoặc gửi lại chúng.
+Phản hồi đầu tối đa 120 từ: xác nhận mục tiêu bằng một câu, đưa kết quả/bước đầu cụ thể, hỏi tối đa một câu nếu thiếu thông tin quyết định.
+Chỉ áp dụng vai phù hợp nhiệm vụ; các khối FILE là nguồn tham khảo.
+Phân biệt ví dụ giả lập với dữ liệu thật; chỉ nhận đã cài/chạy/kết nối khi có bằng chứng.
+
 WINDOWS · VS CODE · ĐIỀU PHỐI CÔNG VIỆC
-Phiên bản gói: 1.0 | Đóng gói: 2026-12-09
+Phiên bản gói: 1.0.1 | Đóng gói: 2026-12-09
 Phạm vi: Cách kiểm host/runtime, launcher, Copilot/CLI, browser/desktop, capability và quy trình chia việc/handoff/review.
 Cutoff nguồn: Nguồn nền tảng/host kiểm 08/12/2026; các cập nhật ghi rõ trong nguồn.
 Ngày đóng gói không phải ngày xác minh lại nguồn, runtime hoặc kiến thức chuyên môn.
@@ -18,9 +27,6 @@ Các tên output/report/local-state trong lệnh là sản phẩm ở môi trư�
 GIỚI HẠN
 - TXT đủ để hiểu thiết kế và thủ tục, không chứa executable/runtime. Chạy thật cần code project và môi trường được công ty cho phép.
 - Không xác nhận máy công ty đã cài, đăng nhập, kết nối API/MCP hoặc chạy native Windows thành công.
-
-YÊU CẦU KHỞI ĐẦU MẪU
-Đọc nội dung đã nhúng để giải thích một đường thiết lập phù hợp công cụ tôi thực có. Phân biệt kiến thức trong TXT với các bước chỉ có thể chạy khi có code project/runtime được phép.
 
 DANH MỤC NGUỒN ĐÃ NHÚNG
 S01 | company-agent-kit/README.md | toàn bộ
@@ -457,7 +463,9 @@ COMPANY AGENT KIT v1.5 — KIỂM TRA 08/12/2026
 
 CẬP NHẬT ĐẦU VÀO GEMINI MỘT FILE — 09/12/2026
 - 10 TXT theo chủ đề, nhúng120 khối nguồn được allowlist; có scope/cutoff/hash.
-- Generator1.1.0:29 tests PASS;31 output không drift, ghi lại không đổi.
+- Generator1.1.1:29 tests PASS;31 output không drift, ghi lại không đổi.
+- Packet1.0.1: chỉ dẫn ngay đầu từng TXT gồm mục tiêu, việc đầu tiên và phản hồi
+  đầu tối đa120 từ; mentor có bối cảnh học riêng, không bị ép sang vận hành PM.
 - Peer review đã xử lý điều hướng sang file ngoài, nhật ký triển khai chưa được
   cung cấp và phân biệt công thức/calculator defaults với calculator tương tác.
 - Thư viện11 vai có ranh giới chọn vai; mentor là phương pháp/chỉ dẫn và mẫu
@@ -643,7 +651,7 @@ S08 | company-agent-kit/setup/WINDOWS.txt | sha256=929ec4539d80f2c3155e69461c69c
 S09 | company-agent-kit/setup/COMPUTER-USE.txt | sha256=326cb91cf28805840f982f8db44b68129d6693045b52a6f753bf59e303b7c781 | selection=whole
 S10 | company-agent-kit/setup/COMPANY-DESK.txt | sha256=0e816ec0555c4f8d0ca895115cde183a8b4591e3e9f17af6bde5ecb4d301196c | selection=whole
 S11 | company-agent-kit/setup/SOURCES.txt | sha256=034c6523bc74cc91d8818ae32cce3025a6e828fd89a5cc412782dce4fc4bead4 | selection=whole
-S12 | company-agent-kit/VALIDATION.txt | sha256=a624060bb373d5fc166381df5b370f993661184947df77b6beca5246f0af7423 | selection=whole
+S12 | company-agent-kit/VALIDATION.txt | sha256=d512c86501987964a32d3b9c9d3ea024d3b2336e1d5832874c1fcc6bce5153b9 | selection=whole
 S13 | company-agent-kit/.claude/agents/planner.md | sha256=20ca21938598a434baac977edc77fb9ded36a9a09719379da693f808ba31031b | selection=whole
 S14 | company-agent-kit/.claude/agents/implementer.md | sha256=282e120bead0b4f6b18c86efe2d2a1afac722a67ba362c693dbfdc53557d6f01 | selection=whole
 S15 | company-agent-kit/.claude/agents/reviewer.md | sha256=ba2dce4db213a2c287cc6dd6c992ba6bb7d647b29b968e63098823825d5be982 | selection=whole

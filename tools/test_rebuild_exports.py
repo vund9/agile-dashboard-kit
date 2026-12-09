@@ -430,7 +430,8 @@ class RebuildExportsTests(unittest.TestCase):
             (folder / name).write_text("PRIVATE-FIXTURE-NEVER-EXPORT-" + name, encoding="utf-8")
         spec = importlib.util.spec_from_file_location("rebuild_export_fixture", self.root / "tools/rebuild_exports.py")
         module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        with patch.object(sys, "path", [str(self.root / "tools")] + sys.path):
+            spec.loader.exec_module(module)
         original_read_text, original_read_bytes = Path.read_text, Path.read_bytes
         forbidden = {"setup-state.local.json", "tasks.local.csv"}
 
@@ -502,6 +503,13 @@ class RebuildExportsTests(unittest.TestCase):
         self.assertEqual(len(self.packets["packets"]), 10)
         for packet in self.packets["packets"]:
             text = (self.root / "gemini-input" / packet["file"]).read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("GEMINI — ĐỌC VÀ BẮT ĐẦU TỪ ĐÂY\n"))
+            opening = text.split("\n\n", 1)[0]
+            self.assertIn(packet["mission"], opening)
+            self.assertIn(packet["first_action"], opening)
+            self.assertIn("Phản hồi đầu tối đa 120 từ", opening)
+            if packet["mode"] == "mentor":
+                self.assertNotIn("20–80", opening)
             self.assertIn(packet["scope"], text)
             self.assertIn(packet["source_cutoff"], text)
             self.assertIn("không phải ngày xác minh lại nguồn", text)
@@ -631,7 +639,7 @@ class RebuildExportsTests(unittest.TestCase):
             shutil.copy2(self.root / "tools/rebuild_exports.py", script)
             for flag in ("--version", "-v", "-V"):
                 result = subprocess.run([sys.executable, str(script), flag], capture_output=True, text=True, check=False)
-                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "1.1.0\n", ""))
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "1.1.1\n", ""))
 
     def test_toon_and_json_report_the_same_counts(self):
         result = subprocess.run([sys.executable, str(self.root / "tools/rebuild_exports.py")],
