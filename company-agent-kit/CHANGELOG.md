@@ -1,5 +1,12 @@
 # Thay đổi
 
+## Audit Roo modified — 09/12/2026
+
+- Thay mô tả Roo tổng quát bằng kiến trúc từ bundle/source map/cấu hình cài thật: 5 built-in + 2 custom modes; bridge nhận 5 mode.
+- Bổ sung AIShop/model catalog, tool loop, parent/subtask, approval và các lớp metadata model khác nhau.
+- Ghi schema ready/status, lifecycle receiver 0.1.2, provenance VSIX khớp source và giới hạn sender/restart/event/Monitor.
+- Có mẫu mode bỏ tên cá nhân, evidence được lọc và Mermaid; không phát hành secret/queue body/VSIX hay tự thay cấu hình máy.
+
 ## Hướng dẫn sử dụng — 09/12/2026
 
 - Làm rõ sau giải nén: tạo/lưu vai trong Gemini một lần, sau đó chọn vai theo việc; không chạy tuần tự cả đội.

@@ -10,7 +10,7 @@ Bộ công cụ và kiến thức portable cho công việc, học tập và thi
 | Setup đội Gemini: 7 vai công việc và 4 mentor | [Gemini Team — 11 vai trò](company-agent-kit/gemini-team/START-HERE-GEMINI-TEAM.md) |
 | Đưa một file cho Gemini đọc cấu trúc đội | [GEMINI-TEAM-READ-FIRST.txt](company-agent-kit/gemini-team/GEMINI-TEAM-READ-FIRST.txt) |
 | PowerShell Desk, Monitor và adapter Claude/Copilot | [Company Agent Kit](company-agent-kit/README.md) |
-| Roo trong VS Code: kiến trúc, model/provider, subtask | [Roo — đường triển khai và phần chưa tích hợp](company-agent-kit/setup/ROO-VSCODE.md) |
+| Roo modified đang cài: 7 mode, AIShop, bridge, request/event lifecycle | [Kiến trúc chi tiết từ code/cấu hình thực tế](company-agent-kit/setup/ROO-VSCODE.md) |
 | Học Agile và thiết kế dashboard | [Học với Gemini](START-HERE-GEMINI.md), [Knowledge](knowledge/README.md) |
 | Dùng dashboard web giả lập | [Hướng dẫn demo](dashboard/HUONG-DAN.txt) |
 | Bản tin Ngày mới và kiểm môi trường | [Workday Toolkit](workday-toolkit/README.md) |

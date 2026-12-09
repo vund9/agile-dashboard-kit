@@ -2,7 +2,7 @@
   "version": "1.5",
   "date": "2026-12-08",
   "scope": "source validation, not an archive hash or deployment attestation",
-  "manifest_entries": 81,
+  "manifest_entries": 83,
   "manifest_excludes": [
     "SOURCE-MANIFEST.json",
     "VERIFICATION.json",
@@ -57,5 +57,19 @@
     "scope": "Post-extraction setup, role selection, manual Gems handoff, combined Skills and separate local Desk",
     "checks": "Canonical guide exported to offline HTML and read-first TXT; source/link/archive verification",
     "deployment": "NOT RUN on company account or Windows machine"
+  },
+  "roo_modified_audit": {
+    "date": "2026-12-09",
+    "scope": "Installed bundle/source maps, selected persisted settings, bridge static code and archive byte comparison",
+    "roo_version": "3.55.1",
+    "bridge_version": "0.1.2",
+    "builtin_modes": 5,
+    "custom_modes": 2,
+    "bridge_whitelisted_modes": 5,
+    "review": "Provider/mode and bridge peer reviews PASS after cost/regex corrections",
+    "new_runtime_model_calls": "NOT RUN",
+    "live_task_dispatch": "NOT RUN",
+    "sender": "Not identified in bounded adjacent source search",
+    "private_material": "No API secrets, full state, request/result bodies or original machine paths published"
   }
 }

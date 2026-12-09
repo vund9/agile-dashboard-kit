@@ -1,0 +1,293 @@
+{
+  "checked_at": "2026-12-09T07:29:34.763466+07:00",
+  "scope": "Static installed code and selected persisted settings; no new model request or task dispatch",
+  "roo_version": "3.55.1",
+  "bridge_version": "0.1.2",
+  "settings": {
+    "apiProvider": "aishop",
+    "apiModelId": "x-ai/grok-4.5",
+    "currentApiConfigName": "default",
+    "mode": "vu-team-ops",
+    "reasoningEffort": "medium",
+    "autoApprovalEnabled": true,
+    "alwaysAllowReadOnly": true,
+    "alwaysAllowReadOnlyOutsideWorkspace": true,
+    "alwaysAllowWrite": false,
+    "alwaysAllowWriteOutsideWorkspace": false,
+    "alwaysAllowWriteProtected": false,
+    "alwaysAllowExecute": true,
+    "alwaysAllowMcp": true,
+    "alwaysAllowModeSwitch": true,
+    "alwaysAllowSubtasks": true,
+    "alwaysAllowFollowupQuestions": false,
+    "alwaysAllowDisplayResponse": true,
+    "allowedCommands": [
+      "git log",
+      "git diff",
+      "git show"
+    ],
+    "deniedCommands": [],
+    "allowedMaxCost": null,
+    "allowedMaxRequests": null,
+    "mcpEnabled": true,
+    "autoCondenseContext": true,
+    "autoCondenseContextPercent": 100,
+    "enableCheckpoints": true
+  },
+  "custom_modes": [
+    {
+      "slug": "vu-team-ops",
+      "name": "Team Operations",
+      "description": "Điều phối công việc team và tổng hợp tình trạng dựa trên dữ liệu thực tế.",
+      "whenToUse": "Use for project status, task breakdown, dependencies, handoffs and team planning.",
+      "groups": [
+        "read"
+      ]
+    },
+    {
+      "slug": "vu-reviewer",
+      "name": "Engineering Reviewer",
+      "description": "Rà soát mã và kết quả độc lập dựa trên bằng chứng.",
+      "whenToUse": "Use to review changes, Kotlin/Android concurrency, lifecycle, tests and implementation risks.",
+      "groups": [
+        "read"
+      ]
+    }
+  ],
+  "profile_metadata_model_id": [
+    {
+      "name": "default",
+      "apiProvider": "aishop",
+      "modelId": "grok-4.5"
+    }
+  ],
+  "configured_mcp_server_names": [],
+  "installed_source_evidence": [
+    {
+      "logical_source": "<extensions>/rooveterinaryinc.roo-cline-3.55.1/package.json",
+      "bytes": 15157,
+      "sha256": "e92a8e4b22390f2522e5f9840dbd68106122795ff5df26fd52e7e2cdca52709d"
+    },
+    {
+      "logical_source": "<extensions>/rooveterinaryinc.roo-cline-3.55.1/dist/extension.js",
+      "bytes": 15990240,
+      "sha256": "dea080222e73cc34752a7d1a19c68ceee0fc6bb396edfb0e9dbceac957f6df73"
+    },
+    {
+      "logical_source": "<extensions>/vu-local.qwen-roo-handoff-0.1.2/package.json",
+      "bytes": 417,
+      "sha256": "6c676c1edfc1c1d1c9b6c6db7a0b27446423adfec3dc0a4e41ab496be0eb3052"
+    },
+    {
+      "logical_source": "<extensions>/vu-local.qwen-roo-handoff-0.1.2/extension.js",
+      "bytes": 3981,
+      "sha256": "ac84c2b36cc4a8c3726e5acc5cb5a50d7417d465482c7a71c40cf2838568f6a6"
+    },
+    {
+      "logical_source": "<vscode-user>/globalStorage/rooveterinaryinc.roo-cline/settings/custom_modes.yaml",
+      "bytes": 1708,
+      "sha256": "81c6328316bef4105ffa0c509030e51ac2b1de1118460785e3bdab44582bcaac"
+    }
+  ],
+  "private_exclusions": [
+    "SecretStorage, API keys and profile secrets",
+    "ready request prompt and result bodies",
+    "real task/workspace contents",
+    "full state.vscdb and user settings"
+  ],
+  "notice": "Observed installed source/settings, not a deployable secret profile or live runtime attestation. Personal display names removed; slugs retained because bridge validates them.",
+  "bridge_static_audit": {
+    "checked": "2026-12-09",
+    "scope": "Static installed bridge, archive and bounded adjacent sender search; no requests/results/settings/secrets read or dispatched",
+    "version": "0.1.2",
+    "activation": "onStartupFinished",
+    "commands_registered": [],
+    "archive": {
+      "bytes": 2822,
+      "sha256": "bfccb55cdbf32f3c21152891d73e90a068f874f5e732f7715e1dddd3ad0c6ad7",
+      "manifest_version": "0.1.2",
+      "code_matches_installed": true,
+      "extension_js_sha256": "ac84c2b36cc4a8c3726e5acc5cb5a50d7417d465482c7a71c40cf2838568f6a6",
+      "package_equals_installed_without_metadata": true
+    },
+    "receiver": {
+      "queue_root_expression": "path.join(os.homedir(), Library, Application Support, Bionic-Roo)",
+      "macos_specific_path": true,
+      "poll_ms": 5000,
+      "max_requests_per_scan": 1,
+      "workspace": "trusted; exactly one file-scheme folder; realpath exact-match request.workspace",
+      "profile": "default",
+      "provider": "aishop",
+      "modes": [
+        "vu-team-ops",
+        "vu-reviewer",
+        "code",
+        "debug",
+        "architect"
+      ],
+      "filename_regex": "^[a-f0-9-]{36}\\.ready\\.json$",
+      "claim": "exclusive hardlink ready->claimed then unlink ready"
+    },
+    "request_schema": {
+      "workspace": {
+        "required": true,
+        "check": "exact equality to canonical folder path; no separate typeof check"
+      },
+      "mode": {
+        "required": true,
+        "check": "membership in mode allowlist"
+      },
+      "prompt": {
+        "required": true,
+        "check": "typeof string and trim() not empty"
+      },
+      "id": {
+        "required": false,
+        "check": "not read; no equality check against filename"
+      },
+      "extra_fields": "ignored",
+      "filename": "36 lowercase hex/hyphen characters; not full semantic UUID validation",
+      "limits": "no file size/prompt length or JSON object/non-null guard"
+    },
+    "api_calls": [
+      "vscode.extensions.getExtension(RooVeterinaryInc.roo-cline)",
+      "extension.activate()",
+      "api.on(event,fn)",
+      "api.removeListener(event,fn)",
+      "getActiveProfile()",
+      "getProfileEntry(profile)?.apiProvider",
+      "getCurrentTaskStack()",
+      "startNewTask({text:prompt,configuration:{mode},newTab:false})"
+    ],
+    "clear_resume_cancel_api_called": false,
+    "status_schema": {
+      "dispatching": [
+        "status",
+        "workspace"
+      ],
+      "running": [
+        "taskId",
+        "status",
+        "mode",
+        "workspace",
+        "updated ISO timestamp"
+      ],
+      "completion_result_event": "adds result and updated, leaves status unchanged",
+      "completed": "taskCompleted sets status=completed and updated, preserves other fields",
+      "aborted": "taskAborted sets status=aborted and updated, preserves other fields",
+      "needs_attention": [
+        "status",
+        "detail"
+      ],
+      "warning": "Fields vary by lifecycle branch; updated is not heartbeat"
+    },
+    "limitations": [
+      {
+        "lines": "20,22-26,76-79",
+        "finding": "Job map only in RAM; no restore/reconciliation after extension-host restart"
+      },
+      {
+        "lines": "38-43",
+        "finding": "Completion result is not completed state; separate taskCompleted event required"
+      },
+      {
+        "lines": "59-80",
+        "finding": "Request consumed before mode/profile/open-task validation; validation/open-task failure becomes needs_attention, no automatic queue retry"
+      },
+      {
+        "lines": "72-74",
+        "finding": "Existing task accepted only if stack has one task and in-memory bridge state says completed; manual/completed-but-unmapped/aborted task can block dispatch"
+      },
+      {
+        "lines": "76-79",
+        "finding": "Potential early-event race: jobs mapping created only after awaited startNewTask returns; events before that are ignored by update"
+      },
+      {
+        "lines": "57-58",
+        "finding": "Valid JSON null causes TypeError before claim and inner catch; sorted poison ready file repeats scan failure and can prevent later requests; static finding, not runtime reproduced"
+      },
+      {
+        "lines": "1-88",
+        "finding": "No timeout, heartbeat, cancel command, Monitor adapter or persisted lifecycle replay"
+      }
+    ],
+    "sender_provenance": {
+      "found_adjacent_sender": false,
+      "bounded_search": "Original qwen-roo output and work static scripts; no writer of ready protocol found beyond receiver. Existing VSIX matches installed receiver, but is not evidence that Bionic sender currently works.",
+      "not_claimed": "No assertion that sender absent globally or integration currently running."
+    },
+    "reference_lines": {
+      "package": "package.json:2-15",
+      "queue_modes": "extension.js:5-7",
+      "atomic_save_permissions": "extension.js:9-17",
+      "api_events": "extension.js:29-43",
+      "validation_dispatch": "extension.js:47-83",
+      "timer": "extension.js:85-86"
+    }
+  },
+  "builtin_modes": [
+    {
+      "slug": "architect",
+      "groups": [
+        "read",
+        {
+          "edit_file_regex": "\\.md$"
+        },
+        "mcp"
+      ]
+    },
+    {
+      "slug": "code",
+      "groups": [
+        "read",
+        "edit",
+        "command",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "ask",
+      "groups": [
+        "read",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "debug",
+      "groups": [
+        "read",
+        "edit",
+        "command",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "orchestrator",
+      "groups": []
+    }
+  ],
+  "model_metadata_caveat": {
+    "module_default_model": "anthropic/claude-sonnet-4.5",
+    "known_override_model": "x-ai/grok-4.5",
+    "known_override_context": 500000,
+    "cached_state_context": 128000,
+    "cached_state_prices": [
+      0,
+      0
+    ],
+    "runtime_resolved_request": "NOT CAPTURED in this audit",
+    "billing_quota": "NOT VERIFIED",
+    "displayed_cost": "Adapter computes totalCost from token/cache usage and configured model pricing metadata; not an invoice/quota attestation."
+  },
+  "recorded_queue_metadata": {
+    "ready_count": 0,
+    "claimed_count": 1,
+    "status_count": 1,
+    "status": "running",
+    "mode": "vu-team-ops",
+    "result_present": true,
+    "updated": "2026-11-12T09:30:06.382Z",
+    "prompt_result_workspace_ids": "EXCLUDED",
+    "not_a_heartbeat": true
+  }
+}

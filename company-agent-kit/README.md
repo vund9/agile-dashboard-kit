@@ -24,7 +24,7 @@ Desk hiển thị task/blocker, mở bối cảnh, Skill và launcher hiện có
 | Phần | Tài liệu |
 |---|---|
 | Gemini Team: 7 vai công việc, 4 mentor | [Setup Skills; Gems tương thích](gemini-team/START-HERE-GEMINI-TEAM.md) |
-| Roo trong VS Code | [Kiến trúc và cách triển khai; chưa có bridge](setup/ROO-VSCODE.md) |
+| Roo modified trong VS Code | [Audit bản cài thật: 7 mode, AIShop, bridge 0.1.2 và lifecycle](setup/ROO-VSCODE.md) |
 | Company Desk | [Cách dùng](setup/COMPANY-DESK.txt) |
 | Monitor — nguồn duy nhất của repo | [CLI và DB](tools/monitor/USE.txt) |
 | Điều phối nhiều phần | [Skill](.claude/skills/company-orchestrator/SKILL.md), [quy tắc chung](AGENTS.md) |

@@ -13,7 +13,7 @@ Tất cả trạng thái bên dưới khởi đầu CHƯA XÁC MINH. Tên sản 
 | Atlassian MCP | Tenant cho phép, OAuth, kiểm quyền | Đọc đúng một issue/trang được phép, không suy mọi dữ liệu live |
 | Gemini web | Đính kèm BRIEF/task/artifact | Nêu rõ các file thực đọc; không giả có quyền shell/local |
 | Gemini Skills | Người dùng xác nhận có giao diện Skills ngày 09/12/2026; import rồi chạy một ca thử | Có menu chưa là đã cài; cần quan sát Skill được áp dụng và output đúng |
-| Roo VS Code | Kiểm extension/fork, provider/model, tool loop và subtask trên fixture; xem setup/ROO-VSCODE.md | Artifact/test/readback có nguồn runtime; chưa tích hợp sự kiện với Monitor |
+| Roo VS Code | Đã audit static bản cài 3.55.1/bridge 0.1.2 ngày 09/12; vẫn cần kiểm tool loop/subtask trên fixture tại máy đích | Static code/config chưa là phiên chạy mới thành công; chưa tích hợp sự kiện với Monitor |
 | Monitor portable | py -3 tools/monitor/test_handoff.py | Test pass với DB tạm và đọc lại status |
 
 Copilot và Claude là hai host độc lập, không đồng thời sửa cùng task/file. Gemini web và Rovo không tự trở thành subagent của host chỉ vì người dùng đăng nhập. MCP cung cấp tool/data; không tự chia sẻ lịch sử hay quyền giữa các tài khoản. API/quota theo cơ chế xác thực và chính sách, không suy từ gói web.

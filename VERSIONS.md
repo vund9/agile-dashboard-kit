@@ -1,6 +1,6 @@
 # Danh mục phiên bản
 
-Cập nhật repo: **09/12/2026 — ưu tiên Skills, hướng dẫn sau giải nén/chọn vai và kiến trúc Roo**; thu gọn nguồn trùng ngày 08/12. Mỗi bộ có mục đích/phiên bản riêng; ngày đóng gói không tự là ngày kiểm lại mọi nguồn.
+Cập nhật repo: **09/12/2026 — ưu tiên Skills và audit kiến trúc bản Roo modified đã cài**; thu gọn nguồn trùng ngày 08/12. Mỗi bộ có mục đích/phiên bản riêng; ngày đóng gói không tự là ngày kiểm lại mọi nguồn.
 
 | Bộ | Phiên bản và phạm vi | Điểm vào |
 |---|---|---|

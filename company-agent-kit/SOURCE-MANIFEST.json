@@ -12,7 +12,7 @@
     "runtime DB/logs",
     "outputs/**"
   ],
-  "source_files": 81,
+  "source_files": 83,
   "files": {
     ".claude/agents/implementer.md": {
       "bytes": 754,
@@ -59,16 +59,16 @@
       "sha256": "f055804af560705378821ddcfff8545f9e59e0845f7ccf60c7e517c32e25bbe5"
     },
     "CHANGELOG.md": {
-      "bytes": 2735,
-      "sha256": "502279570bfc6e308c1da497efec09ff8dd70b89db8788bfbd5ef6d0ccfec60b"
+      "bytes": 3317,
+      "sha256": "fef932bcf8921ccca5a0bfe15fb2f0d347898a75b9ab0c0fd9038eab3bc3c24b"
     },
     "CLAUDE.md": {
       "bytes": 863,
       "sha256": "446fe7f9ec2941a98128db5366d9187095e11f8eab4c7979e1e25d7126f00087"
     },
     "README.md": {
-      "bytes": 3836,
-      "sha256": "f6c7179ac350496233eb96a9f76b3738c543bc34b81e0a907c152728dadd7f14"
+      "bytes": 3859,
+      "sha256": "dfc3d3997df47568a968c7acc4b2a5a774102bcd59238567f0a033b5d9f01354"
     },
     "Start-CompanyDesk.ps1": {
       "bytes": 25754,
@@ -83,8 +83,8 @@
       "sha256": "c6f752cea1d6a1cfcfcf9fb82fde834c8cef14cd66d59af4fcb081cb20abd3db"
     },
     "context/CAPABILITIES.md": {
-      "bytes": 2494,
-      "sha256": "ffe827238efec16db82d3ec794ab7cf8110c950786e1c73692b1fcb23f4e4875"
+      "bytes": 2544,
+      "sha256": "d28314567df0f2d9f559606e38d2cec5429f090c52449598bb3def9edb82cb90"
     },
     "context/DECISIONS.md": {
       "bytes": 414,
@@ -95,8 +95,8 @@
       "sha256": "59f0aec26d2503373d434d3df0d18f8ae57cf6e9fb90e44d3a258808313f545c"
     },
     "gemini-team/GEMINI-TEAM-READ-FIRST.txt": {
-      "bytes": 105915,
-      "sha256": "b7924aa8cc901b4992b848b54ba886872f9bd1640779f29a78839af02f7d1afc"
+      "bytes": 123390,
+      "sha256": "041a1e74c0513b8aa6eb6861d22a74464793b0e0086b5df691e3207d306359bc"
     },
     "gemini-team/HANDOFF-PACKET.txt": {
       "bytes": 1535,
@@ -279,8 +279,8 @@
       "sha256": "326cb91cf28805840f982f8db44b68129d6693045b52a6f753bf59e303b7c781"
     },
     "setup/ROO-VSCODE.md": {
-      "bytes": 8437,
-      "sha256": "29c5b0a7063ef2ebf79977e2536b68c9b3c6fe4ac4b9af33b8c1f887c65719b7"
+      "bytes": 25912,
+      "sha256": "680f7a9a9dfaa46e6e8cbfb9ce3f4aafecbb3ce313b1d8cdff0ff4f1835616a6"
     },
     "setup/SOURCES.txt": {
       "bytes": 1003,
@@ -289,6 +289,14 @@
     "setup/WINDOWS.txt": {
       "bytes": 2588,
       "sha256": "929ec4539d80f2c3155e69461c69c8471870036f702bac677def5cbc870cd894"
+    },
+    "setup/roo-reference/custom-modes.example.json": {
+      "bytes": 1705,
+      "sha256": "e74fb8823c0f8ffa8a64071342b70b86ec199eed76561aa955917fa0b789f10b"
+    },
+    "setup/roo-reference/observed-architecture.json": {
+      "bytes": 9935,
+      "sha256": "9c00830d04db377208ea91ecae6486cded72a764afa0b1c611d43c9a5797b71f"
     },
     "tasks/DEMO-001.md": {
       "bytes": 817,
