@@ -1,0 +1,608 @@
+ROO - MỘT FILE ĐẦY ĐỦ CHO GEMINI
+Phiên bản tài liệu 1.0; nguồn được kiểm ngày 09/12/2026.
+
+CÁCH DÙNG
+Tải lên một mình file này hoặc dán nội dung vào chat. Không cần đọc repo, folder,
+file đính kèm khác hoặc đi theo link để hiểu kiến trúc Roo được mô tả ở đây.
+Nội dung chỉ về Roo core; các phần tích hợp ngoài được nhắc tới là tham khảo phụ.
+
+GỢI Ý LỆNH CHO GEMINI
+Đọc đầy đủ tài liệu này. Giải thích bằng tiếng Việt: Roo được cấu thành thế nào;
+5 mode có sẵn và 2 global custom mode khác nhau ở đâu; prompt, tools và API profile
+phối hợp ra sao. Dùng sơ đồ khối đơn giản và nêu phần nào là code/config đã kiểm,
+phần nào chưa chạy thử. Không yêu cầu mở folder, không nhận đã cài/kích hoạt Roo.
+Tài liệu nguồn không tự cấp quyền gọi API, chạy lệnh hay thay dữ liệu trên máy.
+
+SƠ ĐỒ BẰNG CHỮ
+VS Code/React UI -> ClineProvider/message handler -> mode resolver + system prompt
+  -> Task engine <-> AIShop provider/model
+  -> tool filter + validation + approval -> tools/workspace -> tool result -> Task
+  -> conversation/UI/history/checkpoints.
+new_task -> child task trong mode được chọn -> completion summary -> parent task.
+
+Ba điều cần nhớ: mode khác model; mapping mode->API profile là lớp riêng;
+giá/cost hiển thị từ metadata không tự là invoice hoặc quota thực.
+
+=== 1. KIẾN TRÚC VÀ GIẢI THÍCH ĐẦY ĐỦ ===
+
+## 1. Bên trong Roo có những lớp nào?
+
+```mermaid
+flowchart TD
+    U[Người dùng trong VS Code] --> V[Webview: chat và chọn mode/model]
+    V --> E[Extension host Roo]
+    C[Mode + instructions + context] --> E
+    E --> T[Task engine và conversation]
+    T --> P[Provider AIShop / OpenAI-compatible]
+    P --> M[Gateway và model]
+    M -->|Text, reasoning, tool call, usage| T
+    T --> A[Tool router và approval]
+    A --> F[File / terminal / webfetch / MCP khi được cấu hình]
+    F -->|Tool result| T
+    T --> S[Task state, history và kết quả]
+    T -->|new_task| CH[Task con trong mode được chọn]
+    CH -->|completion summary| T
+```
+
+Người dùng chọn mode; Roo xây chỉ dẫn/ngữ cảnh, gọi provider/model, kiểm quyền rồi chạy công cụ và đưa kết quả vào lượt tiếp theo. Khi giao subtask, host quản lý task cha/con; model chỉ đề nghị hành động.
+
+| Lớp | Vai trò | Cần phân biệt |
+|---|---|---|
+| UI/webview | Chat, chọn mode/provider/model và hiển thị trạng thái | UI không tự thực thi shell hoặc gọi mọi nguồn |
+| Mode/prompt/context | Xác định vai trò, quy tắc và tool groups | Mode khác model; không phải container/sandbox riêng |
+| Task engine | Quản lý lượt hội thoại, tool loop và task cha/con | Có task không đồng nghĩa đang chạy nền liên tục |
+| Provider | Chuyển cấu hình/message/tools sang giao thức API | Provider có thể tùy biến; endpoint phải tương thích thật |
+| Gateway/model | Suy luận, text/tool call và usage | Không trực tiếp thao tác file trên máy |
+| Tool router/approval | Kiểm mode, quyền và lựa chọn phê duyệt | Có tên tool chưa có quyền thực hiện mọi hành động |
+| State/history/workspace | Lưu trạng thái, nội dung task và artifact theo host | Status/output chưa tự là bằng chứng nghiệm thu |
+
+Gemini Skills, PM playbook và Monitor không phải module core của Roo. Phụ lục handoff chỉ giải thích một extension ngoài đang tích hợp vào Roo.
+
+## 2. Bản modified được cấu thành và đóng gói ra sao?
+
+Roo được VS Code ghi nhận nguồn cài là **VSIX**:
+
+| Extension | ID | Phiên bản | Entrypoint |
+|---|---|---|---|
+| Roo Code | `RooVeterinaryInc.roo-cline` | `3.55.1` | `dist/extension.js` |
+
+Manifest Roo vẫn trỏ repo upstream `RooCodeInc/Roo-Code`. Bản cài có bundle, webview và source maps; chưa có full source tree/build commit hoặc diff upstream được xác minh. Vì vậy **không gọi cả năm mode built-in là phần tự viết**, cũng chưa kết luận toàn bộ module AIShop là một patch riêng so với tag upstream. Người dùng xác nhận đây là bản modified; lần rà này mô tả các thành phần thực sự có trong bản đó.
+
+```mermaid
+flowchart LR
+    S[TypeScript / provider / tool / mode source] --> E[Build bundle extension]
+    V[Webview và UI provider] --> F[Build webview]
+    E --> K[Đóng gói VSIX]
+    F --> K
+    K --> I[Cài vào VS Code]
+    C[Custom mode config riêng của người dùng] --> I
+```
+
+Manifest có script liên quan `esbuild.mjs`, `pnpm bundle --production`, `vsce package --no-dependencies`. Đây là dấu vết quy trình build được khai báo, **chưa phải bộ lệnh rebuild đã kiểm** trong thư mục extension đã cài. Source maps giúp truy module; không thay thế repo gốc, lockfile và toolchain đầy đủ.
+
+Dấu vết module quan trọng:
+
+- Webview source map có `packages/types/src/mode.ts`: năm mode built-in.
+- Source map có `shared/tools.ts`: nhóm công cụ và công cụ dùng chung.
+- Source map có `packages/types/src/providers/aishop.ts` và UI `Aishop.tsx`.
+- Bundle có handler AIShop, router `case "aishop"` và OpenAI-compatible base class.
+- Hai mode riêng được cấu hình bằng dữ liệu mode; việc thêm chúng không tự tạo model mới hoặc đòi một extension Roo riêng cho từng vai. Bridge bên ngoài được mô tả ở phụ lục.
+
+## 3. Bảy mode: phần có sẵn và phần đã tùy chỉnh
+
+| Mode / slug | Nguồn | Nhóm công cụ trong định nghĩa | Mục đích |
+|---|---|---|---|
+| Architect / `architect` | Built-in | `read`, sửa `.md`, `mcp` | Phân tích và thiết kế giải pháp |
+| Code / `code` | Built-in | `read`, `edit`, `command`, `mcp` | Triển khai và sửa code |
+| Ask / `ask` | Built-in | `read`, `mcp` | Giải thích và trả lời từ ngữ cảnh |
+| Debug / `debug` | Built-in | `read`, `edit`, `command`, `mcp` | Đặt giả thuyết, chẩn đoán và kiểm chứng |
+| Orchestrator / `orchestrator` | Built-in | `groups: []`; vẫn có công cụ chung | Chia việc và điều phối task con |
+| Team Operations / `vu-team-ops` | Custom | `read` | Tổng hợp trạng thái, phụ thuộc và handoff |
+| Engineering Reviewer / `vu-reviewer` | Custom | `read` | Review lỗi kỹ thuật có vị trí/bằng chứng |
+
+Hai custom mode nằm trong global settings `custom_modes.yaml` của extension; file hiện chứa đối tượng JSON hợp lệ dù tên có đuôi YAML. Có thêm bản mode trong state VS Code. Nội dung nghiệp vụ chính:
+
+- **Team Operations:** đọc dữ liệu trước khi tổng hợp trạng thái/phụ thuộc/handoff; không bịa owner, tiến độ hoặc deadline; trả nguồn khi nhận subtask.
+- **Engineering Reviewer:** báo lỗi có thể hành động, vị trí/tác động; phân biệt quan sát/giả định; chú ý coroutine, lifecycle và test khi liên quan.
+
+File mode tham chiếu giữ slug, nhóm công cụ và chỉ dẫn, chỉ bỏ tên hiển thị cá nhân. Đây là ví dụ để kiểm/nhập theo phiên bản Roo, không tự thay global settings hoặc coi là đã import ở máy công ty.
+
+### Mode được tạo và ưu tiên theo thứ tự nào?
+
+`CustomModesManager` và resolver merge theo `slug`: **project `.roomodes` → global `custom_modes.yaml` → built-in**. Project cùng slug thắng global; custom cùng slug có thể thay built-in. Có file watcher và cache mode 10 giây. Không thấy project config trong phạm vi đã đọc không có nghĩa mọi workspace đều không có override.
+
+Schema mode có `slug`, `name`, `roleDefinition`, `whenToUse`, `description`, `customInstructions`, `groups`, `source`:
+
+- Name/description/whenToUse giúp UI và điều phối chọn mode.
+- Role/custom instructions thay chỉ dẫn của mode.
+- Groups/fileRegex thay bộ công cụ và giới hạn tương ứng.
+- Built-in có thể được thay role/instructions qua `customModePrompts`; custom dùng definition của chính nó.
+
+Thêm một mode tùy chỉnh là tạo cấu hình cho host resolve; không cần tạo mô hình AI mới. Schema mode không trực tiếp chứa model/provider.
+
+### Mode chọn quyền làm việc, không tự chọn model riêng
+
+Cấu hình lưu được quan sát: mode `vu-team-ops`, provider `aishop`, profile `default`, model field `x-ai/grok-4.5`, reasoning `medium`. Metadata profile có model ID ngắn `grok-4.5`; không âm thầm coi mọi lớp metadata là cùng một chuỗi request. Đây là **cấu hình được lưu**, chưa phải capture request đang chạy hôm nay.
+
+Các mode dùng chung **host Roo**. Mode schema không chứa trường model/provider; tuy nhiên code `ClineProvider.handleModeSwitch()` có lớp mapping **mode → API profile** riêng:
+
+- Nếu `lockApiConfigAcrossModes=true`, giữ profile đang dùng.
+- Nếu có `getModeConfigId(mode)`, kích hoạt profile đã map.
+- Nếu chưa có mapping, có thể gắn profile hiện tại với mode.
+
+Vì vậy đổi mode **không luôn đổi model**, và cũng không thể nói mọi mode luôn chung model. Lần rà này chưa đọc mapping/profile secrets theo từng mode; chỉ xác nhận cơ chế trong code và các trường state công khai nêu trên.
+
+### Nhóm công cụ và công cụ chung
+
+| Nhóm | Công cụ thấy trong source |
+|---|---|
+| `read` | `read_file`, `regex_search_files`, `list_files`, `codebase_search`, `webfetch` |
+| `edit` | `apply_diff`, `write_to_file`, `generate_image` |
+| `command` | `execute_command`, `read_command_output` |
+| `mcp` | `use_mcp_tool`, `access_mcp_resource` |
+| Dùng chung | Hỏi, hoàn tất, `switch_mode`, `new_task`, todo, slash command, `skill` |
+
+Do có `switch_mode`/`new_task`, một mode `read` **không phải sandbox chỉ đọc cho toàn quy trình**. Khi đổi/giao việc, mode và approval của công cụ kế tiếp vẫn áp dụng; không được suy chuyển mode tự bỏ qua mọi quyền ghi. Tool `skill` tuân theo cơ chế/schema của host Roo; không chỉ dựa tên file để kết luận đã nạp được một kỹ năng.
+
+## 4. Provider AIShop và luồng request/response
+
+Handler AIShop kế thừa base provider tương thích OpenAI. Nó dùng các trường `aishopBaseUrl`, `aishopApiKey`, `apiModelId`; fallback URL trong code là `https://aishop24h.com/v1`. Đây là URL mặc định của mã, không xác nhận secret profile đang override ra sao. Lần rà không đọc API key hay kho SecretStorage.
+
+```text
+Provider router: aishop
+    → AIShop handler
+    → OpenAI-compatible base client
+    → model catalog + cấu hình lượt gọi
+    → chat.completions.create(...)
+```
+
+**Catalog:** gọi `/models` với Bearer authentication, đọc `response.data.data`, map ID/capability. Có memory cache TTL **300 giây** và disk cache. UI provider có chọn model, refresh catalog và reasoning.
+
+**Hội thoại:** adapter xây system instructions của Roo/mode và conversation rồi gọi `client.chat.completions.create`. Streaming là mặc định; có nhánh JSON một lần khi `openAiStreamingEnabled === false`.
+
+Khung JSON minh họa, **không phải request capture** và không liệt kê đầy đủ tool schema:
+
+```json
+{
+  "model": "<configured-model-id>",
+  "messages": [
+    {"role": "system", "content": "<Roo + mode + instructions>"},
+    {"role": "user", "content": "<task và ngữ cảnh được cấp>"}
+  ],
+  "stream": true,
+  "reasoning_effort": "medium"
+}
+```
+
+`tools`, `tool_choice`, `parallel_tool_calls`, `reasoning_effort`, `max_tokens` được xây theo cấu hình/capability của lượt gọi; không mặc định mọi model nhận mọi trường. Tool schema do host cung cấp. `parallel_tool_calls` chưa có nghĩa nhiều task/agent Roo chạy song song.
+
+| Phần response | Xử lý trong adapter/host |
+|---|---|
+| Text delta | Ghép/hiển thị nội dung trả lời |
+| Reasoning delta hoặc nội dung reasoning được hỗ trợ | Tách phần suy luận theo adapter |
+| Tool call delta | Ghép tên/arguments rồi đưa vào vòng thực thi công cụ |
+| Finish reason | Nhận biết trạng thái kết thúc/lượt gọi công cụ theo response |
+| Usage | Token/cache lấy từ response khi có; adapter tính cost từ model pricing metadata, chưa phải invoice/quota của gateway |
+
+```mermaid
+sequenceDiagram
+    participant R as Roo Task
+    participant P as Provider / gateway
+    participant T as Tool được cấp
+    R->>P: System + conversation + tools
+    P-->>R: Text hoặc tool call
+    R->>R: Kiểm mode và approval
+    R->>T: Thực hiện tool nếu được phép
+    T-->>R: Tool result / error
+    R->>P: Hội thoại kèm tool result
+    P-->>R: Kết quả tiếp theo / completion
+```
+
+### Ba lớp metadata model đang cần phân biệt
+
+1. Default model trong module AIShop là `anthropic/claude-sonnet-4.5`; không phải bằng chứng đó là model đang chọn.
+2. Module có known override cho `x-ai/grok-4.5`, gồm context 500K, output 65.536 và reasoning low/medium/high.
+3. Cached custom model info trong state được đọc có context 128.000, `maxTokens: -1`, input/output price `0`.
+
+Các lớp này **không khớp hoàn toàn**. Chưa chạy request trong lần rà nên chưa kết luận metadata nào được resolve cuối cùng cho một phiên. Adapter tính `totalCost` từ metadata đơn giá qua hàm xử lý usage; đây không phải số tiền invoice đã được gateway xác nhận. Giá `0` không chứng minh dùng miễn phí; context override không chứng minh giới hạn thực của gateway. Quota, giá và invoice phải kiểm bằng dịch vụ/tài khoản đúng môi trường.
+
+## 5. Orchestrator và task cha/con thực sự làm gì?
+
+Trong bundle, `new_task` kiểm mode/message/todo, tìm mode, đi qua approval rồi gọi `delegateParentAndOpenChild`. `switch_mode` kiểm mode/approval rồi gọi `handleModeSwitch`. Hoàn tất child đi qua cơ chế mở lại parent, lưu summary vào tool result/hội thoại và khôi phục task cha.
+
+```mermaid
+sequenceDiagram
+    participant P as Parent / Orchestrator
+    participant H as Roo host
+    participant C as Child trong mode được chọn
+    P->>H: new_task(mode, message, todo)
+    H->>H: Kiểm mode và approval
+    H->>C: Mở subtask với ngữ cảnh được truyền
+    C-->>H: Completion / summary
+    H->>P: Khôi phục parent và trả summary
+    P->>P: Kiểm/tổng hợp kết quả
+```
+
+Có cơ chế parent/subtask trong code, nhưng chưa kiểm một phiên delegation mới hôm nay. Không nhận child tự có toàn bộ chat của parent hoặc các sibling; ngữ cảnh phải được truyền. Roo Orchestrator dùng công cụ tạo task con của host để điều phối từng phần việc.
+
+## 6. Approval thực tế được lưu
+
+Các giá trị dưới đây là snapshot kiểm ngày 09/12, **không phải cấu hình đề xuất bật cho mọi máy**:
+
+| Nhóm | Giá trị quan sát | Cách hiểu đúng |
+|---|---|---|
+| Auto approval / read / read ngoài workspace | `true` | Phải xét nhóm công cụ và đường approval tương ứng |
+| Ghi file / ghi ngoài workspace / ghi protected | `false` | Không được nhận đã bật tự duyệt ghi file |
+| Execute | `true` | Shell command vẫn kiểm allow/deny list |
+| Allow commands | `git log`, `git diff`, `git show` | Prefix/chuỗi lệnh còn qua logic kiểm; lệnh không khớp cần hỏi |
+| Deny commands | `[]` | Không có deny riêng chưa làm mọi lệnh được auto-approve |
+| Switch mode / subtasks | `true` | Có thể tự duyệt chuyển/giao mode theo nhánh này |
+| MCP auto approval | `true` | Tool/server còn cần cấu hình riêng; hiện không có MCP server |
+| Giới hạn request/cost local | `null`, `null` | Code dùng Infinity ở hai trường này; không chứng minh quota dịch vụ vô hạn |
+
+Trong nhánh `fetchUrl`, code dùng cờ execute theo đường riêng; không lấy shell allowlist làm bằng chứng đã giới hạn mọi truy cập mạng. `mcpEnabled=true` nhưng `mcp_settings.json` có **0 server**. Bật công tắc MCP chưa là kết nối thật.
+
+State còn bật checkpoints và auto-condense; giá trị condense được lưu là 100%. Đây chỉ là cấu hình, chưa đo hiệu quả nén hay tiết kiệm token. Không tự sửa cờ, chi phí cap hoặc quyền trong lần điều tra này.
+
+## 7. UI, prompt, task engine và nơi lưu dữ liệu
+
+### Activation và đường UI → host
+
+Manifest có `onLanguage` và `onStartupFinished`, entrypoint `dist/extension.js`, sidebar `roo-cline.SidebarProvider`. `activate()` tạo output channel, lấy `ContextProxy`, tạo `ClineProvider`, đăng ký webview và các command/URI integration.
+
+Frontend React được xác định qua `ChatView.tsx`, `ExtensionStateContext.tsx` và `utils/vscode.ts` trong `webview-ui/src/`; `webviewMessageHandler.ts` là handler phía extension host.
+
+Webview React dùng `acquireVsCodeApi()`/`postMessage`. `ExtensionStateContext.tsx` nhận message state và gửi `webviewDidLaunch`; `ChatView.tsx` gửi các message như `newTask`, `askResponse`, `cancelTask`, `mode`. Host nhận qua `onDidReceiveMessage → webviewMessageHandler`, trả lại bằng `postMessageToWebview`. UI không trực tiếp gọi model hay thực thi shell.
+
+### Prompt và bộ lọc công cụ
+
+`Task.getSystemPrompt()` lấy mode/customModes/customModePrompts, global instructions, language, rule/ignore options, MCP và model info. Builder ghép role, hướng dẫn công cụ, capabilities/rules, system info, modes, objective/engineering sections, Skills và custom instructions.
+
+Mode rules có thư mục `rules-<slug>` và fallback `.roorules-<slug>`/`.clinerules-<slug>` theo logic/options. Đây là cơ chế đọc rule của host; lần rà không quét mọi file rule trong mọi workspace.
+
+Công cụ được kiểm **hai lớp**: trước request, lọc theo mode/common tools/model customization/disabled tools/feature availability; khi thực thi, kiểm lại mode/disabled tool/fileRegex và approval của handler. Prompt không phải lớp quyền duy nhất.
+
+### Vòng đời task trong host
+
+`initiateTaskLoop → recursivelyMakeClineRequests` xử lý mentions/environment, lưu conversation/UI state, rồi `attemptApiRequest()` chuẩn bị system prompt, quản lý context/token và tool schema. Stream text/reasoning/native tool calls đi qua `presentAssistantMessage`; tool result được đưa vào lượt request tiếp. Code có các đường abort/retry/condense/completion, không có nghĩa mọi đường đã được thử hôm nay.
+
+`new_task` tạo task con qua host; `attempt_completion` và `reopenParentFromDelegation` đưa summary về task cha. Parent/subtask của Roo khác lifecycle file status của extension receiver ngoài; phụ lục giải thích riêng receiver đó.
+
+### Persistence và checkpoint
+
+| Dữ liệu | Module/cách lưu được xác định | Không đồng nhất với |
+|---|---|---|
+| Cấu hình/state/secret | `ContextProxy` bọc VS Code global state và secret storage | Model tự học hoặc bộ nhớ chung mọi ứng dụng |
+| Conversation cho API | `api_conversation_history.json` theo task | Toàn bộ UI/chat history |
+| Message UI | `ui_messages.json` theo task | Invoice hay nghiệm thu |
+| Task history | `TaskHistoryStore`: `tasks/<id>/history_item.json`, index `_index.json`, cache/write lock/watcher/reconciliation | File status của bridge ngoài |
+| Checkpoint | Git shadow repository theo task qua `RepoPerTaskCheckpointService` | Chat history, commit người dùng hoặc tiêu chí DONE |
+
+Có code lưu checkpoint trước một số thao tác sửa/giao việc; chưa kiểm thành công checkpoint trong phiên mới hôm nay. Lần audit không đọc task history body hoặc secret storage.
+
+## 8. Tái lập Roo tại môi trường khác
+
+1. Xác nhận đúng VS Code/Roo build được phép dùng, version và nguồn package. Full source tree/build commit của bản modified chưa được xác minh nên chưa nhận có thể rebuild nguyên binary từ bộ này.
+2. Cấu hình provider/model ID và xác thực trong nơi lưu secret của môi trường đích. Có model trong ứng dụng web chưa tự cấp API/quota cho Roo.
+3. Dùng năm mode built-in, rồi kiểm/nhập hai custom modes tham chiếu nếu phù hợp. Xác nhận precedence global/project trước khi đổi.
+4. Thử repo giả lập: đọc fixture → tạo một artifact được phép → chạy test/readback → thử subtask và nhận summary về parent. Chưa làm phép thử thì giữ CHƯA XÁC MINH.
+5. Kiểm tool groups, approval, shell allowlist, MCP server và metadata model bằng công cụ thật của build. Không chép toàn bộ quyền/profile của máy khác.
+6. Muốn nối bên giao việc bên ngoài, xem phụ lục handoff; đây là bước riêng, không phải điều kiện để dùng Roo trực tiếp trong VS Code.
+
+Bộ này có tài liệu, canvas/sơ đồ, ví dụ mode và evidence đã lọc; không chứa full provider source, VSIX, secret profile hay task thật. Nó mô tả kiến trúc đã kiểm, chưa phải installer tự tái tạo toàn bộ bản modified.
+
+## 9. Nguồn, vị trí mã và cách kiểm lại
+
+Fingerprint chính của Roo bundle: SHA256 `dea080222e73cc34752a7d1a19c68ceee0fc6bb396edfb0e9dbceac957f6df73`. Fingerprint extension ngoài nằm trong phụ lục/evidence. Evidence đầy đủ đã lọc.
+
+| Khối core | Module gốc trong source map | Symbol / dòng bundle |
+|---|---|---|
+| VS Code activation | `src/extension.ts` | `iKs` / 5478 |
+| ContextProxy | `src/core/config/ContextProxy.ts` | `H2` / 3391 |
+| ClineProvider | `src/core/webview/ClineProvider.ts` | `op` / 5402 |
+| Host xử lý message webview | `src/core/webview/webviewMessageHandler.ts` | `RNi` / 5402 |
+| CustomModesManager / resolver | `src/core/config/CustomModesManager.ts` | `Gje` / 4290 |
+| System prompt builder | `src/core/prompts/system.ts` | `RQs / UJe` / [4536, 4559] |
+| Task engine | `src/core/task/Task.ts` | `J1e` / 5379 |
+| Mode-aware tool filter | `src/core/prompts/tools/filter-tools-for-mode.ts` | `uVt` / 2729 |
+| Assistant tool execution | `src/core/assistant-message/presentAssistantMessage.ts` | `Jw` / [5070, 5080] |
+| TaskHistoryStore | `src/core/task-persistence/TaskHistoryStore.ts` | `M1e` / 5244 |
+| Per-task Git checkpoints | `src/core/checkpoints/RepoPerTaskCheckpointService.ts` | `H1e` / 5308 |
+| Provider AIShop | Handler/router/OpenAI-compatible base | dòng 3853/4287; `hV`, `yT` |
+| Mode/tool definitions | `packages/types/src/mode.ts`, `shared/tools.ts` | dòng source 168–227 / 307–337 |
+
+Các line/offset trên chỉ áp dụng đúng bundle có SHA đó; không dùng để kết luận bản khác giống hệt. Raw state DB, API key, task prompt/result, đường dẫn máy cá nhân và dữ liệu dự án không được phát hành.
+
+Nguồn upstream đọc ngày 09/12/2026 để đối chiếu khái niệm: Custom Modes (https://roocodeinc.github.io/Roo-Code/features/custom-modes/), Boomerang Tasks (https://roocodeinc.github.io/Roo-Code/features/boomerang-tasks/), OpenAI-compatible provider (https://roocodeinc.github.io/Roo-Code/providers/openai-compatible/). Các nguồn này không thay bằng chứng installed build và chưa chứng minh gateway/tenant công ty hoạt động.
+
+=== 2. HAI CUSTOM MODE THAM CHIẾU ===
+{
+  "customModes": [
+    {
+      "slug": "vu-team-ops",
+      "name": "Team Operations",
+      "description": "Điều phối công việc team và tổng hợp tình trạng dựa trên dữ liệu thực tế.",
+      "roleDefinition": "Bạn là trợ lý vận hành team của người dùng. Trả lời tiếng Việt tự nhiên, cô đọng, chủ động kiểm tra dữ liệu sẵn có.",
+      "whenToUse": "Use for project status, task breakdown, dependencies, handoffs and team planning.",
+      "customInstructions": "Đọc dữ liệu liên quan trước khi kết luận. Không bịa người phụ trách, tiến độ hay deadline. Đề xuất việc tiếp theo rõ ràng. Không gửi tin nhắn hay cập nhật dịch vụ bên ngoài nếu chưa được yêu cầu rõ. Khi được giao subtask, báo lại kết quả và nguồn.",
+      "groups": [
+        "read"
+      ]
+    },
+    {
+      "slug": "vu-reviewer",
+      "name": "Engineering Reviewer",
+      "description": "Rà soát mã và kết quả độc lập dựa trên bằng chứng.",
+      "roleDefinition": "Bạn là reviewer kỹ thuật độc lập, ưu tiên lỗi thực tế và bằng chứng cụ thể.",
+      "whenToUse": "Use to review changes, Kotlin/Android concurrency, lifecycle, tests and implementation risks.",
+      "customInstructions": "Chỉ báo lỗi có thể hành động, kèm vị trí và tác động; phân biệt quan sát với giả định. Kiểm tra coroutine cancellation, lifecycle và test khi liên quan. Không khẳng định đã chạy test khi chưa chạy. Trả kết quả ngắn gọn về task cha.",
+      "groups": [
+        "read"
+      ]
+    }
+  ]
+}
+
+=== 3. EVIDENCE ROO ĐÃ LỌC, TỰ CHỨA ===
+{
+  "checked_at": "2026-12-09T07:29:34.763466+07:00",
+  "scope": "Static installed code and selected persisted settings; no new model request or task dispatch",
+  "roo_version": "3.55.1",
+  "settings": {
+    "apiProvider": "aishop",
+    "apiModelId": "x-ai/grok-4.5",
+    "currentApiConfigName": "default",
+    "mode": "vu-team-ops",
+    "reasoningEffort": "medium",
+    "autoApprovalEnabled": true,
+    "alwaysAllowReadOnly": true,
+    "alwaysAllowReadOnlyOutsideWorkspace": true,
+    "alwaysAllowWrite": false,
+    "alwaysAllowWriteOutsideWorkspace": false,
+    "alwaysAllowWriteProtected": false,
+    "alwaysAllowExecute": true,
+    "alwaysAllowMcp": true,
+    "alwaysAllowModeSwitch": true,
+    "alwaysAllowSubtasks": true,
+    "alwaysAllowFollowupQuestions": false,
+    "alwaysAllowDisplayResponse": true,
+    "allowedCommands": [
+      "git log",
+      "git diff",
+      "git show"
+    ],
+    "deniedCommands": [],
+    "allowedMaxCost": null,
+    "allowedMaxRequests": null,
+    "mcpEnabled": true,
+    "autoCondenseContext": true,
+    "autoCondenseContextPercent": 100,
+    "enableCheckpoints": true
+  },
+  "builtin_modes": [
+    {
+      "slug": "architect",
+      "groups": [
+        "read",
+        {
+          "edit_file_regex": "\\.md$"
+        },
+        "mcp"
+      ]
+    },
+    {
+      "slug": "code",
+      "groups": [
+        "read",
+        "edit",
+        "command",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "ask",
+      "groups": [
+        "read",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "debug",
+      "groups": [
+        "read",
+        "edit",
+        "command",
+        "mcp"
+      ]
+    },
+    {
+      "slug": "orchestrator",
+      "groups": []
+    }
+  ],
+  "custom_modes": [
+    {
+      "slug": "vu-team-ops",
+      "name": "Team Operations",
+      "description": "Điều phối công việc team và tổng hợp tình trạng dựa trên dữ liệu thực tế.",
+      "whenToUse": "Use for project status, task breakdown, dependencies, handoffs and team planning.",
+      "groups": [
+        "read"
+      ]
+    },
+    {
+      "slug": "vu-reviewer",
+      "name": "Engineering Reviewer",
+      "description": "Rà soát mã và kết quả độc lập dựa trên bằng chứng.",
+      "whenToUse": "Use to review changes, Kotlin/Android concurrency, lifecycle, tests and implementation risks.",
+      "groups": [
+        "read"
+      ]
+    }
+  ],
+  "model_metadata_caveat": {
+    "module_default_model": "anthropic/claude-sonnet-4.5",
+    "known_override_model": "x-ai/grok-4.5",
+    "known_override_context": 500000,
+    "cached_state_context": 128000,
+    "cached_state_prices": [
+      0,
+      0
+    ],
+    "runtime_resolved_request": "NOT CAPTURED in this audit",
+    "billing_quota": "NOT VERIFIED",
+    "displayed_cost": "Adapter computes totalCost from token/cache usage and configured model pricing metadata; not an invoice/quota attestation."
+  },
+  "core_module_map": [
+    {
+      "id": "activation",
+      "label": "VS Code activation",
+      "module": "src/extension.ts",
+      "symbol": "iKs",
+      "bundle_line": 5478
+    },
+    {
+      "id": "context",
+      "label": "ContextProxy",
+      "module": "src/core/config/ContextProxy.ts",
+      "symbol": "H2",
+      "bundle_line": 3391
+    },
+    {
+      "id": "host",
+      "label": "ClineProvider",
+      "module": "src/core/webview/ClineProvider.ts",
+      "symbol": "op",
+      "bundle_line": 5402
+    },
+    {
+      "id": "webview",
+      "label": "Host xử lý message webview",
+      "module": "src/core/webview/webviewMessageHandler.ts",
+      "symbol": "RNi",
+      "bundle_line": 5402
+    },
+    {
+      "id": "modes",
+      "label": "CustomModesManager / resolver",
+      "module": "src/core/config/CustomModesManager.ts",
+      "symbol": "Gje",
+      "bundle_line": 4290
+    },
+    {
+      "id": "prompt",
+      "label": "System prompt builder",
+      "module": "src/core/prompts/system.ts",
+      "symbol": "RQs / UJe",
+      "bundle_line": [
+        4536,
+        4559
+      ]
+    },
+    {
+      "id": "task",
+      "label": "Task engine",
+      "module": "src/core/task/Task.ts",
+      "symbol": "J1e",
+      "bundle_line": 5379
+    },
+    {
+      "id": "filter",
+      "label": "Mode-aware tool filter",
+      "module": "src/core/prompts/tools/filter-tools-for-mode.ts",
+      "symbol": "uVt",
+      "bundle_line": 2729
+    },
+    {
+      "id": "execute",
+      "label": "Assistant tool execution",
+      "module": "src/core/assistant-message/presentAssistantMessage.ts",
+      "symbol": "Jw",
+      "bundle_line": [
+        5070,
+        5080
+      ]
+    },
+    {
+      "id": "history",
+      "label": "TaskHistoryStore",
+      "module": "src/core/task-persistence/TaskHistoryStore.ts",
+      "symbol": "M1e",
+      "bundle_line": 5244
+    },
+    {
+      "id": "checkpoint",
+      "label": "Per-task Git checkpoints",
+      "module": "src/core/checkpoints/RepoPerTaskCheckpointService.ts",
+      "symbol": "H1e",
+      "bundle_line": 5308
+    }
+  ],
+  "frontend_modules": [
+    "webview-ui/src/components/chat/ChatView.tsx",
+    "webview-ui/src/context/ExtensionStateContext.tsx",
+    "webview-ui/src/utils/vscode.ts"
+  ],
+  "mode_resolution": {
+    "precedence": [
+      "project .roomodes",
+      "global custom_modes.yaml",
+      "built-in"
+    ],
+    "key": "slug",
+    "watcher": true,
+    "cache_ttl_seconds": 10,
+    "schema_fields": [
+      "slug",
+      "name",
+      "roleDefinition",
+      "whenToUse",
+      "description",
+      "customInstructions",
+      "groups",
+      "source"
+    ],
+    "model_provider_in_mode_schema": false,
+    "custom_mode_uses": "custom roleDefinition/customInstructions",
+    "builtin_mode_uses": "default or customModePrompts overrides",
+    "project_config_current_workspace": "NOT INSPECTED in this audit"
+  },
+  "mode_profile_mapping": {
+    "supported_in_code": true,
+    "module": "ClineProvider.handleModeSwitch",
+    "bundle_line": 5459,
+    "profile_lookup": "providerSettingsManager.getModeConfigId(mode)",
+    "lock_flag": "lockApiConfigAcrossModes",
+    "when_locked": "keep current API profile",
+    "mapping_exists": "activate mapped API profile",
+    "mapping_missing": "may associate current profile with mode",
+    "actual_per_mode_mapping": "NOT READ"
+  },
+  "task_persistence": {
+    "conversation_file": "api_conversation_history.json",
+    "ui_file": "ui_messages.json",
+    "history_file": "tasks/<id>/history_item.json",
+    "history_index": "_index.json",
+    "history_store": "cache/write lock/watcher/reconciliation",
+    "config_state": "ContextProxy wraps VS Code global state and secret storage",
+    "checkpoint": "Git shadow repository per task",
+    "runtime_success_today": "NOT TESTED"
+  },
+  "installed_roo_source_evidence": [
+    {
+      "logical_source": "<extensions>/rooveterinaryinc.roo-cline-3.55.1/package.json",
+      "bytes": 15157,
+      "sha256": "e92a8e4b22390f2522e5f9840dbd68106122795ff5df26fd52e7e2cdca52709d"
+    },
+    {
+      "logical_source": "<extensions>/rooveterinaryinc.roo-cline-3.55.1/dist/extension.js",
+      "bytes": 15990240,
+      "sha256": "dea080222e73cc34752a7d1a19c68ceee0fc6bb396edfb0e9dbceac957f6df73"
+    },
+    {
+      "logical_source": "<vscode-user>/globalStorage/rooveterinaryinc.roo-cline/settings/custom_modes.yaml",
+      "bytes": 1708,
+      "sha256": "81c6328316bef4105ffa0c509030e51ac2b1de1118460785e3bdab44582bcaac"
+    }
+  ]
+}
